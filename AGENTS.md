@@ -6,6 +6,8 @@ People use Kaneo to manage active work on instances they control. Changes reach 
 
 Treat this guide as a set of defaults. The developer's request takes precedence.
 
+For file locations, commands and architecture flow, start with [REPO_MAP.md](./REPO_MAP.md) instead of scanning the repo.
+
 ## What matters
 
 - Keep routine work simple. Solve the user's problem with the smallest model that makes the behavior clear. Read the relevant code first, but do not keep complexity just because it is already there.

@@ -62,4 +62,7 @@ apps/web/.tanstack/
 # TypeScript incremental build state
 *.tsbuildinfo
 .vitest/
+
+# Local browser-test screenshots
+dogfood-output/
 .env.uat
