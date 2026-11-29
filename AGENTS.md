@@ -51,6 +51,28 @@ The common mistake is finishing one path while leaving another stale. Check the 
 
 Use the smallest proof that covers the behavior. Focused tests and the affected package's typecheck usually suffice; use integration tests for routing, authorization, PostgreSQL, and migrations. For realtime changes, check the event-to-WebSocket-to-cache path. Use a real browser for user-visible flows when requested or when it is the only meaningful proof. Run repo-wide checks for broad cross-package changes or before a requested commit or pull request. Report what ran.
 
+## Running the dev app for UI checks
+
+Do not rediscover this: setup is `DEV_RUNBOOK.md`, and the dev accounts,
+workspace/project ids and `agent-browser` recipes are in
+`docs/feature-development/guest-request-tracking/review/e2e-runbook.md` (dev
+database only — never reuse those accounts or that data elsewhere).
+
+```sh
+docker start kaneo-dev-pg
+mkdir -p /tmp/opencode/kaneo-dev
+nohup pnpm --filter @kaneo/api dev > /tmp/opencode/kaneo-dev/api.log 2>&1 &
+nohup pnpm --filter @kaneo/web dev > /tmp/opencode/kaneo-dev/web.log 2>&1 &
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:1337/api/health  # 200
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:5173/            # 200
+```
+
+Sign in at `http://localhost:5173/auth/sign-in`. Workspace
+`7MHHRlRPU2vLDk5OmWe0dxFGXmZpZYAh`, project `rvok162ahynkxtxs6z8iug5s`:
+guest portal is `/dashboard/workspace/$ws/project/$project/requests`, staff
+intake is `/intake` on the same path. Check `free -m` before starting, and stop
+the two dev processes when the check is done.
+
 After changing `docs/dashboard/prototype/overview.html`, run `plannotator annotate` on it and wait for the owner's feedback before reporting the change as done. The owner asked for this on 2026-11-26 and should not have to ask again.
 
 Every review the owner asks for (prototype, spec, plan, diff) goes through the
