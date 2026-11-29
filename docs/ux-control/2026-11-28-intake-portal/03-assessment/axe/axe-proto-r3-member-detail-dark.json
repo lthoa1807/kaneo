@@ -1,0 +1,29 @@
+{
+	"success": true,
+	"data": {
+		"axeVersion": "4.12.1",
+		"counts": {
+			"inapplicable": 47,
+			"incomplete": 0,
+			"passes": 42,
+			"violations": 0
+		},
+		"incomplete": [],
+		"lifecycle": {
+			"effectiveLaunch": {
+				"browserLaunched": true,
+				"engine": "chrome",
+				"launchHash": 5593648669568132220
+			},
+			"launched": false,
+			"relaunchedBrowser": false,
+			"restartedBackground": false,
+			"restoreStatus": "not_configured",
+			"reused": true,
+			"saveStatus": "not_attempted"
+		},
+		"url": "file:///home/hoalt/ghcr/kaneo/docs/ux-control/2026-11-28-intake-portal/04-improvements/prototype/index.html",
+		"violations": []
+	},
+	"error": null
+}

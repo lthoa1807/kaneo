@@ -1,0 +1,199 @@
+{
+	"success": true,
+	"data": {
+		"axeVersion": "4.12.1",
+		"counts": {
+			"inapplicable": 55,
+			"incomplete": 3,
+			"passes": 34,
+			"violations": 0
+		},
+		"incomplete": [
+			{
+				"help": "ARIA hidden element must not be focusable or contain focusable elements",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/aria-hidden-focus?application=axeAPI",
+				"id": "aria-hidden-focus",
+				"impact": "serious",
+				"nodeCount": 9,
+				"nodes": [
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<div class=\"flex flex-col gap-2 p-2 pt-1 pb-1.5\" data-sidebar=\"header\" data-slot=\"sidebar-header\" aria-hidden=\"true\">",
+						"target": [".pb-1\\.5"]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<div class=\"relative flex w-full min-w-0 flex-col gap-1 p-2\" data-sidebar=\"group\" data-slot=\"sidebar-group\" aria-hidden=\"true\">",
+						"target": [
+							".group-data-\\[collapsible\\=icon\\]\\:overflow-hidden > .gap-1[data-sidebar=\"group\"][data-slot=\"sidebar-group\"]"
+						]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<div class=\"flex shrink-0 items-...\" data-sidebar=\"group-label\" data-slot=\"collapsible-trigger\" data-panel-open=\"\" role=\"button\" tabindex=\"0\" aria-controls=\"base-ui-_r_12_\" aria-expanded=\"true\" aria-hidden=\"true\">",
+						"target": [".transition-\\[margin\\,opacity\\]"]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<button type=\"button\" class=\"absolute flex aspect...\" data-sidebar=\"group-action\" data-slot=\"sidebar-group-action\" title=\"Add project\" aria-hidden=\"true\">",
+						"target": [".w-5"]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<ul class=\"flex w-full min-w-0 flex-col gap-0.5\" data-sidebar=\"menu\" data-slot=\"sidebar-menu\" aria-hidden=\"true\">",
+						"target": [
+							"#base-ui-_r_12_ > .w-full[data-sidebar=\"group-content\"][data-slot=\"sidebar-group-content\"] > ul"
+						]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<div class=\"flex flex-col gap-2 p-2\" data-sidebar=\"footer\" data-slot=\"sidebar-footer\" aria-hidden=\"true\">",
+						"target": ["div[data-sidebar=\"footer\"]"]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<main class=\"relative w-full tran...\" data-slot=\"sidebar-inset\" aria-hidden=\"true\" style=\"--bg: url(null);\">",
+						"target": ["main"]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+						"target": [
+							"span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][data-base-ui-inert=\"\"]:nth-child(1)"
+						]
+					},
+					{
+						"failureSummary": "Fix all of the following:\n  Check that focusable elements are not tabbable in the current state",
+						"html": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+						"target": [
+							"span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][data-base-ui-inert=\"\"]:nth-child(3)"
+						]
+					}
+				],
+				"tags": [
+					"cat.name-role-value",
+					"wcag2a",
+					"wcag412",
+					"TTv5",
+					"TT6.a",
+					"EN-301-549",
+					"EN-9.4.1.2",
+					"RGAAv4",
+					"RGAA-10.8.1"
+				]
+			},
+			{
+				"help": "ARIA attributes must conform to valid values",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/aria-valid-attr-value?application=axeAPI",
+				"id": "aria-valid-attr-value",
+				"impact": "critical",
+				"nodeCount": 1,
+				"nodes": [
+					{
+						"failureSummary": "Fix all of the following:\n  ARIA attribute element ID does not exist on the page: aria-describedby=\"_r_30_-form-item-description\"",
+						"html": "<input id=\"_r_30_-form-item\" data-slot=\"form-control\" placeholder=\"colleague@company.co...\" aria-describedby=\"_r_30_-form-item-des...\" aria-invalid=\"false\" class=\"h-8.5 w-full min-w-0...\" value=\"\" name=\"email\">",
+						"target": ["#_r_30_-form-item"]
+					}
+				],
+				"tags": [
+					"cat.aria",
+					"wcag2a",
+					"wcag412",
+					"EN-301-549",
+					"EN-9.4.1.2",
+					"RGAAv4",
+					"RGAA-7.1.1"
+				]
+			},
+			{
+				"help": "Elements must meet minimum color contrast ratio thresholds",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+				"id": "color-contrast",
+				"impact": "serious",
+				"nodeCount": 45,
+				"nodes": [
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span class=\"truncate text-sm font-medium text-foreground \">UX Review Intake</span>",
+						"target": [".truncate.text-foreground.text-sm"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span data-slot=\"avatar-fallback\" class=\"flex size-full items-center justify-center rounded-full bg-muted text-xs font-medium border border-border/30\">UO</span>",
+						"target": [".border-border\\/30"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>Home</span>",
+						"target": ["#base-ui-_r_16_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>Overview</span>",
+						"target": ["#base-ui-_r_18_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>Inbox</span>",
+						"target": ["#base-ui-_r_1a_ > span:nth-child(2)"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span class=\"ml-auto flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full px-1 text-[11px] tabular-nums bg-foreground font-semibold text-background\">50</span>",
+						"target": [".ml-auto"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>My tasks</span>",
+						"target": ["#base-ui-_r_1c_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span>Members</span>",
+						"target": ["#base-ui-_r_1e_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span>Projects</span>",
+						"target": [".transition-\\[margin\\,opacity\\] > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span class=\"min-w-0 flex-1 truncate\">Website refresh</span>",
+						"target": [
+							".group\\/menu-item[data-kaneo-sortable=\"\"][data-sidebar=\"menu-item\"]:nth-child(1) > .peer\\/menu-button[data-active=\"false\"][data-slot=\"sidebar-menu-button\"] > .flex-1.truncate.min-w-0"
+						]
+					}
+				],
+				"tags": [
+					"cat.color",
+					"wcag2aa",
+					"wcag143",
+					"TTv5",
+					"TT13.c",
+					"EN-301-549",
+					"EN-9.1.4.3",
+					"ACT",
+					"RGAAv4",
+					"RGAA-3.2.1"
+				]
+			}
+		],
+		"lifecycle": {
+			"effectiveLaunch": {
+				"browserLaunched": true,
+				"engine": "chrome",
+				"launchHash": 5593648669568132220
+			},
+			"launched": false,
+			"relaunchedBrowser": false,
+			"restartedBackground": false,
+			"restoreStatus": "not_configured",
+			"reused": true,
+			"saveStatus": "not_attempted"
+		},
+		"url": "http://localhost:5173/dashboard/workspace/Xqd7nh8dagAunFI9EeNRAJkFdsUPj4Ms/members",
+		"violations": []
+	},
+	"error": null
+}

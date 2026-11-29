@@ -1,0 +1,121 @@
+{
+	"success": true,
+	"data": {
+		"axeVersion": "4.12.1",
+		"counts": {
+			"inapplicable": 46,
+			"incomplete": 1,
+			"passes": 43,
+			"violations": 0
+		},
+		"incomplete": [
+			{
+				"help": "Elements must meet minimum color contrast ratio thresholds",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+				"id": "color-contrast",
+				"impact": "serious",
+				"nodeCount": 18,
+				"nodes": [
+					{
+						"failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+						"html": "<strong>7</strong>",
+						"target": [
+							"section[aria-labelledby=\"staff-summary-heading\"] > .summary-body > .donut > .center > strong"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>active</span>",
+						"target": [
+							"section[aria-labelledby=\"staff-summary-heading\"] > .summary-body > .donut > .center > span"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"cell title\">Add a case studies section <span class=\"by\">UX Guest</span></span>",
+						"target": [
+							"li[data-group=\"waiting\"]:nth-child(1) > .row[data-open=\"staff-review-detail\"][href=\"#\"] > .title.cell"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"by\">UX Guest</span>",
+						"target": [
+							"li[data-group=\"waiting\"]:nth-child(1) > .row[data-open=\"staff-review-detail\"][href=\"#\"] > .title.cell > .by"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"cell title\">Careers page shows old photos <span class=\"by\">UX Guest</span></span>",
+						"target": [
+							"li[data-group=\"waiting\"]:nth-child(2) > .row[data-open=\"staff-review-detail\"][href=\"#\"] > .title.cell"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"by\">UX Guest</span>",
+						"target": [
+							"li[data-group=\"waiting\"]:nth-child(2) > .row[data-open=\"staff-review-detail\"][href=\"#\"] > .title.cell > .by"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"cell title\">Update the team page with two new hires <span class=\"by\">UX Guest</span></span>",
+						"target": [
+							"li[data-group=\"waiting\"]:nth-child(3) > .row[data-open=\"staff-review-detail\"][href=\"#\"] > .title.cell"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"by\">UX Guest</span>",
+						"target": [
+							"li[data-group=\"waiting\"]:nth-child(3) > .row[data-open=\"staff-review-detail\"][href=\"#\"] > .title.cell > .by"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"cell title\">Contact form sends no confirmation <span class=\"by\">UX Guest · 1 of 2 tasks done</span></span>",
+						"target": [
+							"li[data-group=\"in_progress\"]:nth-child(4) > .row[data-open=\"staff-detail\"][href=\"#\"] > .title.cell"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Unable to determine contrast ratio",
+						"html": "<span class=\"by\">UX Guest · 1 of 2 tasks done</span>",
+						"target": [
+							"li[data-group=\"in_progress\"]:nth-child(4) > .row[data-open=\"staff-detail\"][href=\"#\"] > .title.cell > .by"
+						]
+					}
+				],
+				"tags": [
+					"cat.color",
+					"wcag2aa",
+					"wcag143",
+					"TTv5",
+					"TT13.c",
+					"EN-301-549",
+					"EN-9.1.4.3",
+					"ACT",
+					"RGAAv4",
+					"RGAA-3.2.1"
+				]
+			}
+		],
+		"lifecycle": {
+			"effectiveLaunch": {
+				"browserLaunched": true,
+				"engine": "chrome",
+				"launchHash": 5593648669568132220
+			},
+			"launched": false,
+			"relaunchedBrowser": false,
+			"restartedBackground": false,
+			"restoreStatus": "not_configured",
+			"reused": true,
+			"saveStatus": "not_attempted"
+		},
+		"url": "file:///home/hoalt/ghcr/kaneo/docs/ux-control/2026-11-28-intake-portal/04-improvements/prototype/index.html",
+		"violations": []
+	},
+	"error": null
+}

@@ -1,0 +1,109 @@
+{
+	"success": true,
+	"data": {
+		"axeVersion": "4.12.1",
+		"counts": {
+			"inapplicable": 54,
+			"incomplete": 1,
+			"passes": 35,
+			"violations": 0
+		},
+		"incomplete": [
+			{
+				"help": "Elements must meet minimum color contrast ratio thresholds",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+				"id": "color-contrast",
+				"impact": "serious",
+				"nodeCount": 21,
+				"nodes": [
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span class=\"truncate text-xs font-normal text-card-foreground\">My requests</span>",
+						"target": [".font-normal.text-card-foreground.truncate"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<h1 class=\"font-semibold text-2xl tracking-tight\">My requests</h1>",
+						"target": ["h1"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.269 0 none)",
+						"html": "<button type=\"button\" class=\"relative inline-flex...\" data-slot=\"button\">",
+						"target": [
+							".not-disabled\\:inset-shadow-\\[0_1px_--theme\\(--color-white\\/16\\%\\)\\]"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<p class=\"text-sm\">2 requests are ready for your confirmation</p>",
+						"target": [".bg-secondary\\/40 > p"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<button type=\"button\" class=\"relative inline-flex...\" data-slot=\"button\">",
+						"target": [
+							".bg-secondary\\/40 > .h-8.px-\\[calc\\(--spacing\\(2\\.5\\)-1px\\)\\].sm\\:h-7"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<h2 id=\"intake-summary-heading\" class=\"font-medium text-sm\">Overview</h2>",
+						"target": ["#intake-summary-heading"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+						"html": "<span class=\"font-semibold text-lg tabular-nums\">4</span>",
+						"target": [".text-lg"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span class=\"text-[10px] text-muted-foreground\">active</span>",
+						"target": [".text-\\[10px\\]"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span class=\"min-w-0 flex-1 truncate\">Waiting for review</span>",
+						"target": [
+							"button[aria-label=\"Waiting for review: 0 requests\"] > .flex-1.min-w-0.truncate"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+						"html": "<span class=\"tabular-nums\">0</span>",
+						"target": [
+							"button[aria-label=\"Waiting for review: 0 requests\"] > .tabular-nums:nth-child(3)"
+						]
+					}
+				],
+				"tags": [
+					"cat.color",
+					"wcag2aa",
+					"wcag143",
+					"TTv5",
+					"TT13.c",
+					"EN-301-549",
+					"EN-9.1.4.3",
+					"ACT",
+					"RGAAv4",
+					"RGAA-3.2.1"
+				]
+			}
+		],
+		"lifecycle": {
+			"effectiveLaunch": {
+				"browserLaunched": true,
+				"engine": "chrome",
+				"launchHash": 5593648669568132220
+			},
+			"launched": false,
+			"relaunchedBrowser": false,
+			"restartedBackground": false,
+			"restoreStatus": "not_configured",
+			"reused": true,
+			"saveStatus": "not_attempted"
+		},
+		"url": "http://localhost:5173/dashboard/workspace/Xqd7nh8dagAunFI9EeNRAJkFdsUPj4Ms/my-requests",
+		"violations": []
+	},
+	"error": null
+}
