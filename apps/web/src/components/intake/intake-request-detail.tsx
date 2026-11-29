@@ -14,12 +14,15 @@ type IntakeRequestDetailProps = {
   actions?: ReactNode;
   /** Guests get the lifecycle stepper; staff work from the badge instead. */
   showStepper?: boolean;
+  /** Guest wording for the badge, e.g. `delivered` → "Awaiting confirmation". */
+  statusLabel?: string;
 };
 
 export function IntakeRequestDetail({
   request,
   actions,
   showStepper,
+  statusLabel,
 }: IntakeRequestDetailProps) {
   const { t } = useTranslation();
   const activity = useGetIntakeActivity(request.id);
@@ -32,7 +35,7 @@ export function IntakeRequestDetail({
           <span className="font-mono text-muted-foreground text-xs">
             {request.displayId}
           </span>
-          <IntakeStatusBadge status={request.status} />
+          <IntakeStatusBadge status={request.status} label={statusLabel} />
           {request.taskCount > 0 ? (
             <IntakeProgress
               taskCount={request.taskCount}

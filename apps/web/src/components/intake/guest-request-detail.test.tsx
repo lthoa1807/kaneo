@@ -11,6 +11,7 @@ import type { IntakeRequest } from "@/types/intake";
 
 const transitionMutate = vi.fn();
 const refetch = vi.fn();
+const { toastError } = vi.hoisted(() => ({ toastError: vi.fn() }));
 
 const request: IntakeRequest = {
   id: "request-1",
@@ -52,7 +53,10 @@ vi.mock("@/hooks/mutations/intake/use-transition-intake-request", () => ({
 
 vi.mock("react-i18next", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-i18next")>()),
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string, options?: { status?: string }) =>
+      options?.status === undefined ? key : `${key}:${options.status}`,
+  }),
 }));
 
 vi.mock("@/lib/format", () => ({
@@ -60,7 +64,7 @@ vi.mock("@/lib/format", () => ({
 }));
 
 vi.mock("@/lib/toast", () => ({
-  toast: { success: vi.fn(), error: vi.fn() },
+  toast: { success: vi.fn(), error: toastError },
 }));
 
 vi.mock("@/lib/auth-client", () => ({
@@ -71,6 +75,8 @@ const { GuestRequestDetail } = await import("./guest-request-detail");
 
 beforeEach(() => {
   transitionMutate.mockReset();
+  refetch.mockReset();
+  toastError.mockReset();
 });
 
 afterEach(cleanup);
@@ -146,10 +152,71 @@ describe("GuestRequestDetail", () => {
     expect(screen.getByText("intake:detail.stepper.label")).toBeTruthy();
   });
 
+  it("names a delivered request Awaiting confirmation on the detail badge", () => {
+    renderDetail();
+
+    expect(screen.getByText("intake:portal.group.awaiting")).toBeTruthy();
+    expect(screen.queryByText("intake:status.delivered")).toBeNull();
+  });
+
   it("never renders linked task internals", () => {
     renderDetail();
 
     expect(screen.getByText("CSV please")).toBeTruthy();
     expect(screen.queryByText("REQ-1")).toBeTruthy();
+  });
+
+  it("names the new status and offers reload when the action is stale", async () => {
+    const { HttpError } = await import("@/lib/http-error");
+    refetch.mockResolvedValue({
+      data: { ...request, status: "confirmed" },
+    });
+    transitionMutate.mockImplementation(
+      (_input: unknown, options: { onError: (error: Error) => void }) => {
+        options.onError(new HttpError(409, "conflict"));
+      },
+    );
+
+    renderDetail();
+    fireEvent.click(
+      screen.getByRole("button", { name: "intake:detail.action.confirmed" }),
+    );
+
+    expect(
+      await screen.findByText(
+        "intake:errors.transitionConflict:intake:status.confirmed",
+      ),
+    ).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "intake:list.retry" }));
+
+    expect(refetch).toHaveBeenCalledTimes(2);
+    expect(
+      screen.queryByText(
+        "intake:errors.transitionConflict:intake:status.confirmed",
+      ),
+    ).toBeNull();
+  });
+
+  it("falls back to a reload hint when the fresh read fails", async () => {
+    const { HttpError } = await import("@/lib/http-error");
+    // react-query keeps the previous data on a failed refetch; naming it
+    // would repeat the status the guest is already looking at.
+    refetch.mockResolvedValue({ isError: true, data: request });
+    transitionMutate.mockImplementation(
+      (_input: unknown, options: { onError: (error: Error) => void }) => {
+        options.onError(new HttpError(409, "conflict"));
+      },
+    );
+
+    renderDetail();
+    fireEvent.click(
+      screen.getByRole("button", { name: "intake:detail.action.confirmed" }),
+    );
+
+    await vi.waitFor(() => {
+      expect(toastError).toHaveBeenCalledWith("intake:errors.transitionStale");
+    });
+    expect(screen.queryByText(/transitionConflict/)).toBeNull();
   });
 });

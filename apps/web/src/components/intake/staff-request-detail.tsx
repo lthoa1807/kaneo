@@ -72,7 +72,7 @@ export function StaffRequestDetail({
         onError: (error) => {
           toast.error(
             error instanceof HttpError && error.status === 409
-              ? t("intake:errors.transitionConflict")
+              ? t("intake:errors.transitionStale")
               : t("intake:errors.transitionFailed"),
           );
           setPendingAction(null);

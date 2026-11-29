@@ -35,8 +35,16 @@ vi.mock("react-i18next", async (importOriginal) => ({
   useTranslation: () => ({
     t: (
       key: string,
-      options?: { count?: number; total?: number; label?: string },
+      options?: {
+        count?: number;
+        total?: number;
+        label?: string;
+        group?: string;
+      },
     ) => {
+      if (options?.group !== undefined) {
+        return `${key}:${options.group}`;
+      }
       if (options?.label !== undefined) {
         return `${key}:${options.label}:${options.count}`;
       }
@@ -272,7 +280,7 @@ describe("GuestPortalPage", () => {
     expect(screen.getAllByText("Export invoices")).toHaveLength(1);
   });
 
-  it("hides the overview when there are no requests at all", () => {
+  it("explains a request on the first visit instead of showing an empty list", () => {
     mockGetIntakeRequests.mockReturnValue({
       data: page({
         items: [],
@@ -288,7 +296,41 @@ describe("GuestPortalPage", () => {
     renderPage();
 
     expect(screen.queryByText("intake:portal.overview")).toBeNull();
-    expect(screen.getByText("intake:list.empty")).toBeTruthy();
+    expect(screen.getByText("intake:portal.firstVisit.title")).toBeTruthy();
+    expect(screen.getByText("intake:portal.firstVisit.body")).toBeTruthy();
+    expect(
+      screen.getAllByRole("button", { name: "intake:portal.newRequest" }),
+    ).toHaveLength(2);
+    expect(screen.queryByText("intake:list.empty")).toBeNull();
+  });
+
+  it("names the empty group and offers all requests", () => {
+    mockGetIntakeRequests.mockReturnValue({
+      data: page({ items: [], total: 0, totalPages: 0 }),
+      isLoading: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+
+    renderPage();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "intake:portal.legendName:intake:portal.group.waiting:1",
+      }),
+    );
+
+    expect(
+      screen.getByText("intake:portal.emptyGroup:intake:portal.group.waiting"),
+    ).toBeTruthy();
+    expect(screen.queryByText("intake:list.empty")).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "intake:portal.group.all" }),
+    );
+
+    expect(mockGetIntakeRequests).toHaveBeenLastCalledWith(
+      expect.objectContaining({ group: "all" }),
+    );
   });
 
   it("announces requests awaiting confirmation and reviews them on demand", () => {

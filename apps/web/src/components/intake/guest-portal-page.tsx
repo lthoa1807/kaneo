@@ -119,6 +119,17 @@ export function GuestPortalPage({
             {t("intake:list.retry")}
           </Button>
         </div>
+      ) : counts && counts.all === 0 ? (
+        <section className="flex max-w-prose flex-col items-start gap-2 rounded-xl border p-6">
+          <h2 className="font-medium">{t("intake:portal.firstVisit.title")}</h2>
+          <p className="text-muted-foreground text-sm">
+            {t("intake:portal.firstVisit.body")}
+          </p>
+          <Button size="sm" className="mt-1" onClick={() => setFormOpen(true)}>
+            <Plus />
+            {t("intake:portal.newRequest")}
+          </Button>
+        </section>
       ) : (
         <>
           <IntakeSummary
@@ -139,7 +150,9 @@ export function GuestPortalPage({
               emptyLabel={
                 group === "all"
                   ? t("intake:list.empty")
-                  : t("intake:portal.emptyGroup")
+                  : t("intake:portal.emptyGroup", {
+                      group: t(`intake:portal.group.${group}`),
+                    })
               }
               onRowClick={(request) => {
                 const targetProject = request.projectId ?? projectId;
@@ -155,6 +168,18 @@ export function GuestPortalPage({
               }}
             />
           </div>
+
+          {items.length === 0 && group !== "all" ? (
+            <div className="flex justify-center">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => selectGroup("all")}
+              >
+                {t("intake:portal.group.all")}
+              </Button>
+            </div>
+          ) : null}
 
           {!requests.isPlaceholderData && items.length < total ? (
             <div className="flex flex-col items-center gap-2">

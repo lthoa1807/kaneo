@@ -5606,7 +5606,8 @@
 		"errors": {
 			"loadFailed": "Could not load this request",
 			"transitionFailed": "Could not change the status",
-			"transitionConflict": "Someone else just changed this request. Reloading."
+			"transitionConflict": "Someone else just changed this request. Reloading.",
+			"transitionStale": "Someone else just changed this request. Reloading."
 		},
 		"form": {
 			"description": "Tell us what you need. We will review it and reply here.",
@@ -5620,7 +5621,9 @@
 			"success": "Request sent",
 			"title": "New request",
 			"titleLabel": "Title",
-			"titlePlaceholder": "What do you need?"
+			"titlePlaceholder": "What do you need?",
+			"projectRequired": "Choose the project this request is for.",
+			"titleRequired": "Enter a title so the team knows what this request is about."
 		},
 		"list": {
 			"empty": "No requests yet",
@@ -5677,7 +5680,11 @@
 			"legendName_few": "{{label}}: {{count}} requests",
 			"legendName_many": "{{label}}: {{count}} requests",
 			"legendName_one": "{{label}}: {{count}} request",
-			"legendName_other": "{{label}}: {{count}} requests"
+			"legendName_other": "{{label}}: {{count}} requests",
+			"firstVisit": {
+				"body": "A request is a piece of work you ask the team to do. Describe it, send it, and follow every step here.",
+				"title": "You have not sent a request yet"
+			}
 		},
 		"staff": {
 			"attachDescription": "Create the task that fulfils this request. It stays linked to the request.",

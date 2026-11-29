@@ -1,14 +1,20 @@
 import { Navigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Alert, AlertAction, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTransitionIntakeRequest } from "@/hooks/mutations/intake/use-transition-intake-request";
 import useGetIntakeRequest from "@/hooks/queries/intake/use-get-intake-request";
 import { HttpError } from "@/lib/http-error";
 import { toast } from "@/lib/toast";
+import { guestStatusLabelKey } from "./intake-groups";
 import { IntakeRequestDetail } from "./intake-request-detail";
-import { type IntakeAction, guestActionsFor } from "./intake-status";
+import {
+  type IntakeAction,
+  type IntakeStatus,
+  guestActionsFor,
+} from "./intake-status";
 import { RequestNoteDialog } from "./request-note-dialog";
 
 type GuestRequestDetailProps = {
@@ -26,6 +32,9 @@ export function GuestRequestDetail({
   const request = useGetIntakeRequest(requestId);
   const transition = useTransitionIntakeRequest();
   const [pendingAction, setPendingAction] = useState<IntakeAction | null>(null);
+  const [conflictStatus, setConflictStatus] = useState<IntakeStatus | null>(
+    null,
+  );
 
   if (request.isLoading) {
     return (
@@ -64,14 +73,24 @@ export function GuestRequestDetail({
     transition.mutate(
       { requestId, to: action.to, note },
       {
-        onSuccess: () => setPendingAction(null),
-        onError: (error) => {
-          toast.error(
-            error instanceof HttpError && error.status === 409
-              ? t("intake:errors.transitionConflict")
-              : t("intake:errors.transitionFailed"),
-          );
+        onSuccess: () => {
           setPendingAction(null);
+          setConflictStatus(null);
+        },
+        onError: async (error) => {
+          setPendingAction(null);
+          if (error instanceof HttpError && error.status === 409) {
+            // The API is the authority on the new status; name it from the
+            // fresh read, not from the copy the guest was looking at.
+            const fresh = await request.refetch();
+            if (fresh.isError || !fresh.data) {
+              toast.error(t("intake:errors.transitionStale"));
+              return;
+            }
+            setConflictStatus(fresh.data.status);
+            return;
+          }
+          toast.error(t("intake:errors.transitionFailed"));
           void request.refetch();
         },
       },
@@ -95,7 +114,33 @@ export function GuestRequestDetail({
 
   return (
     <>
-      <IntakeRequestDetail request={data} actions={actions} showStepper />
+      {conflictStatus ? (
+        <Alert variant="warning" className="mb-4">
+          <AlertDescription>
+            {t("intake:errors.transitionConflict", {
+              status: t(guestStatusLabelKey(conflictStatus)),
+            })}
+          </AlertDescription>
+          <AlertAction>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setConflictStatus(null);
+                void request.refetch();
+              }}
+            >
+              {t("intake:list.retry")}
+            </Button>
+          </AlertAction>
+        </Alert>
+      ) : null}
+      <IntakeRequestDetail
+        request={data}
+        actions={actions}
+        showStepper
+        statusLabel={t(guestStatusLabelKey(data.status))}
+      />
       {data.confirmedAt ? (
         <p className="text-muted-foreground text-xs">
           {t("intake:detail.confirmedOn", {

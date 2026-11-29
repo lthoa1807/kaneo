@@ -4200,12 +4200,12 @@
 		"status": {
 			"new": "New",
 			"triaged": "Reviewed",
-			"rejected": "Rejected",
+			"rejected": "Declined",
 			"approved": "Approved",
 			"in_progress": "In progress",
 			"delivered": "Delivered",
 			"needs_revision": "Needs revision",
-			"confirmed": "Confirmed"
+			"confirmed": "Completed"
 		},
 		"list": {
 			"empty": "No requests yet",
@@ -4231,18 +4231,22 @@
 			"group": {
 				"waiting": "Waiting for review",
 				"in_progress": "In progress",
-				"awaiting": "Awaiting your confirmation",
+				"awaiting": "Awaiting confirmation",
 				"all": "All requests"
 			},
 			"banner_one": "{{count}} request is ready for your confirmation",
 			"banner_other": "{{count}} requests are ready for your confirmation",
-			"bannerTitle": "Requests awaiting your confirmation",
+			"bannerTitle": "Awaiting confirmation",
 			"bannerAction": "Review",
 			"legendName_one": "{{label}}: {{count}} request",
 			"legendName_other": "{{label}}: {{count}} requests",
 			"showAll": "Show all {{total}} requests",
 			"showAllLoading": "Loading…",
-			"emptyGroup": "No requests in this group."
+			"emptyGroup": "No requests in {{group}}.",
+			"firstVisit": {
+				"title": "You have not sent a request yet",
+				"body": "A request is a piece of work you ask the team to do. Describe it, send it, and follow every step here."
+			}
 		},
 		"detail": {
 			"descriptionEmpty": "No description",
@@ -4260,15 +4264,15 @@
 				"submitted": "Submitted",
 				"received": "Received",
 				"inProgress": "In progress",
-				"awaiting": "Awaiting your confirmation",
+				"awaiting": "Awaiting confirmation",
 				"completed": "Completed",
-				"rejected": "Rejected",
+				"rejected": "Declined",
 				"revisionNote": "You sent feedback",
-				"rejectedNote": "This request was rejected"
+				"rejectedNote": "This request was declined"
 			},
 			"revisionTitle": "Need feedback",
 			"revisionDescription": "Tell us what needs to change. We will deliver this request again.",
-			"confirmedOn": "Confirmed on {{date}}",
+			"confirmedOn": "Completed on {{date}}",
 			"created": "Request created",
 			"status_changed": "Status changed",
 			"task_linked": "Task linked",
@@ -4288,8 +4292,8 @@
 			"deliveredAgain": "{{actor}} delivered this request again: {{note}}",
 			"deliveredAgainNoNote": "{{actor}} delivered this request again",
 			"feedback": "{{actor}} sent feedback: {{note}}",
-			"confirmed": "{{actor}} confirmed this request",
-			"rejected": "{{actor}} rejected this request: {{note}}"
+			"confirmed": "{{actor}} completed this request",
+			"rejected": "{{actor}} declined this request: {{note}}"
 		},
 		"form": {
 			"title": "New request",
@@ -4300,6 +4304,8 @@
 			"descriptionPlaceholder": "Add any detail that helps us understand the request",
 			"projectLabel": "Project",
 			"projectPlaceholder": "Choose a project",
+			"titleRequired": "Enter a title so the team knows what this request is about.",
+			"projectRequired": "Choose the project this request is for.",
 			"submit": "Send request",
 			"submitting": "Sending…",
 			"success": "Request sent",
@@ -4312,7 +4318,8 @@
 		"errors": {
 			"loadFailed": "Could not load this request",
 			"transitionFailed": "Could not change the status",
-			"transitionConflict": "Someone else just changed this request. Reloading."
+			"transitionConflict": "This request is now {{status}}.",
+			"transitionStale": "Someone else just changed this request. Reloading."
 		},
 		"staff": {
 			"tab": "Intake",
