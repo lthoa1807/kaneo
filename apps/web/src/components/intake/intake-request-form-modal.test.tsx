@@ -85,4 +85,30 @@ describe("IntakeRequestFormModal", () => {
 
     expect(submit).toHaveProperty("disabled", true);
   });
+
+  it("keeps Send and Cancel outside the scrolling body on a short screen", () => {
+    renderForm();
+
+    const panel = document.querySelector('[data-slot="dialog-panel"]');
+    const submit = screen.getByRole("button", { name: "intake:form.submit" });
+
+    expect(panel?.contains(submit)).toBe(false);
+    expect(
+      document.querySelector('[data-slot="dialog-popup"]')?.className,
+    ).toContain("max-h-[calc(100dvh-2rem)]");
+    // The form is the flex column that gives the panel a height to scroll in;
+    // without min-h-0 the footer is pushed past the popup's max height.
+    const form = document.querySelector("form");
+    expect(form?.className).toContain("flex");
+    expect(form?.className).toContain("min-h-0");
+    expect(form?.className).toContain("overflow-hidden");
+  });
+
+  it("starts typing in the title instead of on the panel", async () => {
+    renderForm();
+
+    await vi.waitFor(() => {
+      expect(document.activeElement).toBe(titleInput());
+    });
+  });
 });

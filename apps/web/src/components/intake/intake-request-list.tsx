@@ -27,38 +27,43 @@ export function IntakeRequestList({
   }
 
   return (
-    <ul className="divide-y divide-border">
-      {items.map((item) => (
-        <li key={item.id}>
-          <button
-            type="button"
-            onClick={() => onRowClick(item)}
-            className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-3 text-left transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:outline-none"
-          >
-            <span className="font-mono text-muted-foreground text-xs">
-              {item.displayId}
-            </span>
-            <span className="min-w-0 flex-1 truncate font-medium text-sm">
-              {item.title}
-            </span>
-            {showProject ? (
-              <span className="truncate text-muted-foreground text-xs">
-                {item.projectName}
+    <div className="@container">
+      <ul className="divide-y divide-border">
+        {items.map((item) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              onClick={() => onRowClick(item)}
+              className="touch-hitbox relative flex min-h-11 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-3 text-left transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:outline-none @min-[860px]:flex-nowrap"
+            >
+              <span className="font-mono text-muted-foreground text-xs">
+                {item.displayId}
               </span>
-            ) : null}
-            <IntakeStatusBadge status={item.status} />
-            {item.taskCount > 0 ? (
-              <IntakeProgress
-                taskCount={item.taskCount}
-                completedTaskCount={item.completedTaskCount}
-              />
-            ) : null}
-            <span className="text-muted-foreground text-xs">
-              {formatRelativeTime(item.updatedAt)}
-            </span>
-          </button>
-        </li>
-      ))}
-    </ul>
+              <span className="min-w-0 basis-full font-medium text-sm [overflow-wrap:anywhere] @min-[860px]:basis-0 @min-[860px]:grow">
+                {item.title}
+              </span>
+              {showProject ? (
+                <span className="text-muted-foreground text-xs">
+                  <span className="@min-[860px]:hidden">
+                    {t("intake:list.columns.project")}{" "}
+                  </span>
+                  {item.projectName}
+                </span>
+              ) : null}
+              <IntakeStatusBadge status={item.status} />
+              {item.taskCount > 0 ? (
+                <IntakeProgress
+                  taskCount={item.taskCount}
+                  completedTaskCount={item.completedTaskCount}
+                />
+              ) : null}
+              <span className="text-muted-foreground text-xs">
+                {formatRelativeTime(item.updatedAt)}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

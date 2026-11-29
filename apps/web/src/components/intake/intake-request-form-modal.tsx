@@ -73,12 +73,18 @@ export function IntakeRequestFormModal({
         else onOpenChange(next);
       }}
     >
-      <DialogPopup className="sm:max-w-lg">
+      <DialogPopup
+        className="sm:max-w-lg"
+        initialFocus={
+          projectId ? titleRef : () => document.getElementById(projectSelectId)
+        }
+      >
         <DialogHeader>
           <DialogTitle>{t("intake:form.title")}</DialogTitle>
           <DialogDescription>{t("intake:form.description")}</DialogDescription>
         </DialogHeader>
         <form
+          className="flex min-h-0 flex-col overflow-hidden"
           onSubmit={(event) => {
             event.preventDefault();
             if (create.isPending) return;

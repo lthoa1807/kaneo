@@ -22,23 +22,23 @@
 			"base_sha": "76ddb778ff50c78f38bf73c0aa9613202bfc54cc",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "d734ca187d2ddd1800d2441a7d3c7e193cd6343c",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P2",
 			"name": "Mobile and keyboard reachability",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P1"],
 			"scope": [
 				"apps/web/src/components/intake/**",
 				"apps/web/src/components/ui/dialog.tsx"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "d734ca187d2ddd1800d2441a7d3c7e193cd6343c",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -158,5 +158,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-11-29T09:01:29.895Z"
+	"updated_at": "2026-11-29T10:06:45.580Z"
 }

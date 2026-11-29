@@ -15,8 +15,8 @@ Branch: feature/improve-ux-portal
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Copy, states and one current step | REVIEW_REQUIRED | - |
-| P2 | Mobile and keyboard reachability | PENDING | - |
+| P1 | Copy, states and one current step | APPROVED | d734ca187d2ddd1800d2441a7d3c7e193cd6343c |
+| P2 | Mobile and keyboard reachability | REVIEW_REQUIRED | - |
 | P3 | Staff context and lifecycle actions | PENDING | - |
 | P4 | Heading, finished filter, staff queue | PENDING | - |
 | P5 | Assignee | PENDING | - |
@@ -24,6 +24,6 @@ Branch: feature/improve-ux-portal
 | P7 | Route guard and shell accessibility | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/improve-ux-portal/approvals.md)
-- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
+- P2 review: tick "P2.review.1.approve" or "P2.review.1.changes" (diff: review/p02-diff.md)
 
-Updated: 2026-11-29T09:01:29.895Z
+Updated: 2026-11-29T10:06:45.580Z

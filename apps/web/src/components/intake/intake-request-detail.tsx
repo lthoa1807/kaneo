@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { IntakeRequest } from "@/types/intake";
 import useGetIntakeActivity from "@/hooks/queries/intake/use-get-intake-activity";
@@ -27,6 +27,13 @@ export function IntakeRequestDetail({
   const { t } = useTranslation();
   const activity = useGetIntakeActivity(request.id);
   const { data: session } = authClient.useSession();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // A route change swaps the request inside the same layout: move the reading
+  // position to the new title instead of leaving focus on the old list.
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [request.id]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -43,7 +50,13 @@ export function IntakeRequestDetail({
             />
           ) : null}
         </div>
-        <h1 className="font-semibold text-xl leading-tight">{request.title}</h1>
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="font-semibold text-xl leading-tight outline-ring focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          {request.title}
+        </h1>
         <p className="text-muted-foreground text-sm">{request.projectName}</p>
         {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
       </header>

@@ -38,3 +38,21 @@ Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-
 - [x] **APPROVE P1** | by: HOALT | date: 2026-11-29 | via: plannotator | quote: "Code review completed — no changes requested." <!-- gate:P1.review.1.approve -->
 - [ ] **REQUEST CHANGES on P1** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P1.review.1.changes -->
 - [ ] **ALLOW THE AGENT TO COMMIT P1** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P1.review.1.commit -->
+
+## P2 · Mobile and keyboard reachability · authorization (attempt 1)
+Scope: apps/web/src/components/intake/**, apps/web/src/components/ui/dialog.tsx
+- [x] **AUTHORIZE the agent to start P2** | by: HOALT | date: 2026-11-29 | via: chat | quote: "bắt đầu P2" <!-- gate:P2.authorize.1 -->
+
+## P3 · Staff context and lifecycle actions · authorization (attempt 1)
+Scope: apps/web/src/components/intake/**, apps/api/src/intake/controllers/list-intake-activity.ts, apps/api/src/intake/response.ts
+- [ ] **AUTHORIZE the agent to start P3** | by: ________ | date: ____-__-__ <!-- gate:P3.authorize.1 -->
+
+## P4 · Heading, finished filter, staff queue · authorization (attempt 1)
+Scope: apps/api/src/intake/**, apps/web/src/components/intake/**, apps/web/src/fetchers/intake/**, apps/web/src/hooks/queries/intake/**, i18n/en-US.json, apps/docs/openapi.json
+- [ ] **AUTHORIZE the agent to start P4** | by: ________ | date: ____-__-__ <!-- gate:P4.authorize.1 -->
+
+## P2 · Mobile and keyboard reachability · review round 1
+Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-review.md
+- [x] **APPROVE P2** | by: HOALT | date: 2026-11-29 | via: chat | quote: "Approve p2" <!-- gate:P2.review.1.approve -->
+- [ ] **REQUEST CHANGES on P2** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P2.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P2.review.1.commit -->

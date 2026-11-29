@@ -152,6 +152,14 @@ describe("GuestRequestDetail", () => {
     expect(screen.getByText("intake:detail.stepper.label")).toBeTruthy();
   });
 
+  it("moves focus to the request title when the detail opens", () => {
+    renderDetail();
+
+    expect(document.activeElement).toBe(
+      screen.getByRole("heading", { level: 1, name: "Export invoices" }),
+    );
+  });
+
   it("names a delivered request Awaiting confirmation on the detail badge", () => {
     renderDetail();
 

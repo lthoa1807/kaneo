@@ -137,7 +137,7 @@ describe("GuestPortalPage", () => {
 
     expect(screen.getByText("intake:portal.overview")).toBeTruthy();
     expect(screen.getByText("intake:portal.overviewHint:2")).toBeTruthy();
-    expect(screen.getByText("intake:list.columns.received")).toBeTruthy();
+    expect(screen.getAllByText("intake:list.columns.received")).toHaveLength(3);
     expect(screen.getAllByText("3 days ago")).toHaveLength(2);
     expect(
       screen.getByRole("button", {

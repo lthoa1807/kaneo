@@ -1,0 +1,105 @@
+{
+	"schema_version": "1",
+	"phase": "P2",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' && ocr delegate rule --format json apps/web/src/components/intake apps/web/src/components/ui/dialog.tsx",
+	"scope": [
+		"apps/web/src/components/intake/**",
+		"apps/web/src/components/ui/dialog.tsx"
+	],
+	"rules_applied": [
+		"default (correctness, security, performance, maintainability, test coverage)",
+		"ts/tsx"
+	],
+	"findings": [
+		{
+			"id": "P2-F1",
+			"severity": "Medium",
+			"file": "apps/web/src/components/intake/intake-request-list.tsx",
+			"line": "timestamp cell",
+			"finding": "The stacked staff row labelled `updatedAt` with `intake:list.columns.received` (\"Received\"), which misnames the time.",
+			"status": "resolved",
+			"resolution": "Dropped the label from the staff timestamp; the prototype's \"Updated\" label needs a new i18n key and moves to P4."
+		},
+		{
+			"id": "P2-F2",
+			"severity": "Medium",
+			"file": "apps/web/src/components/ui/dialog.tsx",
+			"line": "DialogPopup max height",
+			"finding": "`max-h-full` resolves against the auto-sized grid row, not the viewport, so a 320\u00d7568 dialog could push Send/Cancel below the fold.",
+			"status": "resolved",
+			"resolution": "Capped at `calc(100dvh - 2rem)` (mobile sheet `- 3rem`); header/footer stay outside the scrolling `DialogPanel`."
+		},
+		{
+			"id": "P2-F3",
+			"severity": "Medium",
+			"file": "apps/web/src/components/intake/intake-request-form-modal.tsx",
+			"line": "DialogPopup initialFocus",
+			"finding": "Base UI's default initial focus could land on the close button or the scroll viewport instead of a field.",
+			"status": "resolved",
+			"resolution": "`initialFocus` names the project picker (guest) or the title field; covered by a test."
+		},
+		{
+			"id": "P2-F4",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/intake-request-detail.tsx",
+			"line": "useEffect focus",
+			"finding": "`headingRef.current?.focus()` cannot be asserted in jsdom beyond `document.activeElement`; scroll behaviour and the visible ring need a browser.",
+			"status": "open",
+			"resolution": "Browser pass at 375/320."
+		},
+		{
+			"id": "P2-F5",
+			"severity": "Low",
+			"file": "apps/web/src/routes/**/requests/$requestId_.tsx",
+			"line": "h-full overflow-y-auto",
+			"finding": "Both detail routes wrap the intake detail in an `overflow-y-auto` div inside the shell's own `overflow-auto`, so axe could still report `scrollable-region-focusable` at short viewports.",
+			"status": "open",
+			"resolution": "Route files are outside P2 scope and the shell is P7 (UX-06/08); record it in the P7 axe baseline."
+		},
+		{
+			"id": "P2-F6",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/guest-request-list.test.tsx",
+			"line": "class assertions",
+			"finding": "The new list tests assert Tailwind class names, so a styling refactor breaks them without a behaviour change.",
+			"status": "open",
+			"resolution": "Accepted: jsdom cannot compute container queries or media queries; the browser pass carries the visual proof."
+		},
+		{
+			"id": "P2-F7",
+			"severity": "High",
+			"file": "apps/web/src/components/intake/guest-request-list.tsx",
+			"line": 62,
+			"finding": "Row used `touch-hitbox` without `relative`; the 44 px ::after hit area anchors to the nearest positioned ancestor, so on a phone an invisible target for one row could sit over another part of the list. Same at intake-request-list.tsx:37.",
+			"status": "resolved",
+			"resolution": "Both rows now carry `relative` (matching intake-summary.tsx)."
+		},
+		{
+			"id": "P2-F8",
+			"severity": "High",
+			"file": "apps/web/src/components/intake/intake-request-form-modal.tsx",
+			"line": 86,
+			"finding": "The <form> between DialogPopup and DialogPanel was a plain block, so the panel could not shrink: capping the popup's height left the form's full content height and drew Send/Cancel below the max-height box, off a 320x568 screen.",
+			"status": "resolved",
+			"resolution": "Form is now `flex min-h-0 flex-col overflow-hidden`, giving the ScrollArea a bounded height to scroll in; covered by class assertions in the dialog test."
+		},
+		{
+			"id": "P2-F9",
+			"severity": "High",
+			"file": "apps/web/src/components/intake/guest-request-list.tsx",
+			"line": 69,
+			"finding": "Browser check at 320 px showed the row id sharing the first flex line with the title, squeezing the title to 43 px wide and 100 px tall (a vertical word column).",
+			"status": "resolved",
+			"resolution": "Title is `basis-full` below 860 px (`@min-[860px]:basis-auto` in the grid; the staff row uses `@min-[860px]:basis-0 grow`); re-measured at 254 px full width."
+		}
+	],
+	"summary": {
+		"critical": 0,
+		"high": 3,
+		"medium": 3,
+		"low": 3,
+		"resolved": 6,
+		"open": 3
+	}
+}
