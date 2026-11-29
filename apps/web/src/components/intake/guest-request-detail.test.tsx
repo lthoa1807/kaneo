@@ -174,6 +174,13 @@ describe("GuestRequestDetail", () => {
     expect(screen.queryByText("REQ-1")).toBeTruthy();
   });
 
+  it("never shows who asked: the guest only reaches their own request", () => {
+    renderDetail();
+
+    expect(screen.queryByText("intake:staff.requestedBy")).toBeNull();
+    expect(screen.queryByText("intake:staff.guest")).toBeNull();
+  });
+
   it("names the new status and offers reload when the action is stale", async () => {
     const { HttpError } = await import("@/lib/http-error");
     refetch.mockResolvedValue({

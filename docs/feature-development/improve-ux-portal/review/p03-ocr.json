@@ -1,0 +1,88 @@
+{
+	"schema_version": "1",
+	"phase": "P3",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' && ocr delegate rule --format json apps/web/src/components/intake apps/api/src/intake/controllers/list-intake-activity.ts",
+	"scope": [
+		"apps/web/src/components/intake/**",
+		"apps/api/src/intake/controllers/list-intake-activity.ts",
+		"apps/api/src/intake/response.ts"
+	],
+	"rules_applied": [
+		"default (correctness, security, performance, maintainability, test coverage)",
+		"ts/tsx"
+	],
+	"findings": [
+		{
+			"id": "P3-F1",
+			"severity": "Medium",
+			"file": "apps/web/src/components/intake/staff-request-detail.tsx",
+			"line": "requesterName",
+			"finding": "The requester name is resolved from the workspace member list on every detail view, and a deleted account leaves no requester row.",
+			"status": "resolved",
+			"resolution": "Accepted for P3: the hook is cached and already used by list rows; P4 should return createdByName from the API (the staff queue needs the requester too)."
+		},
+		{
+			"id": "P3-F2",
+			"severity": "Medium",
+			"file": "apps/api/src/intake/controllers/list-intake-activity.ts",
+			"line": "items filter",
+			"finding": "Deduping the confirmed pair on the read path leaves both rows in intake_activity, so a direct table reader would still see two entries.",
+			"status": "resolved",
+			"resolution": "Deliberate: transition-intake-request.ts is outside the P3 scope paths, and this endpoint is the only reader of intake_activity. Verified against the dev database that the pair is written in one transaction."
+		},
+		{
+			"id": "P3-F3",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/intake-activity-list.tsx",
+			"line": "actor",
+			"finding": "intake:staff.guest (\"Guest\") is a badge label reused as an activity actor mid-sentence.",
+			"status": "resolved",
+			"resolution": "The word reads correctly in both places; the branch carries a comment explaining the staff/guest split."
+		},
+		{
+			"id": "P3-F4",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/staff-request-detail.tsx",
+			"line": "FINISHED_TASK_STATUSES",
+			"finding": "The done/archived rule is duplicated from get-intake-request.ts and can drift.",
+			"status": "open",
+			"resolution": "Accepted; the comment names the source. P4 can extract one helper when the queue shows the same counts."
+		},
+		{
+			"id": "P3-F5",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/intake-request-detail.tsx",
+			"line": "props",
+			"finding": "requester and showProgress add staff-only props to the shared detail.",
+			"status": "open",
+			"resolution": "Accepted: guests pass neither, so their surface is unchanged."
+		},
+		{
+			"id": "P3-F6",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/intake-activity-list.tsx",
+			"line": "delivered lines",
+			"finding": "Staff read the guest-facing \"delivered this request for your review\" sentence.",
+			"status": "open",
+			"resolution": "Needs two copy variants and no AC asks for it; recorded for a copy pass."
+		},
+		{
+			"id": "P3-F7",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/*.test.tsx",
+			"line": "new cases",
+			"finding": "Assertions depend on i18n keys and on mocked member/column hooks.",
+			"status": "open",
+			"resolution": "Accepted; the browser pass in review/p03-browser.md is the visual proof."
+		}
+	],
+	"summary": {
+		"critical": 0,
+		"high": 0,
+		"medium": 2,
+		"low": 5,
+		"resolved": 3,
+		"open": 4
+	}
+}

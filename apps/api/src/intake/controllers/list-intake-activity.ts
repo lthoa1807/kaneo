@@ -20,7 +20,7 @@ async function listIntakeActivity(c: Context, requestId: string) {
     ? undefined
     : (GUEST_VISIBLE_ACTIVITY_TYPES as unknown as string[]);
 
-  const items = await db
+  const rows = await db
     .select({
       id: schema.intakeActivityTable.id,
       type: schema.intakeActivityTable.type,
@@ -39,6 +39,16 @@ async function listIntakeActivity(c: Context, requestId: string) {
         : eq(schema.intakeActivityTable.intakeRequestId, requestId),
     )
     .orderBy(desc(schema.intakeActivityTable.createdAt));
+
+  const items = rows.filter(
+    // A confirm writes a status_changed row and a confirmed row in the same
+    // transaction (transition-intake-request.ts); the trail shows it once.
+    (item) =>
+      !(
+        item.type === "status_changed" &&
+        (item.eventData as { to?: unknown } | null)?.to === "confirmed"
+      ),
+  );
 
   return {
     items: items.map((item) => ({

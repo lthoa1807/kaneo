@@ -10,11 +10,8 @@ import { HttpError } from "@/lib/http-error";
 import { toast } from "@/lib/toast";
 import { guestStatusLabelKey } from "./intake-groups";
 import { IntakeRequestDetail } from "./intake-request-detail";
-import {
-  type IntakeAction,
-  type IntakeStatus,
-  guestActionsFor,
-} from "./intake-status";
+import { actionsFor, type IntakeAction } from "./intake-actions";
+import type { IntakeStatus } from "./intake-status";
 import { RequestNoteDialog } from "./request-note-dialog";
 
 type GuestRequestDetailProps = {
@@ -97,7 +94,7 @@ export function GuestRequestDetail({
     );
   };
 
-  const actions = guestActionsFor(data.status).map((action) => (
+  const actions = actionsFor(data.status, "guest").map((action) => (
     <Button
       key={action.to}
       variant={action.noteRequired ? "outline" : "default"}

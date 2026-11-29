@@ -16,14 +16,14 @@ Branch: feature/improve-ux-portal
 | Phase | Name | Status | Commit |
 |---|---|---|---|
 | P1 | Copy, states and one current step | APPROVED | d734ca187d2ddd1800d2441a7d3c7e193cd6343c |
-| P2 | Mobile and keyboard reachability | REVIEW_REQUIRED | - |
-| P3 | Staff context and lifecycle actions | PENDING | - |
+| P2 | Mobile and keyboard reachability | APPROVED | 1b01855cf9dc4a842c7e636731f1dfd9acd792b2 |
+| P3 | Staff context and lifecycle actions | REVIEW_REQUIRED | - |
 | P4 | Heading, finished filter, staff queue | PENDING | - |
 | P5 | Assignee | PENDING | - |
 | P6 | Read-only staff scope | PENDING | - |
 | P7 | Route guard and shell accessibility | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/improve-ux-portal/approvals.md)
-- P2 review: tick "P2.review.1.approve" or "P2.review.1.changes" (diff: review/p02-diff.md)
+- P3 review: tick "P3.review.1.approve" or "P3.review.1.changes" (diff: review/p03-diff.md)
 
-Updated: 2026-11-29T10:06:45.580Z
+Updated: 2026-11-29T13:14:56.911Z

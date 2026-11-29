@@ -45,7 +45,7 @@ Scope: apps/web/src/components/intake/**, apps/web/src/components/ui/dialog.tsx
 
 ## P3 · Staff context and lifecycle actions · authorization (attempt 1)
 Scope: apps/web/src/components/intake/**, apps/api/src/intake/controllers/list-intake-activity.ts, apps/api/src/intake/response.ts
-- [ ] **AUTHORIZE the agent to start P3** | by: ________ | date: ____-__-__ <!-- gate:P3.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P3** | by: HOALT | date: 2026-11-29 | via: chat | quote: "Bắt đầu p3" <!-- gate:P3.authorize.1 -->
 
 ## P4 · Heading, finished filter, staff queue · authorization (attempt 1)
 Scope: apps/api/src/intake/**, apps/web/src/components/intake/**, apps/web/src/fetchers/intake/**, apps/web/src/hooks/queries/intake/**, i18n/en-US.json, apps/docs/openapi.json
@@ -56,3 +56,9 @@ Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-
 - [x] **APPROVE P2** | by: HOALT | date: 2026-11-29 | via: chat | quote: "Approve p2" <!-- gate:P2.review.1.approve -->
 - [ ] **REQUEST CHANGES on P2** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P2.review.1.changes -->
 - [ ] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P2.review.1.commit -->
+
+## P3 · Staff context and lifecycle actions · review round 1
+Report: execution/p03.md · diff: review/p03-diff.md · code review: review/p03-review.md
+- [x] **APPROVE P3** | by: HOALT | date: 2026-11-29 | via: chat | quote: "approve P3" <!-- gate:P3.review.1.approve -->
+- [ ] **REQUEST CHANGES on P3** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P3.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P3** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P3.review.1.commit -->

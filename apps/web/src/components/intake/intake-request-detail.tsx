@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Badge } from "@/components/ui/badge";
 import type { IntakeRequest } from "@/types/intake";
 import useGetIntakeActivity from "@/hooks/queries/intake/use-get-intake-activity";
 import { authClient } from "@/lib/auth-client";
@@ -16,6 +17,13 @@ type IntakeRequestDetailProps = {
   showStepper?: boolean;
   /** Guest wording for the badge, e.g. `delivered` → "Awaiting confirmation". */
   statusLabel?: string;
+  /** Staff read the count next to the linked tasks instead of a header bar. */
+  showProgress?: boolean;
+  /**
+   * Staff only: who sent the request. Guests are ownership-scoped, so they
+   * never see it and the activity keeps its You/Team wording.
+   */
+  requester?: { id: string; name: string } | null;
 };
 
 export function IntakeRequestDetail({
@@ -23,6 +31,8 @@ export function IntakeRequestDetail({
   actions,
   showStepper,
   statusLabel,
+  showProgress = true,
+  requester,
 }: IntakeRequestDetailProps) {
   const { t } = useTranslation();
   const activity = useGetIntakeActivity(request.id);
@@ -43,7 +53,7 @@ export function IntakeRequestDetail({
             {request.displayId}
           </span>
           <IntakeStatusBadge status={request.status} label={statusLabel} />
-          {request.taskCount > 0 ? (
+          {showProgress && request.taskCount > 0 ? (
             <IntakeProgress
               taskCount={request.taskCount}
               completedTaskCount={request.completedTaskCount}
@@ -58,6 +68,14 @@ export function IntakeRequestDetail({
           {request.title}
         </h1>
         <p className="text-muted-foreground text-sm">{request.projectName}</p>
+        {requester ? (
+          <p className="flex flex-wrap items-center gap-2 text-sm">
+            <span>
+              {t("intake:staff.requestedBy", { name: requester.name })}
+            </span>
+            <Badge variant="outline">{t("intake:staff.guest")}</Badge>
+          </p>
+        ) : null}
         {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
       </header>
 
@@ -75,6 +93,7 @@ export function IntakeRequestDetail({
           <IntakeActivityList
             items={activity.data.items}
             currentUserId={session?.user.id}
+            requesterId={requester?.id}
           />
         ) : null}
       </section>

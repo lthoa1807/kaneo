@@ -66,6 +66,15 @@ vi.mock("@/hooks/queries/column/use-get-columns", () => ({
   useGetColumns: () => ({ data: [{ slug: "to-do", name: "To do" }] }),
 }));
 
+vi.mock(
+  "@/hooks/queries/workspace-users/use-get-active-workspace-users",
+  () => ({
+    useGetActiveWorkspaceUsers: () => ({
+      data: { members: [{ userId: "guest-1", user: { name: "Ada Guest" } }] },
+    }),
+  }),
+);
+
 vi.mock("@/hooks/use-workspace-permission", () => ({
   useWorkspacePermission: () => ({
     canUpdateIntake: () => permissions.canUpdateIntake,
@@ -213,5 +222,45 @@ describe("StaffRequestDetail", () => {
 
     expect(screen.getByText("intake:staff.linkedTasks")).toBeTruthy();
     expect(screen.getByText("PE-12 · Build the export")).toBeTruthy();
+  });
+
+  it("shows each linked task's state next to the progress", () => {
+    renderDetail();
+
+    // The header bar is guest-only, so the count appears once, in the heading.
+    expect(screen.getAllByText("intake:detail.tasksProgress")).toHaveLength(1);
+    expect(screen.getByText("To do")).toBeTruthy();
+  });
+
+  it("names the requester on staff detail", () => {
+    renderDetail();
+
+    expect(screen.getByText("intake:staff.requestedBy")).toBeTruthy();
+    expect(screen.getByText("intake:staff.guest")).toBeTruthy();
+  });
+
+  it("says the guest is awaited and offers nothing on a delivered request", () => {
+    request.status = "delivered";
+    renderDetail();
+
+    expect(screen.getByText("intake:staff.waitingForGuest")).toBeTruthy();
+    for (const action of [
+      "intake:detail.action.triaged",
+      "intake:detail.action.approved",
+      "intake:detail.action.rejected",
+      "intake:staff.attachTask",
+    ]) {
+      expect(screen.queryByRole("button", { name: action })).toBeNull();
+    }
+  });
+
+  it("tells a viewer the guest is awaited, with no actions", () => {
+    permissions.canUpdateIntake = false;
+    permissions.canManageIntake = false;
+    request.status = "delivered";
+    renderDetail();
+
+    expect(screen.getByText("intake:staff.waitingForGuestViewer")).toBeTruthy();
+    expect(screen.queryAllByRole("button").length).toBe(0);
   });
 });

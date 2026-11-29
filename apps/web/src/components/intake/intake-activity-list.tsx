@@ -15,7 +15,6 @@ function lineFor(
   item: IntakeActivity,
   actor: string,
   deliveryOrdinal: number,
-  hasConfirmedEntry: boolean,
 ): Line | null {
   if (item.type === "created") {
     return { key: "intake:activity.created", params: { actor } };
@@ -57,10 +56,7 @@ function lineFor(
       case "rejected":
         return { key: "intake:activity.rejected", params: { actor, note } };
       case "confirmed":
-        // A confirm writes both a status_changed and a confirmed row.
-        return hasConfirmedEntry
-          ? null
-          : { key: "intake:activity.confirmed", params: { actor } };
+        return { key: "intake:activity.confirmed", params: { actor } };
       default:
         return item.content
           ? { text: item.content }
@@ -76,9 +72,12 @@ function lineFor(
 export function IntakeActivityList({
   items,
   currentUserId,
+  requesterId,
 }: {
   items: IntakeActivity[];
   currentUserId?: string | null;
+  /** Staff view: rows written by the guest who owns the request. */
+  requesterId?: string | null;
 }) {
   const { t } = useTranslation();
   // task_linked is staff-internal; the API already filters it for guests.
@@ -92,7 +91,6 @@ export function IntakeActivityList({
     );
   }
 
-  const hasConfirmedEntry = visible.some((item) => item.type === "confirmed");
   const deliveryItems = visible.filter(
     (item) =>
       item.type === "status_changed" &&
@@ -107,16 +105,15 @@ export function IntakeActivityList({
   return (
     <ul className="space-y-3">
       {visible.map((item) => {
-        const actor =
-          item.userId && item.userId === currentUserId
-            ? t("intake:activity.you")
-            : t("intake:activity.team");
-        const line = lineFor(
-          item,
-          actor,
-          deliveryOrdinals.get(item.id) ?? 0,
-          hasConfirmedEntry,
-        );
+        // Staff read the owner's rows as "Guest" rather than lumping them in
+        // with the team; guests keep You/Team, since they never see a name.
+        let actor = t("intake:activity.team");
+        if (item.userId && item.userId === currentUserId) {
+          actor = t("intake:activity.you");
+        } else if (requesterId !== undefined && item.userId === requesterId) {
+          actor = t("intake:staff.guest");
+        }
+        const line = lineFor(item, actor, deliveryOrdinals.get(item.id) ?? 0);
         if (!line) return null;
         return (
           <li key={item.id} className="flex flex-col gap-0.5 text-sm">
