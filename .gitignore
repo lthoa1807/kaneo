@@ -63,6 +63,9 @@ apps/web/.tanstack/
 *.tsbuildinfo
 .vitest/
 
+# UX review evidence images, generated locally from the prototype
+docs/ux-control/**/*.png
+
 # Local browser-test screenshots
 dogfood-output/
 .env.uat

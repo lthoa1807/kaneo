@@ -1,0 +1,126 @@
+{
+	"success": true,
+	"data": {
+		"axeVersion": "4.12.1",
+		"counts": {
+			"inapplicable": 52,
+			"incomplete": 1,
+			"passes": 37,
+			"violations": 1
+		},
+		"incomplete": [
+			{
+				"help": "Elements must meet minimum color contrast ratio thresholds",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+				"id": "color-contrast",
+				"impact": "serious",
+				"nodeCount": 23,
+				"nodes": [
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span class=\"truncate text-sm font-medium text-foreground \">UX Review Intake</span>",
+						"target": [".text-foreground.truncate.text-sm"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span data-slot=\"avatar-fallback\" class=\"flex size-full items-center justify-center rounded-full bg-muted text-xs font-medium border border-border/30\">UG</span>",
+						"target": [".bg-muted"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span>My requests</span>",
+						"target": ["#base-ui-_r_10_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span class=\"text-xs font-normal text-card-foreground\">UX Review Intake</span>",
+						"target": [".active > .font-normal.text-card-foreground.text-xs"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span class=\"truncate text-xs font-normal text-card-foreground\">My requests</span>",
+						"target": [".font-normal.text-card-foreground.truncate"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<h1 class=\"font-semibold text-2xl tracking-tight\">My requests</h1>",
+						"target": ["h1"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.269 0 none)",
+						"html": "<button type=\"button\" class=\"relative inline-flex...\" data-slot=\"button\">",
+						"target": [
+							".not-disabled\\:inset-shadow-\\[0_1px_--theme\\(--color-white\\/16\\%\\)\\]"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<p class=\"text-sm\">2 requests are ready for your confirmation</p>",
+						"target": [".bg-secondary\\/40 > p"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<button type=\"button\" class=\"relative inline-flex...\" data-slot=\"button\">",
+						"target": [
+							".bg-secondary\\/40 > .px-\\[calc\\(--spacing\\(2\\.5\\)-1px\\)\\].sm\\:h-7[data-slot=\"button\"]"
+						]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<h2 id=\"intake-summary-heading\" class=\"font-medium text-sm\">Overview</h2>",
+						"target": ["#intake-summary-heading"]
+					}
+				],
+				"tags": [
+					"cat.color",
+					"wcag2aa",
+					"wcag143",
+					"TTv5",
+					"TT13.c",
+					"EN-301-549",
+					"EN-9.1.4.3",
+					"ACT",
+					"RGAAv4",
+					"RGAA-3.2.1"
+				]
+			}
+		],
+		"lifecycle": {
+			"effectiveLaunch": {
+				"browserLaunched": true,
+				"engine": "chrome",
+				"launchHash": 5593648669568132220
+			},
+			"launched": false,
+			"relaunchedBrowser": false,
+			"restartedBackground": false,
+			"restoreStatus": "not_configured",
+			"reused": true,
+			"saveStatus": "not_attempted"
+		},
+		"url": "http://localhost:5173/dashboard/workspace/Xqd7nh8dagAunFI9EeNRAJkFdsUPj4Ms/my-requests",
+		"violations": [
+			{
+				"help": "All page content should be contained by landmarks",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/region?application=axeAPI",
+				"id": "region",
+				"impact": "moderate",
+				"nodeCount": 2,
+				"nodes": [
+					{
+						"failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+						"html": "<div class=\"flex items-center justify-center px-2 py-1.5\"><a href=\"https://github.com/usekaneo/kaneo/blob/main/CHANGELOG.md\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs text-muted-foreground hover:text-foreground transition-colors duration-200\">v2.50.0</a></div>",
+						"target": [".py-1\\.5"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+						"html": "<label class=\"inline-flex items-center gap-2 text-base/4.5 sm:text-sm/4 font-medium text-foreground sr-only\" data-slot=\"label\" for=\"_r_8_\" id=\"_r_8_-label\">Toggle theme</label>",
+						"target": ["#_r_8_-label"]
+					}
+				],
+				"tags": ["cat.keyboard", "best-practice", "RGAAv4", "RGAA-9.2.1"]
+			}
+		]
+	},
+	"error": null
+}

@@ -1,0 +1,124 @@
+{
+	"success": true,
+	"data": {
+		"axeVersion": "4.12.1",
+		"counts": {
+			"inapplicable": 50,
+			"incomplete": 1,
+			"passes": 39,
+			"violations": 1
+		},
+		"incomplete": [
+			{
+				"help": "Elements must meet minimum color contrast ratio thresholds",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+				"id": "color-contrast",
+				"impact": "serious",
+				"nodeCount": 33,
+				"nodes": [
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span class=\"truncate text-sm font-medium text-foreground \">UX Review Intake</span>",
+						"target": [".text-foreground.truncate.text-sm"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span data-slot=\"avatar-fallback\" class=\"flex size-full items-center justify-center rounded-full bg-muted text-xs font-medium border border-border/30\">UP</span>",
+						"target": [".bg-muted"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>Home</span>",
+						"target": ["#base-ui-_r_v_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>Overview</span>",
+						"target": ["#base-ui-_r_11_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>Inbox</span>",
+						"target": ["#base-ui-_r_13_ > span:nth-child(2)"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span class=\"ml-auto flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full px-1 text-[11px] tabular-nums bg-foreground font-semibold text-background\">50</span>",
+						"target": [".ml-auto"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>My tasks</span>",
+						"target": ["#base-ui-_r_15_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span>Members</span>",
+						"target": ["#base-ui-_r_17_ > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Could not parse color string oklch(0.97 0 none)",
+						"html": "<span>Projects</span>",
+						"target": [".transition-\\[margin\\,opacity\\] > span"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+						"html": "<span class=\"min-w-0 flex-1 truncate\">Website refresh</span>",
+						"target": [
+							".group\\/menu-item[data-kaneo-sortable=\"\"][data-sidebar=\"menu-item\"]:nth-child(1) > .peer\\/menu-button.transition-\\[width\\,height\\,padding\\][data-slot=\"sidebar-menu-button\"] > .flex-1.min-w-0.truncate"
+						]
+					}
+				],
+				"tags": [
+					"cat.color",
+					"wcag2aa",
+					"wcag143",
+					"TTv5",
+					"TT13.c",
+					"EN-301-549",
+					"EN-9.1.4.3",
+					"ACT",
+					"RGAAv4",
+					"RGAA-3.2.1"
+				]
+			}
+		],
+		"lifecycle": {
+			"effectiveLaunch": {
+				"browserLaunched": true,
+				"engine": "chrome",
+				"launchHash": 5593648669568132220
+			},
+			"launched": false,
+			"relaunchedBrowser": false,
+			"restartedBackground": false,
+			"restoreStatus": "not_configured",
+			"reused": true,
+			"saveStatus": "not_attempted"
+		},
+		"url": "http://localhost:5173/dashboard/workspace/Xqd7nh8dagAunFI9EeNRAJkFdsUPj4Ms/intake",
+		"violations": [
+			{
+				"help": "All page content should be contained by landmarks",
+				"helpUrl": "https://dequeuniversity.com/rules/axe/4.12/region?application=axeAPI",
+				"id": "region",
+				"impact": "moderate",
+				"nodeCount": 2,
+				"nodes": [
+					{
+						"failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+						"html": "<div class=\"flex items-center justify-center px-2 py-1.5\"><a href=\"https://github.com/usekaneo/kaneo/blob/main/CHANGELOG.md\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-xs text-muted-foreground hover:text-foreground transition-colors duration-200\">v2.50.0</a></div>",
+						"target": [".py-1\\.5"]
+					},
+					{
+						"failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+						"html": "<label class=\"inline-flex items-center gap-2 text-base/4.5 sm:text-sm/4 font-medium text-foreground sr-only\" data-slot=\"label\" for=\"_r_3_\" id=\"_r_3_-label\">Toggle theme</label>",
+						"target": ["#_r_3_-label"]
+					}
+				],
+				"tags": ["cat.keyboard", "best-practice", "RGAAv4", "RGAA-9.2.1"]
+			}
+		]
+	},
+	"error": null
+}
