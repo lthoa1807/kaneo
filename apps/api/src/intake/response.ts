@@ -39,6 +39,10 @@ export const intakeRequestSchema = z.object({
 });
 
 export const intakeRequestListItemSchema = intakeRequestSchema.extend({
+  createdByName: z.string().nullable().openapi({
+    description:
+      "Display name of the account that submitted the request; the queue's requester cell and its search use it.",
+  }),
   taskCount: z.number().openapi({
     description: "Linked tasks, across all statuses.",
   }),
@@ -56,10 +60,11 @@ export const intakeRequestListSchema = z.object({
       waiting: z.number(),
       in_progress: z.number(),
       awaiting: z.number(),
+      finished: z.number(),
     })
     .openapi({
       description:
-        "Totals for the guest summary: same access scope and projectId, ignoring group/status filters and pagination. `all` includes finished requests; the other three only count open work.",
+        "Totals for the portal summary and the staff queue: same access scope and filters except group/status/search, ignoring pagination. `all` includes finished requests; waiting/in_progress/awaiting only count open work; `finished` is `confirmed` + `rejected`.",
     }),
   page: z.number(),
   pageSize: z.number(),

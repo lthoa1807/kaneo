@@ -2,9 +2,11 @@ import { useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import {
+  groupLabelKey,
   INTAKE_GROUPS,
   type IntakeGroupFilter,
   type IntakeGroupKey,
+  type IntakeSurface,
 } from "./intake-groups";
 
 export type IntakeCounts = {
@@ -12,6 +14,8 @@ export type IntakeCounts = {
   waiting: number;
   in_progress: number;
   awaiting: number;
+  /** Optional: an older API never sends it, and the row then reads "—". */
+  finished?: number;
 };
 
 const RADIUS = 42;
@@ -91,22 +95,32 @@ function LegendRow({
 }: {
   group: IntakeGroupFilter;
   label: string;
-  count: number;
+  count?: number;
   total: number;
   selected: boolean;
   onSelect: (group: IntakeGroupFilter) => void;
 }) {
   const { t } = useTranslation();
-  const showPercent = group !== "all";
-  const swatch = group === "all" ? null : SWATCH_CLASS[group];
-  const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+  // Finished work is outside the ring, so it carries no share of the donut.
+  const showPercent = group !== "all" && group !== "finished";
+  const swatch =
+    group === "all"
+      ? null
+      : group === "finished"
+        ? "border border-muted-foreground"
+        : SWATCH_CLASS[group];
+  const percent = count && total > 0 ? Math.round((count / total) * 100) : 0;
 
   return (
     <li className={group === "all" ? "sm:col-span-2" : undefined}>
       <button
         type="button"
         aria-pressed={selected}
-        aria-label={t("intake:portal.legendName", { label, count })}
+        aria-label={
+          count === undefined
+            ? t("intake:portal.legendNameUnavailable", { label })
+            : t("intake:portal.legendName", { label, count })
+        }
         onClick={() => onSelect(group)}
         className={cn(
           "touch-hitbox relative flex min-h-8 w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-xs hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
@@ -120,7 +134,11 @@ function LegendRow({
           />
         ) : null}
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        <span className="tabular-nums">{count}</span>
+        {count === undefined ? (
+          <span aria-hidden="true">—</span>
+        ) : (
+          <span className="tabular-nums">{count}</span>
+        )}
         {showPercent ? (
           <span className="w-8 text-right text-[11px] text-muted-foreground tabular-nums">
             {percent}%
@@ -135,10 +153,13 @@ export function IntakeSummary({
   counts,
   selected,
   onSelect,
+  surface = "guest",
 }: {
   counts?: IntakeCounts;
   selected: IntakeGroupFilter;
   onSelect: (group: IntakeGroupFilter) => void;
+  /** The staff queue renames the same groups in its own words. */
+  surface?: IntakeSurface;
 }) {
   const { t } = useTranslation();
 
@@ -149,7 +170,7 @@ export function IntakeSummary({
         <div className="flex flex-col items-center gap-4 sm:flex-row">
           <Skeleton className="size-24 shrink-0 rounded-full" />
           <div className="flex w-full flex-col gap-0.5">
-            {Array.from({ length: 3 }, (_, index) => (
+            {Array.from({ length: 4 }, (_, index) => (
               <Skeleton key={index} className="h-8 w-full" />
             ))}
             <Skeleton className="my-1 h-px w-full" />
@@ -184,7 +205,7 @@ export function IntakeSummary({
             <LegendRow
               key={group.key}
               group={group.key}
-              label={t(`intake:portal.group.${group.key}`)}
+              label={t(groupLabelKey(surface, group.key))}
               count={counts[group.key]}
               total={active}
               selected={selected === group.key}
@@ -193,8 +214,16 @@ export function IntakeSummary({
           ))}
           <li aria-hidden="true" className="col-span-full my-1 border-t" />
           <LegendRow
+            group="finished"
+            label={t(groupLabelKey(surface, "finished"))}
+            count={counts.finished}
+            total={active}
+            selected={selected === "finished"}
+            onSelect={onSelect}
+          />
+          <LegendRow
             group="all"
-            label={t("intake:portal.group.all")}
+            label={t(groupLabelKey(surface, "all"))}
             count={counts.all}
             total={counts.all}
             selected={selected === "all"}

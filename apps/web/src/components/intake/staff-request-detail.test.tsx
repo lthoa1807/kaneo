@@ -28,6 +28,7 @@ const request: IntakeRequest = {
   description: "CSV please",
   status: "new",
   createdById: "guest-1",
+  createdByName: null,
   requesterName: "Guest",
   requesterEmail: "guest@example.com",
   sourceType: "web",
@@ -65,15 +66,6 @@ vi.mock("@/hooks/mutations/intake/use-attach-intake-task", () => ({
 vi.mock("@/hooks/queries/column/use-get-columns", () => ({
   useGetColumns: () => ({ data: [{ slug: "to-do", name: "To do" }] }),
 }));
-
-vi.mock(
-  "@/hooks/queries/workspace-users/use-get-active-workspace-users",
-  () => ({
-    useGetActiveWorkspaceUsers: () => ({
-      data: { members: [{ userId: "guest-1", user: { name: "Ada Guest" } }] },
-    }),
-  }),
-);
 
 vi.mock("@/hooks/use-workspace-permission", () => ({
   useWorkspacePermission: () => ({

@@ -101,7 +101,7 @@ const listIntakeRequestsRoute = createRoute({
   tags: ["Intake"],
   summary: "List intake requests",
   description:
-    "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName and linked-task progress counts.",
+    "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName, the requester name and linked-task progress counts. `q` matches the title, requester name or requester email; `group=finished` returns confirmed and rejected requests.",
   middleware: [
     workspaceAccess.fromParam("workspaceId"),
     requireWorkspacePermission({ intakeRequest: ["read"] }),
@@ -261,12 +261,13 @@ const intake = apiRouter<BaseVariables & { workspaceId: string }>()
   )
   .openapi(listIntakeRequestsRoute, async (c) => {
     const { workspaceId } = c.req.valid("param");
-    const { projectId, status, group, page, limit } = c.req.valid("query");
+    const { projectId, status, group, q, page, limit } = c.req.valid("query");
     return c.json(
       await listIntakeRequests(c, workspaceId, {
         projectId,
         status,
         group,
+        q,
         page,
         limit,
       }),

@@ -1,8 +1,9 @@
 import type { IntakeStatus } from "./intake-status";
 
 /**
- * Guest portal groups. Mirrors the API's `group` values: finished requests
- * (`confirmed`/`rejected`) belong to no group and only appear in `all`.
+ * The filter groups, mirrored from the API's `group` values. `finished` is a
+ * filter and a count only: it never enters the donut, and a finished row keeps
+ * its own status label ("Completed"/"Declined"), never the group's name.
  */
 export const INTAKE_GROUPS = [
   { key: "waiting", statuses: ["new", "triaged"] },
@@ -17,7 +18,34 @@ export const INTAKE_GROUPS = [
 }>;
 
 export type IntakeGroupKey = (typeof INTAKE_GROUPS)[number]["key"];
-export type IntakeGroupFilter = IntakeGroupKey | "all";
+export type IntakeGroupFilter = IntakeGroupKey | "finished" | "all";
+
+export type IntakeSurface = "guest" | "staff";
+
+const LABEL_KEYS = {
+  guest: {
+    waiting: "intake:portal.group.waiting",
+    in_progress: "intake:portal.group.in_progress",
+    awaiting: "intake:portal.group.awaiting",
+    finished: "intake:portal.group.finished",
+    all: "intake:portal.group.all",
+  },
+  staff: {
+    waiting: "intake:staff.group.triage",
+    in_progress: "intake:staff.group.progress",
+    awaiting: "intake:staff.group.awaiting",
+    finished: "intake:portal.group.finished",
+    all: "intake:portal.group.all",
+  },
+} as const satisfies Record<IntakeSurface, Record<IntakeGroupFilter, string>>;
+
+/** Guest copy says what happens next; staff copy uses the queue's own words. */
+export function groupLabelKey(
+  surface: IntakeSurface,
+  group: IntakeGroupFilter,
+) {
+  return LABEL_KEYS[surface][group];
+}
 
 export function groupForStatus(status: IntakeStatus): IntakeGroupKey | null {
   const group = INTAKE_GROUPS.find((item) =>

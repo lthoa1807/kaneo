@@ -5542,7 +5542,8 @@
 				"project": "Project",
 				"received": "Received",
 				"request": "Request",
-				"status": "Status"
+				"status": "Status",
+				"updated": "Updated"
 			}
 		},
 		"note": {
@@ -5574,7 +5575,8 @@
 				"all": "All requests",
 				"awaiting": "Awaiting your confirmation",
 				"in_progress": "In progress",
-				"waiting": "Waiting for review"
+				"waiting": "Waiting for review",
+				"finished": "Completed or declined"
 			},
 			"overview": "Overview",
 			"overviewHint_many": "{{count}} requests",
@@ -5589,7 +5591,11 @@
 			"firstVisit": {
 				"body": "A request is a piece of work you ask the team to do. Describe it, send it, and follow every step here.",
 				"title": "You have not sent a request yet"
-			}
+			},
+			"legendNameUnavailable": "{{label}}: count unavailable",
+			"scope_many": "{{project}} · {{count}} requests",
+			"scope_one": "{{project}} · {{count}} request",
+			"scope_other": "{{project}} · {{count}} requests"
 		},
 		"staff": {
 			"attachDescription": "Create the task that fulfils this request. It stays linked to the request.",
@@ -5600,7 +5606,6 @@
 			"attachTitle": "Attach a task",
 			"group": {
 				"awaiting": "Awaiting guest",
-				"closed": "Closed",
 				"progress": "In progress",
 				"triage": "Needs triage"
 			},
@@ -5612,13 +5617,21 @@
 			"tab": "Intake",
 			"taskTitle": "Task title",
 			"title": "Intake requests",
-			"truncated": "Showing {{shown}} of {{total}} requests — filter by status to narrow",
 			"deliverDescription": "Add a reply for the guest. They will see it in the activity.",
 			"deliverTitle": "Deliver request",
 			"guest": "Guest",
 			"requestedBy": "Requested by {{name}}",
 			"waitingForGuest": "Waiting for the guest. Approve and decline only apply before delivery; a task can be attached while the request is approved or in progress. You can act again when the guest replies.",
-			"waitingForGuestViewer": "Waiting for the guest. Read-only: no triage, no delivery and no task attach on this request."
+			"waitingForGuestViewer": "Waiting for the guest. Read-only: no triage, no delivery and no task attach on this request.",
+			"allProjects": "All projects",
+			"next": "Next",
+			"noMatch": "No request matches that search.",
+			"pageOf": "Page {{page}} of {{total}}",
+			"previous": "Previous",
+			"projectFilter": "Project",
+			"requestedWithProgress": "{{name}} · {{done}} of {{total}} tasks done",
+			"search": "Search requests",
+			"searchPlaceholder": "Search title or requester"
 		},
 		"activity": {
 			"confirmed": "{{actor}} confirmed this request",

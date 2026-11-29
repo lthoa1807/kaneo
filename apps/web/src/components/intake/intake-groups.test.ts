@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
-import { guestStatusLabelKey, groupForStatus } from "./intake-groups";
+import {
+  guestStatusLabelKey,
+  groupForStatus,
+  groupLabelKey,
+} from "./intake-groups";
 
 describe("groupForStatus", () => {
   it("maps open statuses to their guest group", () => {
@@ -14,6 +18,17 @@ describe("groupForStatus", () => {
   it("leaves closed statuses out of every group", () => {
     expect(groupForStatus("confirmed")).toBeNull();
     expect(groupForStatus("rejected")).toBeNull();
+  });
+});
+
+describe("groupLabelKey", () => {
+  it("names the finished filter on both surfaces", () => {
+    expect(groupLabelKey("guest", "finished")).toBe(
+      "intake:portal.group.finished",
+    );
+    expect(groupLabelKey("staff", "finished")).toBe(
+      "intake:portal.group.finished",
+    );
   });
 });
 

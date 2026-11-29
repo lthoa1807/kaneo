@@ -28,6 +28,7 @@ const item: IntakeRequestListItem = {
   description: null,
   status: "delivered",
   createdById: "guest-1",
+  createdByName: null,
   requesterName: "Guest",
   requesterEmail: "guest@example.com",
   sourceType: "web",

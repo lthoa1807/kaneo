@@ -3,11 +3,15 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GuestRequestList } from "@/components/intake/guest-request-list";
-import type { IntakeGroupFilter } from "@/components/intake/intake-groups";
+import {
+  groupLabelKey,
+  type IntakeGroupFilter,
+} from "@/components/intake/intake-groups";
 import { IntakeRequestFormModal } from "@/components/intake/intake-request-form-modal";
 import { IntakeSummary } from "@/components/intake/intake-summary";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import useGetIntakeProjects from "@/hooks/queries/intake/use-get-intake-projects";
 import useGetIntakeRequestPages from "@/hooks/queries/intake/use-get-intake-request-pages";
 import useGetIntakeRequests from "@/hooks/queries/intake/use-get-intake-requests";
 import { cn } from "@/lib/cn";
@@ -27,6 +31,11 @@ export function GuestPortalPage({
   const [group, setGroup] = useState<IntakeGroupFilter>("all");
   const [showAll, setShowAll] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
+
+  const projects = useGetIntakeProjects(workspaceId);
+  const projectName = projectId
+    ? projects.data?.find((item) => item.id === projectId)?.name
+    : undefined;
 
   const requests = useGetIntakeRequests({
     workspaceId,
@@ -57,6 +66,13 @@ export function GuestPortalPage({
     ).values(),
   ];
   const awaiting = counts?.awaiting ?? 0;
+  // Prototype: the project scope reads "Website refresh · 8 requests"; a guest
+  // with no requests yet sees just the name.
+  const scope = projectName
+    ? counts && counts.all > 0
+      ? t("intake:portal.scope", { project: projectName, count: counts.all })
+      : projectName
+    : undefined;
 
   // A new group is a new list: page 2 of the previous group must not leak in.
   const selectGroup = (next: IntakeGroupFilter) => {
@@ -66,10 +82,22 @@ export function GuestPortalPage({
 
   return (
     <div className="flex flex-col gap-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-semibold text-2xl tracking-tight">
-          {t("intake:portal.title")}
-        </h1>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h1 className="font-semibold text-2xl tracking-tight">
+            {t("intake:portal.title")}
+          </h1>
+          {/* Project scope only: the all-projects portal claims no project.
+              Truncated visually; assistive tech still reads the full name. */}
+          {scope ? (
+            <p
+              className="max-w-full truncate text-muted-foreground text-sm"
+              title={scope}
+            >
+              {scope}
+            </p>
+          ) : null}
+        </div>
         <Button size="sm" onClick={() => setFormOpen(true)}>
           <Plus />
           {t("intake:portal.newRequest")}
@@ -151,7 +179,7 @@ export function GuestPortalPage({
                 group === "all"
                   ? t("intake:list.empty")
                   : t("intake:portal.emptyGroup", {
-                      group: t(`intake:portal.group.${group}`),
+                      group: t(groupLabelKey("guest", group)),
                     })
               }
               onRowClick={(request) => {
@@ -176,7 +204,7 @@ export function GuestPortalPage({
                 variant="outline"
                 onClick={() => selectGroup("all")}
               >
-                {t("intake:portal.group.all")}
+                {t(groupLabelKey("guest", "all"))}
               </Button>
             </div>
           ) : null}

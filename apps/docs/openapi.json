@@ -15452,7 +15452,7 @@
           "Intake"
         ],
         "summary": "List intake requests",
-        "description": "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName and linked-task progress counts.",
+        "description": "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName, the requester name and linked-task progress counts. `q` matches the title, requester name or requester email; `group=finished` returns confirmed and rejected requests.",
         "parameters": [
           {
             "schema": {
@@ -15497,13 +15497,25 @@
                 "all",
                 "waiting",
                 "in_progress",
-                "awaiting"
+                "awaiting",
+                "finished"
               ],
-              "description": "Guest portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work. Counts ignore this filter."
+              "description": "Portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work; `finished` is `confirmed` + `rejected`. Counts ignore this filter."
             },
             "required": false,
-            "description": "Guest portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work. Counts ignore this filter.",
+            "description": "Portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work; `finished` is `confirmed` + `rejected`. Counts ignore this filter.",
             "name": "group",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Free-text match on the title, the requester name or the requester email."
+            },
+            "required": false,
+            "description": "Free-text match on the title, the requester name or the requester email.",
+            "name": "q",
             "in": "query"
           },
           {
@@ -15627,6 +15639,13 @@
                             "type": "string",
                             "format": "date-time"
                           },
+                          "createdByName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Display name of the account that submitted the request; the queue's requester cell and its search use it."
+                          },
                           "taskCount": {
                             "type": "number",
                             "description": "Linked tasks, across all statuses."
@@ -15654,6 +15673,7 @@
                           "confirmedAt",
                           "createdAt",
                           "updatedAt",
+                          "createdByName",
                           "taskCount",
                           "completedTaskCount"
                         ]
@@ -15676,15 +15696,19 @@
                         },
                         "awaiting": {
                           "type": "number"
+                        },
+                        "finished": {
+                          "type": "number"
                         }
                       },
                       "required": [
                         "all",
                         "waiting",
                         "in_progress",
-                        "awaiting"
+                        "awaiting",
+                        "finished"
                       ],
-                      "description": "Totals for the guest summary: same access scope and projectId, ignoring group/status filters and pagination. `all` includes finished requests; the other three only count open work."
+                      "description": "Totals for the portal summary and the staff queue: same access scope and filters except group/status/search, ignoring pagination. `all` includes finished requests; waiting/in_progress/awaiting only count open work; `finished` is `confirmed` + `rejected`."
                     },
                     "page": {
                       "type": "number"
@@ -16062,6 +16086,13 @@
                       "type": "string",
                       "format": "date-time"
                     },
+                    "createdByName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Display name of the account that submitted the request; the queue's requester cell and its search use it."
+                    },
                     "taskCount": {
                       "type": "number",
                       "description": "Linked tasks, across all statuses."
@@ -16123,6 +16154,7 @@
                     "confirmedAt",
                     "createdAt",
                     "updatedAt",
+                    "createdByName",
                     "taskCount",
                     "completedTaskCount",
                     "projectSlug"

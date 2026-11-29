@@ -28,6 +28,7 @@ const item: IntakeRequestListItem = {
   description: null,
   status: "triaged",
   createdById: "guest-1",
+  createdByName: null,
   requesterName: "Guest",
   requesterEmail: "guest@example.com",
   sourceType: "web",
@@ -41,21 +42,57 @@ const item: IntakeRequestListItem = {
 } as IntakeRequestListItem;
 
 describe("IntakeRequestList", () => {
-  it("keeps the whole title, the status and the update time in the stacked row", () => {
+  it("keeps the whole title, the requester, the status and the update time in the stacked row", () => {
     render(<IntakeRequestList items={[item]} onRowClick={() => {}} />);
 
     expect(screen.getByText(title).className).not.toContain("truncate");
+    expect(screen.getByText("REQ-5")).toBeTruthy();
 
     const row = screen.getByRole("button");
+    expect(row.textContent).toContain("Guest");
     expect(row.textContent).toContain("intake:status.triaged");
     expect(row.textContent).toContain("yesterday");
     expect(row.textContent).toContain("intake:list.columns.project");
+    expect(row.textContent).toContain("intake:list.columns.updated");
     expect(row.className).toContain("touch-hitbox");
-    expect(row.className).toContain("relative");
     expect(row.className).toContain("min-h-11");
-    expect(row.className).toContain("@min-[860px]:flex-nowrap");
+    expect(row.className).toContain("@min-[860px]:grid");
     expect(
       row.parentElement?.parentElement?.parentElement?.className,
     ).toContain("@container");
+  });
+
+  it("heads every rendered column, in row order", () => {
+    render(<IntakeRequestList items={[item]} onRowClick={() => {}} />);
+
+    const headers = ["request", "project", "updated", "status"].map(
+      (column) => screen.getAllByText(`intake:list.columns.${column}`).length,
+    );
+    expect(headers).toEqual([1, 2, 2, 1]);
+  });
+
+  it("swaps the requester name for the linked-task progress", () => {
+    render(
+      <IntakeRequestList
+        items={[{ ...item, taskCount: 2, completedTaskCount: 1 }]}
+        onRowClick={() => {}}
+      />,
+    );
+
+    expect(screen.getByText("intake:staff.requestedWithProgress")).toBeTruthy();
+    expect(screen.queryByText("Guest")).toBeNull();
+  });
+
+  it("states that nothing matched instead of rendering an empty list", () => {
+    render(
+      <IntakeRequestList
+        items={[]}
+        emptyLabel="intake:staff.noMatch"
+        onRowClick={() => {}}
+      />,
+    );
+
+    expect(screen.getByText("intake:staff.noMatch")).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
   });
 });

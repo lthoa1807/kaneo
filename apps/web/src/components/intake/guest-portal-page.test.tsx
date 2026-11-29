@@ -11,6 +11,7 @@ import type { IntakeRequestListItem } from "@/types/intake";
 
 const mockGetIntakeRequests = vi.fn();
 const mockGetIntakeRequestPages = vi.fn();
+const mockGetIntakeProjects = vi.fn();
 
 vi.mock("@tanstack/react-router", () => ({ useNavigate: () => vi.fn() }));
 
@@ -20,6 +21,10 @@ vi.mock("@/hooks/queries/intake/use-get-intake-requests", () => ({
 
 vi.mock("@/hooks/queries/intake/use-get-intake-request-pages", () => ({
   default: (args: unknown) => mockGetIntakeRequestPages(args),
+}));
+
+vi.mock("@/hooks/queries/intake/use-get-intake-projects", () => ({
+  default: () => mockGetIntakeProjects(),
 }));
 
 vi.mock("./intake-request-form-modal", () => ({
@@ -70,6 +75,7 @@ function item(
     description: null,
     status: "new",
     createdById: "guest-1",
+    createdByName: null,
     requesterName: "Guest",
     requesterEmail: "guest@example.com",
     sourceType: "web",
@@ -109,6 +115,10 @@ function page(overrides: Record<string, unknown> = {}) {
 beforeEach(() => {
   mockGetIntakeRequests.mockReset();
   mockGetIntakeRequestPages.mockReset();
+  mockGetIntakeProjects.mockReset();
+  mockGetIntakeProjects.mockReturnValue({
+    data: [{ id: "project-1", name: "Website refresh" }],
+  });
   mockGetIntakeRequests.mockReturnValue({
     data: page(),
     isLoading: false,
@@ -351,5 +361,68 @@ describe("GuestPortalPage", () => {
     expect(mockGetIntakeRequests).toHaveBeenLastCalledWith(
       expect.objectContaining({ group: "awaiting" }),
     );
+  });
+
+  it("names the project under the page title only in project scope", () => {
+    renderPage("project-1");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "intake:portal.title",
+    );
+    expect(screen.getByText("intake:portal.scope:2")).toBeTruthy();
+  });
+
+  it("claims no project on the all-projects portal", () => {
+    renderPage();
+    expect(screen.queryByText("Website refresh")).toBeNull();
+  });
+
+  it("names only the project, without a count, before the first request", () => {
+    mockGetIntakeRequests.mockReturnValue({
+      data: page({
+        items: [],
+        total: 0,
+        counts: { all: 0, waiting: 0, in_progress: 0, awaiting: 0 },
+        totalPages: 0,
+      }),
+      isLoading: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+
+    renderPage("project-1");
+
+    expect(screen.getByText("Website refresh")).toBeTruthy();
+    expect(screen.queryByText("intake:portal.scope:0")).toBeNull();
+  });
+
+  it("filters finished requests from their own overview row, without a share", () => {
+    mockGetIntakeRequests.mockReturnValue({
+      data: page({ counts: { ...counts, finished: 1 } }),
+      isLoading: false,
+      isError: false,
+      refetch: vi.fn(),
+    });
+
+    renderPage();
+
+    const row = screen
+      .getByText("intake:portal.group.finished")
+      .closest("button");
+    expect(row?.textContent).toContain("1");
+    expect(row?.textContent).not.toContain("%");
+
+    fireEvent.click(row as HTMLElement);
+    expect(mockGetIntakeRequests).toHaveBeenLastCalledWith(
+      expect.objectContaining({ group: "finished" }),
+    );
+  });
+
+  it("dashes the finished count until the API sends one", () => {
+    renderPage();
+
+    const row = screen
+      .getByText("intake:portal.group.finished")
+      .closest("button");
+    expect(row?.textContent).toContain("—");
   });
 });

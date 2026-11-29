@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetColumns } from "@/hooks/queries/column/use-get-columns";
-import { useGetActiveWorkspaceUsers } from "@/hooks/queries/workspace-users/use-get-active-workspace-users";
 import { useTransitionIntakeRequest } from "@/hooks/mutations/intake/use-transition-intake-request";
 import useGetIntakeRequest from "@/hooks/queries/intake/use-get-intake-request";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
@@ -43,7 +42,6 @@ export function StaffRequestDetail({
   const transition = useTransitionIntakeRequest();
   const { canUpdateIntake, canManageIntake, canCreateTasks } =
     useWorkspacePermission();
-  const { data: members } = useGetActiveWorkspaceUsers(workspaceId);
   const columns = useGetColumns(projectId);
   const [pendingAction, setPendingAction] = useState<IntakeAction | null>(null);
   const [attachOpen, setAttachOpen] = useState(false);
@@ -68,13 +66,10 @@ export function StaffRequestDetail({
 
   const data = request.data;
   const linkedTasks = data.linkedTasks ?? [];
-  // Portal requests leave requester_name empty, so the owner comes from the
-  // workspace member list; the snapshot columns cover imported requests.
+  // The snapshot names a human requester when an integration submitted the
+  // request; the creator's name covers the portal, where they are the guest.
   const requesterName =
-    members?.members?.find((member) => member.userId === data.createdById)?.user
-      ?.name ||
-    data.requesterName ||
-    data.requesterEmail;
+    data.requesterName || data.requesterEmail || data.createdByName;
 
   const runTransition = (action: IntakeAction, note?: string) => {
     transition.mutate(

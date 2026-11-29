@@ -35,6 +35,12 @@ async function getIntakeRequest(c: Context, requestId: string) {
     .where(eq(schema.projectTable.id, row.projectId))
     .limit(1);
 
+  const [author] = await db
+    .select({ name: schema.userTable.name })
+    .from(schema.userTable)
+    .where(eq(schema.userTable.id, row.createdById))
+    .limit(1);
+
   const { rows, taskCount, completedTaskCount } =
     await progressCounts(requestId);
 
@@ -42,6 +48,7 @@ async function getIntakeRequest(c: Context, requestId: string) {
     ...row,
     projectName: project?.name ?? "",
     projectSlug: project?.slug ?? "",
+    createdByName: author?.name ?? null,
     displayId: `REQ-${row.number}`,
     taskCount,
     completedTaskCount,

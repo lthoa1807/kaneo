@@ -27,6 +27,9 @@ async function createIntakeRequestRow(
   overrides: {
     status?: (typeof schema.intakeRequestTable.$inferInsert)["status"];
     createdAt?: Date;
+    title?: string;
+    requesterName?: string;
+    requesterEmail?: string;
   } = {},
 ) {
   const number = (numberByProject.get(projectId) ?? 0) + 1;
@@ -90,7 +93,9 @@ describe("intake request list", () => {
       waiting: 1,
       in_progress: 0,
       awaiting: 0,
+      finished: 0,
     });
+    expect(body.items[0].createdByName).toBe("Integration Test User");
   });
 
   it("shows manage actors every request in projects they can access", async () => {
@@ -113,6 +118,7 @@ describe("intake request list", () => {
       waiting: 2,
       in_progress: 0,
       awaiting: 0,
+      finished: 0,
     });
   });
 
@@ -217,6 +223,7 @@ describe("intake request list", () => {
       waiting: 2,
       in_progress: 1,
       awaiting: 1,
+      finished: 2,
     });
     expect(body.total).toBe(6);
 
@@ -259,6 +266,19 @@ describe("intake request list", () => {
     expect(allGroup.items).toHaveLength(6);
     expect(allGroup.counts).toEqual(body.counts);
 
+    const finishedGroup = await (
+      await listRequests(
+        guest.workspace.id,
+        `?projectId=${project.id}&group=finished`,
+      )
+    ).json();
+    expect(finishedGroup.items.map((item: { id: string }) => item.id)).toEqual([
+      finished.id,
+      rejected.id,
+    ]);
+    expect(finishedGroup.counts).toEqual(body.counts);
+    expect(finishedGroup.total).toBe(2);
+
     // Counts describe the scope, not the filter or the page.
     const byStatus = await (
       await listRequests(
@@ -281,6 +301,109 @@ describe("intake request list", () => {
     const ids = all.items.map((item: { id: string }) => item.id);
     expect(ids.slice(-2)).toEqual([finished.id, rejected.id]);
     expect(ids).toHaveLength(6);
+  });
+
+  it("counts finished work inside the manager's accessible projects only", async () => {
+    const manager = await createWorkspaceMember();
+    const { project } = await createProjectFixture({
+      workspaceId: manager.workspace.id,
+    });
+    const hidden = await createProjectFixture({
+      workspaceId: manager.workspace.id,
+    });
+    await enableIntake(project.id);
+    await createIntakeRequestRow(project.id, manager.user.id, {
+      status: "confirmed",
+    });
+    await createIntakeRequestRow(hidden.project.id, manager.user.id, {
+      status: "rejected",
+    });
+    await restrictToProjects(manager.workspace.id, manager.user.id, [
+      project.id,
+    ]);
+    mockAuthenticatedSession(manager.user);
+
+    const body = await (await listRequests(manager.workspace.id)).json();
+    expect(body.counts).toEqual({
+      all: 1,
+      waiting: 0,
+      in_progress: 0,
+      awaiting: 0,
+      finished: 1,
+    });
+    expect(body.total).toBe(1);
+  });
+
+  it("searches the title, the requester name and the requester email", async () => {
+    const member = await createWorkspaceMember({ userName: "Ada Guest" });
+    const caller = await createWorkspaceMember({ userName: "Ines Caller" });
+    const { project } = await createProjectFixture({
+      workspaceId: member.workspace.id,
+    });
+    await enableIntake(project.id);
+    await db.insert(schema.workspaceUserTable).values({
+      workspaceId: member.workspace.id,
+      userId: caller.user.id,
+      role: "guest",
+      joinedAt: new Date(),
+    });
+    await createIntakeRequestRow(project.id, member.user.id, {
+      title: "Export invoices",
+    });
+    const dark = await createIntakeRequestRow(project.id, member.user.id, {
+      title: "Dark mode",
+    });
+    const imported = await createIntakeRequestRow(project.id, caller.user.id, {
+      title: "Phone complaint",
+      requesterName: "Ines Caller",
+      requesterEmail: "ines@example.com",
+    });
+    mockAuthenticatedSession(member.user);
+
+    const byTitle = await (
+      await listRequests(member.workspace.id, "?q=dark")
+    ).json();
+    expect(byTitle.items.map((item: { id: string }) => item.id)).toEqual([
+      dark.id,
+    ]);
+    expect(byTitle.total).toBe(1);
+
+    // The portal leaves requester_name null: the creator's account name is the
+    // requester the queue shows and searches.
+    const byCreator = await (
+      await listRequests(member.workspace.id, "?q=ada")
+    ).json();
+    expect(byCreator.items).toHaveLength(2);
+    expect(
+      byCreator.items.some((item: { id: string }) => item.id === imported.id),
+    ).toBe(false);
+
+    const bySnapshot = await (
+      await listRequests(member.workspace.id, "?q=ines")
+    ).json();
+    expect(bySnapshot.items.map((item: { id: string }) => item.id)).toEqual([
+      imported.id,
+    ]);
+
+    const none = await (
+      await listRequests(member.workspace.id, "?q=nothing-matches")
+    ).json();
+    expect(none.items).toEqual([]);
+    expect(none.total).toBe(0);
+    expect(none.counts.all).toBe(3);
+
+    // `%` is searched literally instead of matching every title.
+    const literal = await (
+      await listRequests(member.workspace.id, "?q=%25")
+    ).json();
+    expect(literal.items).toEqual([]);
+
+    // Search composes with the group filter.
+    const finishedSearch = await (
+      await listRequests(member.workspace.id, "?group=finished&q=dark")
+    ).json();
+    expect(finishedSearch.items).toEqual([]);
+    expect(finishedSearch.total).toBe(0);
   });
 
   it("hides a guest's own requests in projects they can no longer access", async () => {

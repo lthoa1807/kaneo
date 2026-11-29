@@ -14,7 +14,9 @@ export type ListIntakeRequestsRequest = {
   workspaceId: string;
   projectId?: string;
   status?: IntakeRequestListItem["status"];
-  group?: "all" | "waiting" | "in_progress" | "awaiting";
+  group?: "all" | "waiting" | "in_progress" | "awaiting" | "finished";
+  /** Free text: title, requester name or requester email. */
+  q?: string;
   page?: number;
   limit?: number;
 };
@@ -24,6 +26,7 @@ async function listIntakeRequests({
   projectId,
   status,
   group,
+  q,
   page,
   limit,
 }: ListIntakeRequestsRequest) {
@@ -35,6 +38,7 @@ async function listIntakeRequests({
       ...(projectId ? { projectId } : {}),
       ...(status ? { status } : {}),
       ...(group && group !== "all" ? { group } : {}),
+      ...(q ? { q } : {}),
       page: page ? String(page) : undefined,
       limit: limit ? String(limit) : undefined,
     },

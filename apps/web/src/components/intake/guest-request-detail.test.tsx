@@ -24,6 +24,7 @@ const request: IntakeRequest = {
   description: "CSV please",
   status: "delivered",
   createdById: "guest-1",
+  createdByName: null,
   requesterName: "Guest",
   requesterEmail: "guest@example.com",
   sourceType: "web",

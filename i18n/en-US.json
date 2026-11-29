@@ -4216,22 +4216,27 @@
 				"request": "Request",
 				"project": "Project",
 				"status": "Status",
-				"received": "Received"
+				"received": "Received",
+				"updated": "Updated"
 			}
 		},
 		"portal": {
 			"nav": "My requests",
 			"title": "My requests",
+			"scope_one": "{{project}} · {{count}} request",
+			"scope_other": "{{project}} · {{count}} requests",
 			"all": "All",
 			"newRequest": "New request",
 			"overview": "Overview",
 			"overviewHint_one": "{{count}} request",
 			"overviewHint_other": "{{count}} requests",
+			"legendNameUnavailable": "{{label}}: count unavailable",
 			"active": "active",
 			"group": {
 				"waiting": "Waiting for review",
 				"in_progress": "In progress",
 				"awaiting": "Awaiting confirmation",
+				"finished": "Completed or declined",
 				"all": "All requests"
 			},
 			"banner_one": "{{count}} request is ready for your confirmation",
@@ -4327,10 +4332,17 @@
 			"group": {
 				"triage": "Needs review",
 				"progress": "In progress",
-				"awaiting": "Awaiting guest",
-				"closed": "Closed"
+				"awaiting": "Awaiting guest"
 			},
-			"truncated": "Showing {{shown}} of {{total}} requests — filter by status to narrow",
+			"search": "Search requests",
+			"searchPlaceholder": "Search title or requester",
+			"projectFilter": "Project",
+			"allProjects": "All projects",
+			"noMatch": "No request matches that search.",
+			"pageOf": "Page {{page}} of {{total}}",
+			"previous": "Previous",
+			"next": "Next",
+			"requestedWithProgress": "{{name}} · {{done}} of {{total}} tasks done",
 			"requestedBy": "Requested by {{name}}",
 			"guest": "Guest",
 			"linkedTasks": "Linked tasks",
