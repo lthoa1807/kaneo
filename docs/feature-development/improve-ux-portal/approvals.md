@@ -49,7 +49,7 @@ Scope: apps/web/src/components/intake/**, apps/api/src/intake/controllers/list-i
 
 ## P4 · Heading, finished filter, staff queue · authorization (attempt 1)
 Scope: apps/api/src/intake/**, apps/web/src/components/intake/**, apps/web/src/fetchers/intake/**, apps/web/src/hooks/queries/intake/**, i18n/en-US.json, apps/docs/openapi.json
-- [ ] **AUTHORIZE the agent to start P4** | by: ________ | date: ____-__-__ <!-- gate:P4.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P4** | by: HOALT | date: 2026-11-29 | via: chat | quote: "start P4" <!-- gate:P4.authorize.1 -->
 
 ## P2 · Mobile and keyboard reachability · review round 1
 Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-review.md
@@ -62,3 +62,17 @@ Report: execution/p03.md · diff: review/p03-diff.md · code review: review/p03-
 - [x] **APPROVE P3** | by: HOALT | date: 2026-11-29 | via: chat | quote: "approve P3" <!-- gate:P3.review.1.approve -->
 - [ ] **REQUEST CHANGES on P3** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P3.review.1.changes -->
 - [ ] **ALLOW THE AGENT TO COMMIT P3** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P3.review.1.commit -->
+
+## P5 · Assignee · authorization (attempt 1)
+Scope: apps/api/src/database/schema.ts, apps/api/drizzle/**, apps/api/src/intake/**, apps/web/src/components/intake/**, apps/web/src/fetchers/intake/**, apps/web/src/hooks/mutations/intake/**, i18n/en-US.json, apps/docs/openapi.json, tests/api-integration/**
+- [ ] **AUTHORIZE the agent to start P5** | by: ________ | date: ____-__-__ <!-- gate:P5.authorize.1 -->
+
+## P6 · Read-only staff scope · authorization (attempt 1)
+Scope: apps/api/src/intake/shared/intake-actor.ts, apps/api/src/intake/controllers/list-intake-requests.ts, apps/api/src/intake/controllers/get-intake-request.ts, apps/api/src/workspace-members/is-guest-role.ts, apps/web/src/components/intake/**, tests/api-integration/**
+- [ ] **AUTHORIZE the agent to start P6** | by: ________ | date: ____-__-__ <!-- gate:P6.authorize.1 -->
+
+## P4 · Heading, finished filter, staff queue · review round 1
+Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-review.md
+- [x] **APPROVE P4** | by: HOALT | date: 2026-11-29 | via: plannotator | quote: "Approved in Plannotator (APPROVE, 0 annotations)" <!-- gate:P4.review.1.approve -->
+- [ ] **REQUEST CHANGES on P4** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P4.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P4** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P4.review.1.commit -->

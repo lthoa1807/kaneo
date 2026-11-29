@@ -3,7 +3,7 @@
 Feature: improve-ux-portal
 Profile: full
 Overall Status: IN_PROGRESS
-Stage: S5
+Stage: S4
 Branch: feature/improve-ux-portal
 
 ## Gates (from approvals.md)
@@ -17,13 +17,15 @@ Branch: feature/improve-ux-portal
 |---|---|---|---|
 | P1 | Copy, states and one current step | APPROVED | d734ca187d2ddd1800d2441a7d3c7e193cd6343c |
 | P2 | Mobile and keyboard reachability | APPROVED | 1b01855cf9dc4a842c7e636731f1dfd9acd792b2 |
-| P3 | Staff context and lifecycle actions | REVIEW_REQUIRED | - |
-| P4 | Heading, finished filter, staff queue | PENDING | - |
+| P3 | Staff context and lifecycle actions | APPROVED | b9147224ae4ee5a0c1ea729ef1ad64eee13ae4ee |
+| P4 | Heading, finished filter, staff queue | APPROVED | f1417eee12281c822cb5d88fd787f6a49652cf41 |
 | P5 | Assignee | PENDING | - |
 | P6 | Read-only staff scope | PENDING | - |
 | P7 | Route guard and shell accessibility | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/improve-ux-portal/approvals.md)
-- P3 review: tick "P3.review.1.approve" or "P3.review.1.changes" (diff: review/p03-diff.md)
+- P5 start: tick "P5.authorize.1" when you want the agent to start it
+- P6 start: tick "P6.authorize.1" when you want the agent to start it
+- P7 start: tick "P7.authorize.1" when you want the agent to start it
 
-Updated: 2026-11-29T13:14:56.911Z
+Updated: 2026-11-29T22:17:16.600Z

@@ -61,14 +61,14 @@
 			"base_sha": "1b01855cf9dc4a842c7e636731f1dfd9acd792b2",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "b9147224ae4ee5a0c1ea729ef1ad64eee13ae4ee",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P4",
 			"name": "Heading, finished filter, staff queue",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P1"],
 			"scope": [
 				"apps/api/src/intake/**",
@@ -78,13 +78,13 @@
 				"i18n/en-US.json",
 				"apps/docs/openapi.json"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "b9147224ae4ee5a0c1ea729ef1ad64eee13ae4ee",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "f1417eee12281c822cb5d88fd787f6a49652cf41",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
@@ -158,5 +158,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-11-29T13:14:56.911Z"
+	"updated_at": "2026-11-29T22:17:16.600Z"
 }
