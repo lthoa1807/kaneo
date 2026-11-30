@@ -27,7 +27,7 @@ async function progressCounts(intakeRequestId: string) {
 }
 
 async function getIntakeRequest(c: Context, requestId: string) {
-  const { row, isManager } = await resolveIntakeActor(c, requestId);
+  const { row, actor } = await resolveIntakeActor(c, requestId);
   // assigneeId is internal; guests must not receive it, and staff get the
   // resolved assignee instead (below).
   const { assigneeId, ...request } = row;
@@ -58,9 +58,9 @@ async function getIntakeRequest(c: Context, requestId: string) {
   };
 
   // Guests see progress only, never task internals or an assignee.
-  if (!isManager) return base;
+  if (actor === "guest") return base;
 
-  // Only manage holders see an assignee, so only they pay for the lookup.
+  // Only staff see an assignee, so only they pay for the lookup.
   const assignee = assigneeId
     ? (
         await db

@@ -29,6 +29,15 @@ vi.mock("@/hooks/queries/project/use-get-projects", () => ({
   default: () => mockGetProjects(),
 }));
 
+const permissions = { canUpdateIntake: true, isCheckingPermissions: false };
+
+vi.mock("@/hooks/use-workspace-permission", () => ({
+  useWorkspacePermission: () => ({
+    canUpdateIntake: () => permissions.canUpdateIntake,
+    isCheckingPermissions: permissions.isCheckingPermissions,
+  }),
+}));
+
 // The toolbar's own behaviour is covered next door; here it only drives the
 // page: type to search, pick a project, anything the page must react to.
 vi.mock("./staff-queue-toolbar", () => ({
@@ -113,6 +122,8 @@ function usePage(overrides: Record<string, unknown> = {}) {
 
 beforeEach(() => {
   vi.useFakeTimers();
+  permissions.canUpdateIntake = true;
+  permissions.isCheckingPermissions = false;
   mockGetIntakeRequests.mockReset();
   mockGetProjects.mockReset();
   navigate.mockReset();
@@ -243,5 +254,26 @@ describe("StaffIntakePage", () => {
 
     expect(screen.getByText("intake:list.empty")).toBeTruthy();
     expect(screen.queryByLabelText("queue-search")).toBeNull();
+  });
+
+  it("marks the queue read-only for a viewer", () => {
+    permissions.canUpdateIntake = false;
+    renderQueue("project-1");
+
+    expect(screen.getByText("intake:staff.readOnly")).toBeTruthy();
+  });
+
+  it("has no read-only note for staff who may act", () => {
+    renderQueue("project-1");
+
+    expect(screen.queryByText("intake:staff.readOnly")).toBeNull();
+  });
+
+  it("waits for the capability check before claiming read-only", () => {
+    permissions.canUpdateIntake = false;
+    permissions.isCheckingPermissions = true;
+    renderQueue("project-1");
+
+    expect(screen.queryByText("intake:staff.readOnly")).toBeNull();
   });
 });

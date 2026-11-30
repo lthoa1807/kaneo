@@ -4369,7 +4369,8 @@
 			"rejectTitle": "Reject request",
 			"rejectDescription": "Tell the guest why this request is rejected. The note appears in their activity.",
 			"waitingForGuest": "Waiting for the guest. Approve and decline only apply before delivery; a task can be attached while the request is approved or in progress. You can act again when the guest replies.",
-			"waitingForGuestViewer": "Waiting for the guest. Read-only: no triage, no delivery and no task attach on this request."
+			"waitingForGuestViewer": "Waiting for the guest. Read-only: no triage, no delivery and no task attach on this request.",
+			"readOnly": "Read-only: you can view requests and their activity, but not triage, deliver, assign or attach tasks."
 		}
 	},
 	"team": {

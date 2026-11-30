@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import useGetIntakeRequests from "@/hooks/queries/intake/use-get-intake-requests";
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
+import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { cn } from "@/lib/cn";
 import { groupLabelKey, type IntakeGroupFilter } from "./intake-groups";
 import { IntakeRequestList } from "./intake-request-list";
@@ -23,6 +24,7 @@ export function StaffIntakePage({
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { canUpdateIntake, isCheckingPermissions } = useWorkspacePermission();
   const [group, setGroup] = useState<IntakeGroupFilter>("all");
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
@@ -76,6 +78,15 @@ export function StaffIntakePage({
           {t("intake:staff.title")}
         </h1>
       </header>
+
+      {/* A viewer holds intakeRequest:read only; the API answers 403 to every
+          write, so say the queue is read-only instead of hiding it. Capabilities
+          start as "nothing allowed", so wait for the check before claiming it. */}
+      {isCheckingPermissions || canUpdateIntake() ? null : (
+        <p className="text-muted-foreground text-sm">
+          {t("intake:staff.readOnly")}
+        </p>
+      )}
 
       {requests.isLoading ? (
         <div className="flex flex-col gap-4">

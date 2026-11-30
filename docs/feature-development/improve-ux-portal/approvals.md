@@ -69,7 +69,7 @@ Scope: apps/api/src/database/schema.ts, apps/api/drizzle/**, apps/api/src/intake
 
 ## P6 · Read-only staff scope · authorization (attempt 1)
 Scope: apps/api/src/intake/shared/intake-actor.ts, apps/api/src/intake/controllers/list-intake-requests.ts, apps/api/src/intake/controllers/get-intake-request.ts, apps/api/src/workspace-members/is-guest-role.ts, apps/web/src/components/intake/**, tests/api-integration/**
-- [ ] **AUTHORIZE the agent to start P6** | by: ________ | date: ____-__-__ <!-- gate:P6.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P6** | by: HOALT | date: 2026-11-30 | via: chat | quote: "authorize P6 (và hướng xử lý P5-F5)" <!-- gate:P6.authorize.1 -->
 
 ## P4 · Heading, finished filter, staff queue · review round 1
 Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-review.md
@@ -92,3 +92,19 @@ Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-
 - [x] **APPROVE P5** | by: HOALT | date: 2026-11-29 | via: chat | quote: "ok rồi thì duyệt" <!-- gate:P5.review.2.approve -->
 - [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-11-29 | via: chat | quote: "cho commit P5, có thể gợi ý lệnh" <!-- gate:P5.review.2.commit -->
+
+## P6 · Read-only staff scope · review round 1
+Report: execution/p06.md · diff: review/p06-diff.md · code review: review/p06-review.md
+- [ ] **APPROVE P6** | by: ________ | date: ____-__-__ <!-- gate:P6.review.1.approve -->
+- [x] **REQUEST CHANGES on P6** (write what to change in notes) | by: HOALT | date: 2026-11-30 | via: chat | quote: "Sửa P6-F4 ngay" | notes: P6-F4: the read-only note renders for staff while the capability query is still loading; gate it on !isCheckingPermissions && !canUpdateIntake() and cover the loading case in staff-intake-page.test.tsx. <!-- gate:P6.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P6** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P6.review.1.commit -->
+
+## P6 · Read-only staff scope · authorization (attempt 2)
+Scope: apps/api/src/intake/shared/intake-actor.ts, apps/api/src/intake/controllers/list-intake-requests.ts, apps/api/src/intake/controllers/get-intake-request.ts, apps/api/src/workspace-members/is-guest-role.ts, apps/web/src/components/intake/**, tests/api-integration/**
+- [x] **AUTHORIZE the agent to start P6** | by: HOALT | date: 2026-11-30 | via: chat | quote: "Sửa P6-F4 ngay" <!-- gate:P6.authorize.2 -->
+
+## P6 · Read-only staff scope · review round 2
+Report: execution/p06.md · diff: review/p06-diff.md · code review: review/p06-review.md
+- [x] **APPROVE P6** | by: HOALT | date: 2026-11-30 | via: chat | quote: "cho commit P6 / Approve P6 rồi commit" <!-- gate:P6.review.2.approve -->
+- [ ] **REQUEST CHANGES on P6** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P6.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P6** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-11-30 | via: chat | quote: "cho commit P6 / Approve P6 rồi commit" <!-- gate:P6.review.2.commit -->

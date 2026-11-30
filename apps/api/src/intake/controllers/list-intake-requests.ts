@@ -10,8 +10,8 @@ import {
 } from "../../database/schema";
 import { findInaccessibleProjectIds } from "../../project-access/find-inaccessible-project-ids";
 import { escapeLikePattern } from "../../search/like-pattern";
-import { workspacePermissionChecker } from "../../utils/require-workspace-permission";
 import { groupStatuses, type IntakeGroup } from "../intake-groups";
+import { classifyIntakeActor } from "../shared/intake-actor";
 
 // Same completed definition as get-project-statistics.
 const completedSql = sql`case when ${taskTable.status} in ('done', 'archived') then 1 end`;
@@ -68,8 +68,7 @@ async function listIntakeRequests(
   filters: ListFilters,
 ) {
   const userId = c.get("userId");
-  const canManage = await workspacePermissionChecker(c);
-  const isManager = canManage({ intakeRequest: ["manage"] });
+  const actor = await classifyIntakeActor(c);
 
   // The scope decides visibility: counts use it too, so the summary never
   // depends on the group/status filter or the page being shown.
@@ -78,8 +77,8 @@ async function listIntakeRequests(
     scopeConditions.push(eq(intakeRequestTable.projectId, filters.projectId));
   }
 
-  if (isManager) {
-    // Manage path: every request inside projects the actor can access.
+  if (actor !== "guest") {
+    // Staff (manage or read): every request inside projects the actor can access.
     const rows = await db
       .selectDistinct({ id: intakeRequestTable.projectId })
       .from(intakeRequestTable)
@@ -218,7 +217,7 @@ async function listIntakeRequests(
       taskCount: Number(item.taskCount),
       completedTaskCount: Number(item.completedTaskCount),
       // Guests never receive an assignee, not even null.
-      ...(isManager
+      ...(actor !== "guest"
         ? {
             assignee:
               assigneeId && assigneeName

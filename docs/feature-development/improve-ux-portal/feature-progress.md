@@ -19,11 +19,11 @@ Branch: feature/improve-ux-portal
 | P2 | Mobile and keyboard reachability | APPROVED | 1b01855cf9dc4a842c7e636731f1dfd9acd792b2 |
 | P3 | Staff context and lifecycle actions | APPROVED | b9147224ae4ee5a0c1ea729ef1ad64eee13ae4ee |
 | P4 | Heading, finished filter, staff queue | APPROVED | f1417eee12281c822cb5d88fd787f6a49652cf41 |
-| P5 | Assignee | REVIEW_REQUIRED | - |
-| P6 | Read-only staff scope | PENDING | - |
+| P5 | Assignee | APPROVED | 8a13bb76e3e0cb88e6f57a12a22c8bba34a2ac9e |
+| P6 | Read-only staff scope | REVIEW_REQUIRED | - |
 | P7 | Route guard and shell accessibility | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/improve-ux-portal/approvals.md)
-- P5 review: tick "P5.review.2.approve" or "P5.review.2.changes" (diff: review/p05-diff.md)
+- P6 review: tick "P6.review.2.approve" or "P6.review.2.changes" (diff: review/p06-diff.md)
 
-Updated: 2026-11-29T23:38:07.799Z
+Updated: 2026-11-30T02:41:41.785Z

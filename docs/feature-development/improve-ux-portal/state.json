@@ -111,14 +111,14 @@
 			"base_sha": "0cafdaea41c93b6bb0dddc817562cc7119417bc9",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "8a13bb76e3e0cb88e6f57a12a22c8bba34a2ac9e",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P6",
 			"name": "Read-only staff scope",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P3"],
 			"scope": [
 				"apps/api/src/intake/shared/intake-actor.ts",
@@ -126,12 +126,15 @@
 				"apps/api/src/intake/controllers/get-intake-request.ts",
 				"apps/api/src/workspace-members/is-guest-role.ts",
 				"apps/web/src/components/intake/**",
-				"tests/api-integration/**"
+				"tests/api-integration/**",
+				"i18n/**",
+				"apps/api/src/intake/controllers/list-intake-activity.ts",
+				"apps/api/src/intake/controllers/transition-intake-request.ts"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 2,
+			"rounds": 2,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "eedf6c31f05ad5413d13f0c24f357d9c0d7f1dc7",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -159,5 +162,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-11-29T23:38:07.799Z"
+	"updated_at": "2026-11-30T02:41:41.785Z"
 }

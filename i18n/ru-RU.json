@@ -5785,7 +5785,8 @@
 			"assignee": "Assignee",
 			"assigneeFailed": "Could not change the assignee",
 			"assigneeNotAllowed": "You can only assign this request to yourself.",
-			"unassigned": "Unassigned"
+			"unassigned": "Unassigned",
+			"readOnly": "Read-only: you can view requests and their activity, but not triage, deliver, assign or attach tasks."
 		},
 		"activity": {
 			"confirmed": "{{actor}} confirmed this request",

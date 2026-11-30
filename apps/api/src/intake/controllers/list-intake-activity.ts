@@ -14,11 +14,12 @@ export const GUEST_VISIBLE_ACTIVITY_TYPES = [
 ] as const;
 
 async function listIntakeActivity(c: Context, requestId: string) {
-  const { isManager } = await resolveIntakeActor(c, requestId);
+  const { actor } = await resolveIntakeActor(c, requestId);
 
-  const visibleTypes = isManager
-    ? undefined
-    : (GUEST_VISIBLE_ACTIVITY_TYPES as unknown as string[]);
+  const visibleTypes =
+    actor === "guest"
+      ? (GUEST_VISIBLE_ACTIVITY_TYPES as unknown as string[])
+      : undefined;
 
   const rows = await db
     .select({
