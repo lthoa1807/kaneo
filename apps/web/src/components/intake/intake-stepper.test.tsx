@@ -47,13 +47,19 @@ describe("IntakeStepper", () => {
     expect(screen.getByText("intake:detail.stepper.revisionNote")).toBeTruthy();
   });
 
-  it("shows every step done on confirmed without a current step", () => {
+  it("keeps the last step current on confirmed", () => {
     const steps = renderStepper("confirmed");
 
-    expect(currentStep()).toBeNull();
-    for (const step of steps) {
-      expect(step.dataset.state).toBe("done");
-    }
+    expect(steps).toHaveLength(5);
+    expect(steps.slice(0, 4).map((step) => step.dataset.state)).toEqual([
+      "done",
+      "done",
+      "done",
+      "done",
+    ]);
+    expect(steps[4]?.dataset.state).toBe("current");
+    expect(currentStep()).toBe(steps[4]);
+    expect(steps[4]?.textContent).toContain("intake:detail.stepper.completed");
   });
 
   it("ends the line on rejected instead of drawing steps 4 and 5", () => {

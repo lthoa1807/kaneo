@@ -15,7 +15,11 @@ export const listIntakeRequestsQuery = z.object({
   status: intakeStatusSchema.optional(),
   group: z.enum(INTAKE_GROUP_VALUES).optional().openapi({
     description:
-      "Guest portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work. Counts ignore this filter.",
+      "Portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work; `finished` is `confirmed` + `rejected`. Counts ignore this filter.",
+  }),
+  q: z.string().max(200).optional().openapi({
+    description:
+      "Free-text match on the title, the requester name or the requester email.",
   }),
   page: pagingNumber(1, 1_000_000, 1),
   limit: pagingNumber(1, 100, 20),
@@ -42,4 +46,10 @@ export const transitionIntakeRequestBody = z.object({
     "confirmed",
   ]),
   note: z.string().max(10_000).optional(),
+});
+
+export const assignIntakeRequestBody = z.object({
+  assigneeId: z.string().nullable().openapi({
+    description: "Workspace member id, or null to clear the assignee.",
+  }),
 });

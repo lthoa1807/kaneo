@@ -2,20 +2,21 @@ import { Link } from "@tanstack/react-router";
 import { PaperclipIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useGetColumns } from "@/hooks/queries/column/use-get-columns";
 import { useTransitionIntakeRequest } from "@/hooks/mutations/intake/use-transition-intake-request";
 import useGetIntakeRequest from "@/hooks/queries/intake/use-get-intake-request";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { HttpError } from "@/lib/http-error";
 import { toast } from "@/lib/toast";
-import {
-  type IntakeStatus,
-  type IntakeAction,
-  staffActionsFor,
-} from "./intake-status";
+import { actionsFor, type IntakeAction } from "./intake-actions";
+import { IntakeAssigneeSelect } from "./intake-assignee-select";
+import type { IntakeStatus } from "./intake-status";
 import { IntakeRequestDetail } from "./intake-request-detail";
 import { RequestNoteDialog } from "./request-note-dialog";
+import { RequestUnavailable } from "./request-unavailable";
 import { AttachTaskDialog } from "./attach-task-dialog";
 
 const ATTACH_WINDOW: ReadonlySet<IntakeStatus> = new Set([
@@ -23,6 +24,9 @@ const ATTACH_WINDOW: ReadonlySet<IntakeStatus> = new Set([
   "in_progress",
   "needs_revision",
 ]);
+
+// Same rule the progress counts use in get-intake-request.ts.
+const FINISHED_TASK_STATUSES = new Set(["done", "archived"]);
 
 type StaffRequestDetailProps = {
   workspaceId: string;
@@ -40,6 +44,7 @@ export function StaffRequestDetail({
   const transition = useTransitionIntakeRequest();
   const { canUpdateIntake, canManageIntake, canCreateTasks } =
     useWorkspacePermission();
+  const columns = useGetColumns(projectId);
   const [pendingAction, setPendingAction] = useState<IntakeAction | null>(null);
   const [attachOpen, setAttachOpen] = useState(false);
 
@@ -54,6 +59,17 @@ export function StaffRequestDetail({
   }
 
   if (request.isError || !request.data) {
+    const status =
+      request.error instanceof HttpError ? request.error.status : null;
+    if (status === 403 || status === 404) {
+      return (
+        <RequestUnavailable
+          status={status}
+          workspaceId={workspaceId}
+          projectId={projectId}
+        />
+      );
+    }
     return (
       <p role="alert" className="text-muted-foreground text-sm">
         {t("intake:errors.loadFailed")}
@@ -63,6 +79,10 @@ export function StaffRequestDetail({
 
   const data = request.data;
   const linkedTasks = data.linkedTasks ?? [];
+  // The snapshot names a human requester when an integration submitted the
+  // request; the creator's name covers the portal, where they are the guest.
+  const requesterName =
+    data.requesterName || data.requesterEmail || data.createdByName;
 
   const runTransition = (action: IntakeAction, note?: string) => {
     transition.mutate(
@@ -72,7 +92,7 @@ export function StaffRequestDetail({
         onError: (error) => {
           toast.error(
             error instanceof HttpError && error.status === 409
-              ? t("intake:errors.transitionConflict")
+              ? t("intake:errors.transitionStale")
               : t("intake:errors.transitionFailed"),
           );
           setPendingAction(null);
@@ -100,7 +120,7 @@ export function StaffRequestDetail({
   // A viewer holds intake:read only; the API would answer 403 to every
   // transition, so render none.
   const actions = canUpdateIntake()
-    ? staffActionsFor(data.status).map((action) => (
+    ? actionsFor(data.status, "manage").map((action) => (
         <Button
           key={action.to}
           size="sm"
@@ -133,13 +153,37 @@ export function StaffRequestDetail({
 
   return (
     <>
-      <IntakeRequestDetail request={data} actions={actions} />
+      <IntakeRequestDetail
+        request={data}
+        actions={actions}
+        showProgress={false}
+        requester={
+          requesterName ? { id: data.createdById, name: requesterName } : null
+        }
+      />
+
+      {data.status === "triaged" && canManageIntake() ? (
+        <IntakeAssigneeSelect
+          workspaceId={workspaceId}
+          projectId={projectId}
+          requestId={requestId}
+          assignee={data.assignee}
+        />
+      ) : null}
 
       {linkedTasks.length > 0 ? (
         <section className="space-y-2">
-          <h2 className="font-medium text-sm">
-            {t("intake:staff.linkedTasks")}
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-medium text-sm">
+              {t("intake:staff.linkedTasks")}
+            </h2>
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {t("intake:detail.tasksProgress", {
+                done: data.completedTaskCount,
+                total: data.taskCount,
+              })}
+            </span>
+          </div>
           <ul className="space-y-1">
             {linkedTasks.map((task) => {
               // Same key the board shows, e.g. "PE-12"; no slug means the
@@ -148,7 +192,10 @@ export function StaffRequestDetail({
                 .filter(Boolean)
                 .join("-");
               return (
-                <li key={task.id}>
+                <li
+                  key={task.id}
+                  className="flex flex-wrap items-center justify-between gap-2"
+                >
                   <Link
                     to="/dashboard/workspace/$workspaceId/project/$projectId/task/$taskId"
                     params={{ workspaceId, projectId, taskId: task.id }}
@@ -157,11 +204,29 @@ export function StaffRequestDetail({
                     {taskKey ? `${taskKey} · ` : ""}
                     {task.title}
                   </Link>
+                  <Badge
+                    variant={
+                      FINISHED_TASK_STATUSES.has(task.status)
+                        ? "success"
+                        : "outline"
+                    }
+                  >
+                    {columns.data?.find((column) => column.slug === task.status)
+                      ?.name ?? task.status}
+                  </Badge>
                 </li>
               );
             })}
           </ul>
         </section>
+      ) : null}
+
+      {data.status === "delivered" ? (
+        <p className="text-muted-foreground text-sm">
+          {canUpdateIntake()
+            ? t("intake:staff.waitingForGuest")
+            : t("intake:staff.waitingForGuestViewer")}
+        </p>
       ) : null}
 
       <RequestNoteDialog

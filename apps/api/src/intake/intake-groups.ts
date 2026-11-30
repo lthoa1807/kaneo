@@ -1,12 +1,14 @@
 /**
- * The guest portal groups. `confirmed`/`rejected` belong to no group: they only
- * appear in `all`, so the summary never counts finished work.
+ * The portal groups, shared by the guest summary and the staff queue.
+ * `finished` is the one group the donut leaves out: it only exists as a filter
+ * and as a count, so open work and finished work are never mixed.
  */
 export const INTAKE_GROUP_VALUES = [
   "all",
   "waiting",
   "in_progress",
   "awaiting",
+  "finished",
 ] as const;
 
 export type IntakeGroup = (typeof INTAKE_GROUP_VALUES)[number];
@@ -19,5 +21,7 @@ export function groupStatuses(group: Exclude<IntakeGroup, "all">) {
       return ["approved", "in_progress", "needs_revision"] as const;
     case "awaiting":
       return ["delivered"] as const;
+    case "finished":
+      return ["confirmed", "rejected"] as const;
   }
 }

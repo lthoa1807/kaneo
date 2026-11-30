@@ -1,0 +1,49 @@
+{
+	"schema_version": "1",
+	"gate": "G4",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate rule --format json <feature code paths>",
+	"scope": [
+		"git diff origin/main...HEAD, code files only",
+		"apps/api/src/intake/**, apps/api/src/database/schema.ts, apps/api/drizzle/0077_mute_nighthawk.sql",
+		"apps/web/src/components/**, apps/web/src/fetchers/intake/**, apps/web/src/hooks/{mutations,queries}/intake/**, apps/web/src/routes/**"
+	],
+	"rules_applied": [
+		"group 1: **/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts} (typos, dead code, duplicate code, hardcoding, var, strict equality, no any, null checks, nested ternaries, hooks rules, render side effects, inline styles, inner components, async/await, error handling, XSS/innerHTML/eval, secrets, prototype pollution)",
+		"group 2: **/*.sql (migration review: additive and nullable)"
+	],
+	"findings": [
+		{
+			"id": "G4-O1",
+			"severity": "Low",
+			"rule": "TypeScript Types: avoid any / hidden casts",
+			"file": "apps/api/src/intake/controllers/list-intake-requests.ts",
+			"line": "eq(intakeRequestTable.status, filters.status as never)",
+			"finding": "The status filter is cast to `never`, which hides the column type instead of proving the value belongs to the status union.",
+			"status": "open",
+			"resolution": "Runtime-safe today because the value comes from the Zod query schema. Type `ListFilters.status` as the request status union and drop the cast."
+		},
+		{
+			"id": "G4-O2",
+			"severity": "Info",
+			"rule": "Hardcoding: business strings",
+			"file": "apps/api/src/intake/controllers/assign-intake-request.ts",
+			"line": "message: \"Only reviewed requests can be assigned\"",
+			"finding": "Server error copy is a literal rather than a message key.",
+			"status": "accepted",
+			"resolution": "Every API error in this repo carries English literal messages for the client to map; the UI maps the code and translates it. Not a defect for this codebase."
+		}
+	],
+	"checked_and_clean": [
+		"No `any`, no `var`, no `==`/`!=`, no nested ternaries, no inline styles, no components declared inside components in the changed files.",
+		"No `eval`, `Function()`, `document.write`, `innerHTML` or unescaped user input; request text is rendered as text nodes through React.",
+		"No secrets, tokens or connection strings in the changed files.",
+		"Async paths use async/await; the assignment write is a transaction with a `FOR UPDATE` row lock and the activity row is written in the same transaction (no lost update, no orphan activity).",
+		"Assignment validates the target twice: workspace membership and project access (`assertAssignableUser`) before the transaction, and the role rule inside the lock.",
+		"Error handling: controllers throw `HTTPException`/`ApiError` with codes; the web select maps 403 to a specific message and everything else to a generic one.",
+		"Null checks: `resolveIntakeActor` 404s a missing row; `getIntakeRequest` and `listIntakeRequests` omit `assignee` for guests; `userTable.name` is `not null`, so the assignee name cannot be null for a valid target.",
+		"Hooks: no conditional hook calls; `useEffect` in the guard has a complete dependency list and cleans nothing (navigation only).",
+		"Migration `0077_mute_nighthawk.sql` adds a nullable `assignee_id` column with no default and no backfill; existing rows stay valid (AC-46).",
+		"Locales: every UI string comes from `t()`; `i18n:check` is in sync for all 22 locales."
+	]
+}

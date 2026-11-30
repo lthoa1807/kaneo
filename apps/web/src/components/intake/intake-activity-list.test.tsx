@@ -42,7 +42,6 @@ function activity(
 
 const items = [
   activity("a9", "confirmed", "guest-1", { to: "confirmed" }),
-  activity("a8", "status_changed", "guest-1", { to: "confirmed" }),
   activity("a7", "status_changed", "guest-1", {
     to: "needs_revision",
     content: "Still missing CSV",
@@ -110,17 +109,101 @@ describe("IntakeActivityList", () => {
     ).toBeTruthy();
   });
 
-  it("renders one confirmation, not the internal status row next to it", () => {
+  it("renders the confirmation the API sends, without the paired status row", () => {
+    // list-intake-activity.ts drops the status_changed row a confirm writes
+    // next to the confirmed one, so this payload carries one line only.
     render(<IntakeActivityList items={items} currentUserId="guest-1" />);
 
     expect(screen.getAllByText(/^intake:activity\.confirmed\|/)).toHaveLength(
       1,
     );
+    expect(
+      screen.queryByText(/^intake:activity\.confirmed\|actor=Team/),
+    ).toBeNull();
+  });
+
+  it("attributes the owner's rows to the guest for staff", () => {
+    render(
+      <IntakeActivityList
+        items={items}
+        currentUserId="staff-1"
+        requesterId="guest-1"
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        "intake:activity.feedback|actor=intake:staff.guest,note=Still missing CSV",
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText(/^intake:activity\.team\|/)).toBeNull();
+  });
+
+  it("keeps a staff note out of the guest-feedback label", () => {
+    const staffNote = [
+      activity("c1", "status_changed", "staff-1", {
+        to: "rejected",
+        content: "Not on the roadmap",
+      }),
+    ];
+    render(
+      <IntakeActivityList
+        items={staffNote}
+        currentUserId="staff-1"
+        requesterId="guest-1"
+      />,
+    );
+
+    expect(screen.queryByText(/intake:staff\.guest,note/)).toBeNull();
+    expect(
+      screen.getByText(
+        "intake:activity.rejected|actor=You,note=Not on the roadmap",
+      ),
+    ).toBeTruthy();
   });
 
   it("hides task_linked entries", () => {
     render(<IntakeActivityList items={items} currentUserId="guest-1" />);
 
     expect(screen.queryByText("Linked build task")).toBeNull();
+  });
+
+  it("names both people when the assignee changes", () => {
+    const assigned = (
+      id: string,
+      fromName: string | null,
+      toName: string | null,
+    ) =>
+      ({
+        id,
+        type: "assignee_changed",
+        userId: "staff-1",
+        content: null,
+        eventData: { from: "x", to: "y", fromName, toName },
+        createdAt: "2026-11-01T10:00:00Z",
+      }) as IntakeActivity;
+
+    render(
+      <IntakeActivityList
+        items={[
+          assigned("a1", null, "Sam Rivera"),
+          assigned("a2", "Mina Okafor", "Sam Rivera"),
+          assigned("a3", "Mina Okafor", null),
+        ]}
+        currentUserId="staff-1"
+      />,
+    );
+
+    expect(
+      screen.getByText("intake:activity.assigned|actor=You,to=Sam Rivera"),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        "intake:activity.reassigned|actor=You,from=Mina Okafor,to=Sam Rivera",
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText("intake:activity.unassigned|actor=You,from=Mina Okafor"),
+    ).toBeTruthy();
   });
 });

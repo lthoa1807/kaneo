@@ -1,0 +1,67 @@
+{
+	"schema_version": "1",
+	"phase": "P6",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' && ocr delegate rule --format json apps/api/src/intake/shared/intake-actor.ts apps/api/src/intake/controllers/list-intake-requests.ts apps/api/src/intake/controllers/get-intake-request.ts apps/api/src/intake/controllers/list-intake-activity.ts apps/api/src/intake/controllers/transition-intake-request.ts apps/web/src/components/intake/staff-intake-page.tsx",
+	"scope": [
+		"apps/api/src/intake/shared/intake-actor.ts",
+		"apps/api/src/intake/controllers/list-intake-requests.ts",
+		"apps/api/src/intake/controllers/get-intake-request.ts",
+		"apps/api/src/workspace-members/is-guest-role.ts",
+		"apps/web/src/components/intake/**",
+		"tests/api-integration/**",
+		"i18n/** (user-approved scope extension)"
+	],
+	"rules_applied": [
+		"system: **/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts} (typos, dead code, duplicate code, hardcoding, strict equality, no any, null checks, no nested ternaries, hooks rules, render side effects, async/await, error handling, XSS/input escaping, secrets)"
+	],
+	"findings": [
+		{
+			"id": "P6-F1",
+			"severity": "Low",
+			"file": "apps/api/src/intake/shared/intake-actor.ts",
+			"line": "classifyIntakeActor: workspace role lookup",
+			"finding": "A `read` caller costs one extra workspace-role query per list/detail request (manage short-circuits on the permission check).",
+			"status": "accepted",
+			"resolution": "One indexed lookup on a primary-key pair, on the read path only; caching it per request would add state for no measurable gain. The alternative — inferring guest from the permission set — is wrong, because a guest also holds `intakeRequest:read`."
+		},
+		{
+			"id": "P6-F2",
+			"severity": "Low",
+			"file": "apps/api/src/intake/shared/intake-actor.ts",
+			"line": "c.get(\"workspaceId\") as string; classifyIntakeActor fallback",
+			"finding": "If the workspace id were missing, the role lookup would match nothing and the caller would be classified `read`, which would widen a guest's scope instead of failing closed.",
+			"status": "accepted",
+			"resolution": "Every intake route runs `workspaceAccess.fromParam`/`fromIntakeRequest` first, and the workspace-access middleware rejects a caller with no membership row, so the lookup cannot miss on a reachable path. A guard here would be unreachable code. Keep the cast as the single place this invariant is stated."
+		},
+		{
+			"id": "P6-F3",
+			"severity": "Low",
+			"file": "apps/api/src/intake/index.ts",
+			"line": "list/detail route descriptions",
+			"finding": "Descriptions still say only manage holders see every request and the task internals; readers now see the same payload.",
+			"status": "open",
+			"resolution": "Out of P6's file scope and would dirty `apps/docs/openapi.json`; needs a scope decision. Recorded in execution/p06.md."
+		},
+		{
+			"id": "P6-F4",
+			"severity": "Medium",
+			"file": "apps/web/src/components/intake/staff-intake-page.tsx",
+			"line": "read-only note condition",
+			"finding": "`canUpdateIntake()` is false until the capability query resolves (`emptyCapabilityMap`), so staff see the read-only note during the first render and it disappears when the check lands.",
+			"status": "resolved",
+			"resolution": "The note renders only when `!isCheckingPermissions && !canUpdateIntake()`; a component test asserts no note while the capability check is in flight."
+		}
+	],
+	"checked_and_clean": [
+		"Guest detection keys off the reserved workspace role before the `read` fallback, so a guest cannot be widened by holding `intakeRequest:read` (AC-07 test: foreign request is 404 on detail and activity).",
+		"`read` uses the same accessible-project scope and the same count query as `manage`; only the guest branch stays ownership-scoped, so counts and list agree.",
+		"`assignee` is returned to any staff actor and never to a guest (the field is absent, not null) — matches FR-13 and keeps the P5 tests green.",
+		"Route middleware still gates writes on `intakeRequest:update`/`manage`; a viewer gets 403 on transition and assignment before the controller (tests assert both).",
+		"Activity trail hides internal types for guests only; readers see the staff trail.",
+		"The transition table compares against `manage`/`guest`, so a reader never matches a transition, even if a future route granted update without manage.",
+		"Web: the read-only note is a pure render of a permission value (no side effect), sits above the overview in every list state, and the copy lives in a static i18n key mirrored across all locales.",
+		"Existing viewer behavior stays intact: no action row, no assignee picker (`canUpdateIntake`/`canManageIntake`), and the delivered copy still names the viewer variant.",
+		"No `any`, no `var`, no `==`, no nested ternaries, no inline styles, no render side effects in the changed files."
+	]
+}

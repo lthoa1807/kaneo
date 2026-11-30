@@ -1,0 +1,101 @@
+{
+	"schema_version": "1",
+	"phase": "P4",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' && ocr delegate rule --format json apps/api/src/intake apps/web/src/components/intake apps/web/src/fetchers/intake apps/web/src/hooks/queries/intake i18n/en-US.json tests/api-integration/intake-list-and-detail.test.ts",
+	"scope": [
+		"apps/api/src/intake/**",
+		"apps/web/src/components/intake/**",
+		"apps/web/src/fetchers/intake/**",
+		"apps/web/src/hooks/queries/intake/**",
+		"i18n/*.json",
+		"tests/api-integration/intake-list-and-detail.test.ts"
+	],
+	"rules_applied": [
+		"default (correctness, security, performance, maintainability, test coverage)",
+		"json (keys only; values ignored)",
+		"ts/tsx (typos, dead code, null checks, async, React, XSS)"
+	],
+	"findings": [
+		{
+			"id": "P4-F1",
+			"severity": "Medium",
+			"file": "apps/api/src/intake/controllers/list-intake-requests.ts",
+			"line": "const pattern = `%${search}%`",
+			"finding": "The search term is interpolated into an ILIKE pattern, so a literal `%` or `_` widens the match (a lone `%` returns every row) instead of being searched for.",
+			"status": "resolved",
+			"resolution": "Uses the existing `escapeLikePattern` from `search/like-pattern.ts`, the same helper global search and the admin workspace list use. The integration test asserts `q=%25` returns no rows."
+		},
+		{
+			"id": "P4-F2",
+			"severity": "Low",
+			"file": "apps/api/src/intake/controllers/list-intake-requests.ts",
+			"line": "innerJoin(userTable, ...)",
+			"finding": "The total and the item query now INNER JOIN the creator's user row; if `intake_request.created_by_id` ever allowed a missing user, all of that creator's requests would disappear from the queue and its counts.",
+			"status": "resolved",
+			"resolution": "The column is `notNull().references(userTable.id, { onDelete: 'restrict' })`, so the join cannot drop a row today. One comment at the join states that constraint; the integration tests create rows through the same schema."
+		},
+		{
+			"id": "P4-F3",
+			"severity": "Low",
+			"file": "apps/api/src/intake/controllers/list-intake-requests.ts",
+			"line": "countRows ... .where(scopeWhere)",
+			"finding": "`q` narrows the list and `total` but not the group counts, so the legend keeps showing scope-wide numbers while a search is active.",
+			"status": "accepted",
+			"resolution": "Intended: the summary is the scope overview and the selected filter, not a second result count; changing it would make the three percentages jump while typing. Documented in the response schema description (\"filters except group/status/search\")."
+		},
+		{
+			"id": "P4-F4",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/staff-queue-toolbar.tsx",
+			"line": "Input type=\"search\"",
+			"finding": "Unlike `SearchField`, the queue toolbar has no explicit clear button, and the shared `Input` hides the native webkit cancel control, so clearing needs select-all/backspace.",
+			"status": "accepted",
+			"resolution": "The prototype's toolbar has a bare input too; `Escape` in an `input type=search` still clears in browsers that support it. Add a clear button with the shared SearchField when the toolbar grows another field."
+		},
+		{
+			"id": "P4-F5",
+			"severity": "Low",
+			"file": "apps/api/src/intake/controllers/get-intake-request.ts",
+			"line": "const [author] = await db.select...",
+			"finding": "Detail now runs one extra query for the creator's display name instead of joining it into the existing project query.",
+			"status": "accepted",
+			"resolution": "One extra indexed lookup on a single-request screen, in the same style as the project lookup beside it; a join would obscure the controller for no measurable gain."
+		},
+		{
+			"id": "P4-F6",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/staff-request-detail.tsx",
+			"line": "FINISHED_TASK_STATUSES",
+			"finding": "The done/archived rule is still repeated in the staff detail (P3 round-2 R2-9); the new queue reads the counts from the API, so there is now a second consumer.",
+			"status": "open",
+			"resolution": "Not introduced here, and not on a P4 path: the queue prints `completedTaskCount`/`taskCount` from the response. Extract one shared constant when a web surface needs to compute the rule itself."
+		},
+		{
+			"id": "P4-F7",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/intake-status.ts",
+			"line": "isTerminalStatus",
+			"finding": "Still exported and tested with no caller (P3 round-2 R2-5).",
+			"status": "open",
+			"resolution": "Pre-existing, no P4 consumer: the finished group is an API concept (`group=finished`), so the web does not re-derive terminality. Delete with the next cleanup that touches the status vocabulary."
+		},
+		{
+			"id": "P4-F8",
+			"severity": "Nit",
+			"file": "apps/web/src/components/intake/intake-summary.tsx",
+			"line": "LegendRow group=\"finished\"",
+			"finding": "The finished row carries no percentage, which leaves its `total` argument unused in that branch.",
+			"status": "accepted",
+			"resolution": "Keeps one row component and the same accessible-name shape; the percent cell is simply absent, matching the prototype's hollow row."
+		}
+	],
+	"checked_and_clean": [
+		"Authorization is unchanged: list and detail keep the existing middleware, and the guest scope still filters to `createdById = caller`; the new `q` cannot widen either scope.",
+		"Counts are one aggregate over `scopeWhere`; the list and counts cannot drift, and nothing is fetched per row.",
+		"Search input is bounded (200 chars) and parameterised; LIKE metacharacters are escaped, so no injection or index-scan blowup from user text.",
+		"No new route or request body; `apps/docs/openapi.json` was regenerated from the export script and the diff is limited to intake list/query/response entries.",
+		"i18n: every new key exists in all 22 locales (English copy for the 21 translations), and the two keys the queue stopped using (`intake:staff.truncated`, `intake:staff.group.closed`) were removed from all of them.",
+		"Tests: list/columns/requester/progress/empty states are covered by component tests; the API test covers finished counts in guest and manager scope, group=finished ordering, title/requester/email search, literal `%`, and the narrowed total."
+	]
+}

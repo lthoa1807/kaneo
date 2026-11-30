@@ -13,9 +13,12 @@ type GuestRequestListProps = {
   onRowClick: (request: IntakeRequestListItem) => void;
 };
 
+// The list sits inside a shell that can be narrower than the viewport, so it
+// measures itself: stacked by default, columns once the list is 860 px wide.
 const COLUMNS = {
-  withProject: "sm:grid-cols-[4.5rem_minmax(0,1fr)_7rem_10.5rem_9rem]",
-  withoutProject: "sm:grid-cols-[4.5rem_minmax(0,1fr)_10.5rem_9rem]",
+  withProject:
+    "@min-[860px]:grid-cols-[4.5rem_minmax(0,1fr)_7rem_10.5rem_9rem]",
+  withoutProject: "@min-[860px]:grid-cols-[4.5rem_minmax(0,1fr)_10.5rem_9rem]",
 };
 
 export function GuestRequestList({
@@ -36,10 +39,10 @@ export function GuestRequestList({
   }
 
   return (
-    <div>
+    <div className="@container">
       <div
         className={cn(
-          "grid grid-cols-2 gap-x-3 gap-y-1 border-b px-2 pb-2 text-muted-foreground text-xs sm:items-center",
+          "hidden gap-x-3 border-b px-2 pb-2 text-muted-foreground text-xs @min-[860px]:grid @min-[860px]:items-center",
           grid,
         )}
       >
@@ -56,28 +59,34 @@ export function GuestRequestList({
               type="button"
               onClick={() => onRowClick(item)}
               className={cn(
-                "flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-3 text-left transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:outline-none sm:grid sm:items-center",
+                "touch-hitbox relative flex min-h-11 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-3 text-left transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:outline-none @min-[860px]:grid @min-[860px]:min-h-0 @min-[860px]:items-center",
                 grid,
               )}
             >
-              <span className="font-mono text-muted-foreground text-xs">
+              <span className="order-3 font-mono text-muted-foreground text-xs @min-[860px]:order-none">
                 {item.displayId}
               </span>
-              <span className="min-w-0 flex-1 truncate font-medium text-sm sm:flex-none">
+              <span className="order-1 min-w-0 basis-full font-medium text-sm [overflow-wrap:anywhere] @min-[860px]:basis-auto @min-[860px]:order-none">
                 {item.title}
               </span>
               {showProject ? (
-                <span className="truncate text-muted-foreground text-xs">
+                <span className="order-4 text-muted-foreground text-xs @min-[860px]:order-none">
+                  <span className="@min-[860px]:hidden">
+                    {t("intake:list.columns.project")}{" "}
+                  </span>
                   {item.projectName}
                 </span>
               ) : null}
-              <span>
+              <span className="order-2 @min-[860px]:order-none">
                 <IntakeStatusBadge
                   status={item.status}
                   label={t(guestStatusLabelKey(item.status))}
                 />
               </span>
-              <span className="text-muted-foreground text-xs">
+              <span className="order-5 text-muted-foreground text-xs @min-[860px]:order-none">
+                <span className="@min-[860px]:hidden">
+                  {t("intake:list.columns.received")}{" "}
+                </span>
                 {formatRelativeTime(item.createdAt)}
               </span>
             </button>

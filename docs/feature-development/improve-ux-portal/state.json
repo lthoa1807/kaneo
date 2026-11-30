@@ -1,0 +1,167 @@
+{
+	"feature": "improve-ux-portal",
+	"profile": "full",
+	"branch": "feature/improve-ux-portal",
+	"user": "HOALT",
+	"approvers": [],
+	"required": ["G1", "G2", "G3", "G4"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "Copy, states and one current step",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"i18n/en-US.json",
+				"apps/web/src/components/intake/**",
+				"apps/web/src/hooks/queries/intake/**"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "76ddb778ff50c78f38bf73c0aa9613202bfc54cc",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "d734ca187d2ddd1800d2441a7d3c7e193cd6343c",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P2",
+			"name": "Mobile and keyboard reachability",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P1"],
+			"scope": [
+				"apps/web/src/components/intake/**",
+				"apps/web/src/components/ui/dialog.tsx"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "d734ca187d2ddd1800d2441a7d3c7e193cd6343c",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "1b01855cf9dc4a842c7e636731f1dfd9acd792b2",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P3",
+			"name": "Staff context and lifecycle actions",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P1"],
+			"scope": [
+				"apps/web/src/components/intake/**",
+				"apps/api/src/intake/controllers/list-intake-activity.ts",
+				"apps/api/src/intake/response.ts"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "1b01855cf9dc4a842c7e636731f1dfd9acd792b2",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "b9147224ae4ee5a0c1ea729ef1ad64eee13ae4ee",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P4",
+			"name": "Heading, finished filter, staff queue",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P1"],
+			"scope": [
+				"apps/api/src/intake/**",
+				"apps/web/src/components/intake/**",
+				"apps/web/src/fetchers/intake/**",
+				"apps/web/src/hooks/queries/intake/**",
+				"i18n/en-US.json",
+				"apps/docs/openapi.json"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "b9147224ae4ee5a0c1ea729ef1ad64eee13ae4ee",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "f1417eee12281c822cb5d88fd787f6a49652cf41",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P5",
+			"name": "Assignee",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P3"],
+			"scope": [
+				"apps/api/src/database/schema.ts",
+				"apps/api/drizzle/**",
+				"apps/api/src/intake/**",
+				"apps/web/src/components/intake/**",
+				"apps/web/src/fetchers/intake/**",
+				"apps/web/src/hooks/mutations/intake/**",
+				"i18n/en-US.json",
+				"apps/docs/openapi.json",
+				"tests/api-integration/**",
+				"i18n/**"
+			],
+			"starts": 2,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "0cafdaea41c93b6bb0dddc817562cc7119417bc9",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "8a13bb76e3e0cb88e6f57a12a22c8bba34a2ac9e",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P6",
+			"name": "Read-only staff scope",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P3"],
+			"scope": [
+				"apps/api/src/intake/shared/intake-actor.ts",
+				"apps/api/src/intake/controllers/list-intake-requests.ts",
+				"apps/api/src/intake/controllers/get-intake-request.ts",
+				"apps/api/src/workspace-members/is-guest-role.ts",
+				"apps/web/src/components/intake/**",
+				"tests/api-integration/**",
+				"i18n/**",
+				"apps/api/src/intake/controllers/list-intake-activity.ts",
+				"apps/api/src/intake/controllers/transition-intake-request.ts"
+			],
+			"starts": 2,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "eedf6c31f05ad5413d13f0c24f357d9c0d7f1dc7",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "9017f246c70b792b211a08ca010e923bd2be2e63",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P7",
+			"name": "Route guard and shell accessibility",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"apps/web/src/routes/**",
+				"apps/web/src/components/**",
+				"i18n/en-US.json",
+				"i18n/**"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "9017f246c70b792b211a08ca010e923bd2be2e63",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "f57874aaa02af9212b82ad486f58dc5e809af77c",
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-11-30T14:09:12.916Z"
+}

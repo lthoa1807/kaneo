@@ -6,6 +6,7 @@ import WorkspaceLayout from "@/components/common/workspace-layout";
 import PageTitle from "@/components/page-title";
 import InviteTeamMemberModal from "@/components/team/invite-team-member-modal";
 import MembersTable from "@/components/team/members-table";
+import { GuestRouteGuard } from "@/components/intake/guest-route-guard";
 import { Button } from "@/components/ui/button";
 import useGetFullWorkspace from "@/hooks/queries/workspace/use-get-full-workspace";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
@@ -17,8 +18,17 @@ export const Route = createFileRoute(
 });
 
 function RouteComponent() {
-  const { t } = useTranslation();
   const { workspaceId } = Route.useParams();
+
+  return (
+    <GuestRouteGuard workspaceId={workspaceId}>
+      <MembersPage workspaceId={workspaceId} />
+    </GuestRouteGuard>
+  );
+}
+
+function MembersPage({ workspaceId }: { workspaceId: string }) {
+  const { t } = useTranslation();
   const { data: workspace } = useGetFullWorkspace({ workspaceId });
   const { canInviteUsers } = useWorkspacePermission();
   const canInvite = Boolean(canInviteUsers());

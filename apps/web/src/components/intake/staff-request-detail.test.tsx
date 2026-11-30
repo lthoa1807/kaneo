@@ -28,6 +28,7 @@ const request: IntakeRequest = {
   description: "CSV please",
   status: "new",
   createdById: "guest-1",
+  createdByName: null,
   requesterName: "Guest",
   requesterEmail: "guest@example.com",
   sourceType: "web",
@@ -60,6 +61,10 @@ vi.mock("@/hooks/mutations/intake/use-transition-intake-request", () => ({
 
 vi.mock("@/hooks/mutations/intake/use-attach-intake-task", () => ({
   useAttachIntakeTask: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
+vi.mock("./intake-assignee-select", () => ({
+  IntakeAssigneeSelect: () => <p>assignee-select</p>,
 }));
 
 vi.mock("@/hooks/queries/column/use-get-columns", () => ({
@@ -120,6 +125,33 @@ function renderDetail() {
 }
 
 describe("StaffRequestDetail", () => {
+  it("offers the assignee picker only while reviewed", () => {
+    request.status = "triaged";
+    renderDetail();
+    expect(screen.getByText("assignee-select")).toBeTruthy();
+    cleanup();
+
+    for (const status of [
+      "new",
+      "approved",
+      "in_progress",
+      "delivered",
+    ] as const) {
+      request.status = status;
+      renderDetail();
+      expect(screen.queryByText("assignee-select")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("hides the assignee picker from a viewer", () => {
+    request.status = "triaged";
+    permissions.canManageIntake = false;
+    renderDetail();
+
+    expect(screen.queryByText("assignee-select")).toBeNull();
+  });
+
   it("offers triage actions on a new request and hides attach-task", () => {
     renderDetail();
 
@@ -213,5 +245,45 @@ describe("StaffRequestDetail", () => {
 
     expect(screen.getByText("intake:staff.linkedTasks")).toBeTruthy();
     expect(screen.getByText("PE-12 · Build the export")).toBeTruthy();
+  });
+
+  it("shows each linked task's state next to the progress", () => {
+    renderDetail();
+
+    // The header bar is guest-only, so the count appears once, in the heading.
+    expect(screen.getAllByText("intake:detail.tasksProgress")).toHaveLength(1);
+    expect(screen.getByText("To do")).toBeTruthy();
+  });
+
+  it("names the requester on staff detail", () => {
+    renderDetail();
+
+    expect(screen.getByText("intake:staff.requestedBy")).toBeTruthy();
+    expect(screen.getByText("intake:staff.guest")).toBeTruthy();
+  });
+
+  it("says the guest is awaited and offers nothing on a delivered request", () => {
+    request.status = "delivered";
+    renderDetail();
+
+    expect(screen.getByText("intake:staff.waitingForGuest")).toBeTruthy();
+    for (const action of [
+      "intake:detail.action.triaged",
+      "intake:detail.action.approved",
+      "intake:detail.action.rejected",
+      "intake:staff.attachTask",
+    ]) {
+      expect(screen.queryByRole("button", { name: action })).toBeNull();
+    }
+  });
+
+  it("tells a viewer the guest is awaited, with no actions", () => {
+    permissions.canUpdateIntake = false;
+    permissions.canManageIntake = false;
+    request.status = "delivered";
+    renderDetail();
+
+    expect(screen.getByText("intake:staff.waitingForGuestViewer")).toBeTruthy();
+    expect(screen.queryAllByRole("button").length).toBe(0);
   });
 });

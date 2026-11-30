@@ -69,7 +69,9 @@ async function createIntakeRequest(
 
   await publishEvent("intake_request.created", { ...row, currentUserId });
 
-  return row;
+  // assignee_id is internal state; guest responses do not carry it.
+  const { assigneeId: _assigneeId, ...created } = row;
+  return created;
 }
 
 export default createIntakeRequest;

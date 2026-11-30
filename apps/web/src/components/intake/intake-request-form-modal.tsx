@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,21 +40,28 @@ export function IntakeRequestFormModal({
 }: IntakeRequestFormModalProps) {
   const { t } = useTranslation();
   const titleId = useId();
+  const titleErrorId = useId();
+  const projectErrorId = useId();
   const descriptionId = useId();
   const projectSelectId = useId();
+  const titleRef = useRef<HTMLInputElement>(null);
   const projects = useGetIntakeProjects(projectId ? undefined : workspaceId);
   const create = useCreateIntakeRequest();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [selectedProject, setSelectedProject] = useState<string>("");
+  const [attempted, setAttempted] = useState(false);
 
   const targetProject = projectId ?? selectedProject;
-  const canSubmit = title.trim() !== "" && targetProject !== "";
+  const missingTitle = title.trim() === "";
+  const missingProject = targetProject === "";
+  const showErrors = attempted;
 
   const close = () => {
     setTitle("");
     setDescription("");
     setSelectedProject("");
+    setAttempted(false);
     onOpenChange(false);
   };
 
@@ -66,15 +73,27 @@ export function IntakeRequestFormModal({
         else onOpenChange(next);
       }}
     >
-      <DialogPopup className="sm:max-w-lg">
+      <DialogPopup
+        className="sm:max-w-lg"
+        initialFocus={
+          projectId ? titleRef : () => document.getElementById(projectSelectId)
+        }
+      >
         <DialogHeader>
           <DialogTitle>{t("intake:form.title")}</DialogTitle>
           <DialogDescription>{t("intake:form.description")}</DialogDescription>
         </DialogHeader>
         <form
+          className="flex min-h-0 flex-col overflow-hidden"
           onSubmit={(event) => {
             event.preventDefault();
-            if (!canSubmit) return;
+            if (create.isPending) return;
+            if (missingTitle || missingProject) {
+              setAttempted(true);
+              if (missingTitle) titleRef.current?.focus();
+              else document.getElementById(projectSelectId)?.focus();
+              return;
+            }
             create.mutate(
               {
                 workspaceId,
@@ -104,7 +123,15 @@ export function IntakeRequestFormModal({
                     if (typeof value === "string") setSelectedProject(value);
                   }}
                 >
-                  <SelectTrigger id={projectSelectId}>
+                  <SelectTrigger
+                    id={projectSelectId}
+                    aria-invalid={
+                      showErrors && missingProject ? true : undefined
+                    }
+                    aria-describedby={
+                      showErrors && missingProject ? projectErrorId : undefined
+                    }
+                  >
                     <SelectValue>
                       {projects.data?.find(
                         (project) => project.id === selectedProject,
@@ -119,18 +146,40 @@ export function IntakeRequestFormModal({
                     ))}
                   </SelectContent>
                 </Select>
+                {showErrors && missingProject ? (
+                  <p
+                    id={projectErrorId}
+                    role="alert"
+                    className="text-destructive-foreground text-sm"
+                  >
+                    {t("intake:form.projectRequired")}
+                  </p>
+                ) : null}
               </div>
             )}
             <div className="space-y-2">
               <Label htmlFor={titleId}>{t("intake:form.titleLabel")}</Label>
               <Input
                 id={titleId}
+                ref={titleRef}
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={t("intake:form.titlePlaceholder")}
-                required
+                aria-invalid={showErrors && missingTitle ? true : undefined}
+                aria-describedby={
+                  showErrors && missingTitle ? titleErrorId : undefined
+                }
                 maxLength={200}
               />
+              {showErrors && missingTitle ? (
+                <p
+                  id={titleErrorId}
+                  role="alert"
+                  className="text-destructive-foreground text-sm"
+                >
+                  {t("intake:form.titleRequired")}
+                </p>
+              ) : null}
             </div>
             <div className="space-y-2">
               <Label htmlFor={descriptionId}>
@@ -149,7 +198,7 @@ export function IntakeRequestFormModal({
             <Button type="button" variant="outline" onClick={close}>
               {t("common:actions.cancel")}
             </Button>
-            <Button type="submit" disabled={!canSubmit || create.isPending}>
+            <Button type="submit" disabled={create.isPending}>
               {t(
                 create.isPending
                   ? "intake:form.submitting"

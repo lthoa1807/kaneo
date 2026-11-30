@@ -15452,7 +15452,7 @@
           "Intake"
         ],
         "summary": "List intake requests",
-        "description": "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName and linked-task progress counts.",
+        "description": "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName, the requester name and linked-task progress counts. `q` matches the title, requester name or requester email; `group=finished` returns confirmed and rejected requests.",
         "parameters": [
           {
             "schema": {
@@ -15497,13 +15497,25 @@
                 "all",
                 "waiting",
                 "in_progress",
-                "awaiting"
+                "awaiting",
+                "finished"
               ],
-              "description": "Guest portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work. Counts ignore this filter."
+              "description": "Portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work; `finished` is `confirmed` + `rejected`. Counts ignore this filter."
             },
             "required": false,
-            "description": "Guest portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work. Counts ignore this filter.",
+            "description": "Portal group. `all` includes finished requests; waiting/in_progress/awaiting only cover open work; `finished` is `confirmed` + `rejected`. Counts ignore this filter.",
             "name": "group",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Free-text match on the title, the requester name or the requester email."
+            },
+            "required": false,
+            "description": "Free-text match on the title, the requester name or the requester email.",
+            "name": "q",
             "in": "query"
           },
           {
@@ -15627,6 +15639,32 @@
                             "type": "string",
                             "format": "date-time"
                           },
+                          "createdByName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Display name of the account that submitted the request; the queue's requester cell and its search use it."
+                          },
+                          "assignee": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "description": "Manage holders only; omitted from guest responses. Null when nobody is assigned."
+                          },
                           "taskCount": {
                             "type": "number",
                             "description": "Linked tasks, across all statuses."
@@ -15654,6 +15692,7 @@
                           "confirmedAt",
                           "createdAt",
                           "updatedAt",
+                          "createdByName",
                           "taskCount",
                           "completedTaskCount"
                         ]
@@ -15676,15 +15715,19 @@
                         },
                         "awaiting": {
                           "type": "number"
+                        },
+                        "finished": {
+                          "type": "number"
                         }
                       },
                       "required": [
                         "all",
                         "waiting",
                         "in_progress",
-                        "awaiting"
+                        "awaiting",
+                        "finished"
                       ],
-                      "description": "Totals for the guest summary: same access scope and projectId, ignoring group/status filters and pagination. `all` includes finished requests; the other three only count open work."
+                      "description": "Totals for the portal summary and the staff queue: same access scope and filters except group/status/search, ignoring pagination. `all` includes finished requests; waiting/in_progress/awaiting only count open work; `finished` is `confirmed` + `rejected`."
                     },
                     "page": {
                       "type": "number"
@@ -16062,6 +16105,32 @@
                       "type": "string",
                       "format": "date-time"
                     },
+                    "createdByName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Display name of the account that submitted the request; the queue's requester cell and its search use it."
+                    },
+                    "assignee": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "description": "Manage holders only; omitted from guest responses. Null when nobody is assigned."
+                    },
                     "taskCount": {
                       "type": "number",
                       "description": "Linked tasks, across all statuses."
@@ -16123,6 +16192,7 @@
                     "confirmedAt",
                     "createdAt",
                     "updatedAt",
+                    "createdByName",
                     "taskCount",
                     "completedTaskCount",
                     "projectSlug"
@@ -16704,6 +16774,239 @@
           },
           "409": {
             "description": "Transition not allowed from the current status, or it was changed concurrently",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/intake/requests/{requestId}/assignee": {
+      "patch": {
+        "operationId": "assignIntakeRequest",
+        "tags": [
+          "Intake"
+        ],
+        "summary": "Assign intake request",
+        "description": "Put a workspace member on a reviewed (triaged) request, or clear it with null. Owner and admin may pick anyone assignable; a member may only set or clear themselves. Assignment never changes the status.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "requestId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assigneeId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Workspace member id, or null to clear the assignee."
+                  }
+                },
+                "required": [
+                  "assigneeId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated intake request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "projectId": {
+                      "type": "string"
+                    },
+                    "projectName": {
+                      "type": "string",
+                      "description": "Display-only project name, embedded so guests need no project:* permission."
+                    },
+                    "number": {
+                      "type": "number"
+                    },
+                    "displayId": {
+                      "type": "string",
+                      "description": "Human identifier, `REQ-<number>`."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "new",
+                        "triaged",
+                        "rejected",
+                        "approved",
+                        "in_progress",
+                        "delivered",
+                        "needs_revision",
+                        "confirmed"
+                      ],
+                      "description": "The intake request lifecycle status."
+                    },
+                    "createdById": {
+                      "type": "string"
+                    },
+                    "requesterName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "requesterEmail": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceType": {
+                      "type": "string"
+                    },
+                    "sourceId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "externalReference": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "confirmedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "assignee": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "description": "The staff member responsible for the request."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "projectId",
+                    "projectName",
+                    "number",
+                    "displayId",
+                    "title",
+                    "description",
+                    "status",
+                    "createdById",
+                    "requesterName",
+                    "requesterEmail",
+                    "sourceType",
+                    "sourceId",
+                    "externalReference",
+                    "confirmedAt",
+                    "createdAt",
+                    "updatedAt",
+                    "assignee"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing intakeRequest:manage, a member assigning someone else, or an assignee outside this workspace or project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Intake request not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request is no longer reviewed (triaged)",
             "content": {
               "application/json": {
                 "schema": {

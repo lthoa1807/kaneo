@@ -13,6 +13,13 @@ export const intakeStatusSchema = z
   ])
   .openapi({ description: "The intake request lifecycle status." });
 
+export const intakeAssigneeSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+  })
+  .openapi({ description: "The staff member responsible for the request." });
+
 export const intakeRequestSchema = z.object({
   id: z.string(),
   projectId: z.string(),
@@ -39,6 +46,14 @@ export const intakeRequestSchema = z.object({
 });
 
 export const intakeRequestListItemSchema = intakeRequestSchema.extend({
+  createdByName: z.string().nullable().openapi({
+    description:
+      "Display name of the account that submitted the request; the queue's requester cell and its search use it.",
+  }),
+  assignee: intakeAssigneeSchema.nullable().optional().openapi({
+    description:
+      "Manage holders only; omitted from guest responses. Null when nobody is assigned.",
+  }),
   taskCount: z.number().openapi({
     description: "Linked tasks, across all statuses.",
   }),
@@ -56,10 +71,11 @@ export const intakeRequestListSchema = z.object({
       waiting: z.number(),
       in_progress: z.number(),
       awaiting: z.number(),
+      finished: z.number(),
     })
     .openapi({
       description:
-        "Totals for the guest summary: same access scope and projectId, ignoring group/status filters and pagination. `all` includes finished requests; the other three only count open work.",
+        "Totals for the portal summary and the staff queue: same access scope and filters except group/status/search, ignoring pagination. `all` includes finished requests; waiting/in_progress/awaiting only count open work; `finished` is `confirmed` + `rejected`.",
     }),
   page: z.number(),
   pageSize: z.number(),
@@ -79,6 +95,10 @@ export const intakeActivitySchema = z.object({
 
 export const intakeActivityListSchema = z.object({
   items: z.array(intakeActivitySchema),
+});
+
+export const intakeAssignedRequestSchema = intakeRequestSchema.extend({
+  assignee: intakeAssigneeSchema.nullable(),
 });
 
 export const intakeRequestDetailSchema = intakeRequestListItemSchema.extend({

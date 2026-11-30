@@ -20,6 +20,7 @@ import {
 import { createTaskBody } from "../task/schema";
 import { taskSchema } from "../task/response";
 import createIntakeRequest from "./controllers/create-intake-request";
+import assignIntakeRequest from "./controllers/assign-intake-request";
 import attachIntakeTask from "./controllers/attach-intake-task";
 import getIntakeRequest from "./controllers/get-intake-request";
 import listIntakeActivity from "./controllers/list-intake-activity";
@@ -29,11 +30,13 @@ import updateIntakeRequest from "./controllers/update-intake-request";
 import transitionIntakeRequest from "./controllers/transition-intake-request";
 import {
   intakeActivityListSchema,
+  intakeAssignedRequestSchema,
   intakeRequestDetailSchema,
   intakeRequestListSchema,
   intakeRequestSchema,
 } from "./response";
 import {
+  assignIntakeRequestBody,
   createIntakeRequestBody,
   listIntakeRequestsQuery,
   requestIdParam,
@@ -101,7 +104,7 @@ const listIntakeRequestsRoute = createRoute({
   tags: ["Intake"],
   summary: "List intake requests",
   description:
-    "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName and linked-task progress counts.",
+    "Guests see their own requests; manage holders see every request in projects they can access. Each item embeds display-only projectName, the requester name and linked-task progress counts. `q` matches the title, requester name or requester email; `group=finished` returns confirmed and rejected requests.",
   middleware: [
     workspaceAccess.fromParam("workspaceId"),
     requireWorkspacePermission({ intakeRequest: ["read"] }),
@@ -196,6 +199,42 @@ const transitionIntakeRequestRoute = createRoute({
   },
 });
 
+const assignIntakeRequestRoute = createRoute({
+  method: "patch",
+  operationId: "assignIntakeRequest",
+  path: "/requests/{requestId}/assignee",
+  tags: ["Intake"],
+  summary: "Assign intake request",
+  description:
+    "Put a workspace member on a reviewed (triaged) request, or clear it with null. Owner and admin may pick anyone assignable; a member may only set or clear themselves. Assignment never changes the status.",
+  middleware: [
+    workspaceAccess.fromIntakeRequest("requestId"),
+    requireWorkspacePermission({ intakeRequest: ["manage"] }),
+    requireEntitlement,
+  ] as const,
+  request: {
+    params: requestIdParam,
+    body: {
+      required: true,
+      content: {
+        "application/json": { schema: assignIntakeRequestBody },
+      },
+    },
+  },
+  responses: {
+    200: jsonResponse(
+      "The updated intake request",
+      intakeAssignedRequestSchema,
+    ),
+    400: errorResponse("Invalid body"),
+    403: errorResponse(
+      "Missing intakeRequest:manage, a member assigning someone else, or an assignee outside this workspace or project",
+    ),
+    404: errorResponse("Intake request not found"),
+    409: errorResponse("The request is no longer reviewed (triaged)"),
+  },
+});
+
 const listIntakeActivityRoute = createRoute({
   method: "get",
   operationId: "listIntakeActivity",
@@ -261,12 +300,13 @@ const intake = apiRouter<BaseVariables & { workspaceId: string }>()
   )
   .openapi(listIntakeRequestsRoute, async (c) => {
     const { workspaceId } = c.req.valid("param");
-    const { projectId, status, group, page, limit } = c.req.valid("query");
+    const { projectId, status, group, q, page, limit } = c.req.valid("query");
     return c.json(
       await listIntakeRequests(c, workspaceId, {
         projectId,
         status,
         group,
+        q,
         page,
         limit,
       }),
@@ -291,6 +331,11 @@ const intake = apiRouter<BaseVariables & { workspaceId: string }>()
       await transitionIntakeRequest(c, requestId, { to, note }),
       200,
     );
+  })
+  .openapi(assignIntakeRequestRoute, async (c) => {
+    const { requestId } = c.req.valid("param");
+    const body = c.req.valid("json");
+    return c.json(await assignIntakeRequest(c, requestId, body), 200);
   })
   .openapi(attachIntakeTaskRoute, async (c) => {
     const { requestId } = c.req.valid("param");

@@ -1,0 +1,75 @@
+{
+	"schema_version": "1",
+	"phase": "P1",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' && ocr delegate rule --format json apps/web/src/components/intake i18n/en-US.json",
+	"scope": ["apps/web/src/components/intake/**", "i18n/*.json"],
+	"rules_applied": [
+		"default (correctness, security, performance, maintainability, test coverage)",
+		"json key spelling"
+	],
+	"findings": [
+		{
+			"id": "P1-F1",
+			"severity": "High",
+			"file": "apps/web/src/components/intake/guest-request-detail.tsx",
+			"line": "onError 409 branch",
+			"finding": "The conflict alert named `fresh.data?.status`, but react-query keeps the previous data when a refetch fails, so the guest would read \"This request is now <their old status>\".",
+			"status": "resolved",
+			"resolution": "Falls back to `errors.transitionStale` when `fresh.isError || !fresh.data`; covered by the new `falls back to a reload hint when the fresh read fails` test."
+		},
+		{
+			"id": "P1-F2",
+			"severity": "Medium",
+			"file": "apps/web/src/components/intake/intake-request-form-modal.tsx",
+			"line": "showErrors",
+			"finding": "Any keystroke reset `attempted`, so typing in the title hid the still-missing project error.",
+			"status": "resolved",
+			"resolution": "`attempted` is sticky for the dialog's lifetime and each error renders only while its own field is still empty; the reset calls were deleted."
+		},
+		{
+			"id": "P1-F3",
+			"severity": "Medium",
+			"file": "apps/web/src/components/intake/staff-request-detail.tsx",
+			"line": 75,
+			"finding": "`errors.transitionConflict` gained `{{status}}`, so the staff 409 toast would render \"This request is now .\".",
+			"status": "resolved",
+			"resolution": "Staff uses the new `errors.transitionStale` key with the previous sentence."
+		},
+		{
+			"id": "P1-F4",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/staff-request-detail.tsx",
+			"line": 75,
+			"finding": "Staff 409 feedback is still a generic toast without the current status.",
+			"status": "open",
+			"resolution": "Deferred to P3 (UX-12 staff lifecycle actions), where the staff conflict UI is in scope."
+		},
+		{
+			"id": "P1-F5",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/intake-summary.tsx",
+			"line": "skeleton",
+			"finding": "AC-15's \"skeleton and final summary differ by <=4 px\" cannot be measured in jsdom.",
+			"status": "open",
+			"resolution": "Geometry is unchanged by P1 (4 legend rows, h-8 skeleton vs min-h-8 rows); pixel evidence goes to the browser pass."
+		},
+		{
+			"id": "P1-F6",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/guest-portal-page.tsx",
+			"line": "emptyLabel",
+			"finding": "`intake:list.empty` (bare \"No requests yet\") still renders for the `all` group when the server reports counts but returns no rows, and stays in use by the staff lists.",
+			"status": "open",
+			"resolution": "Staff queue empty states are P4 (UX-09/10/11); the guest path keeps it only as an unreachable load edge."
+		}
+	],
+	"summary": {
+		"critical": 0,
+		"high": 1,
+		"medium": 2,
+		"low": 3,
+		"resolved": 3,
+		"open": 3
+	}
+}

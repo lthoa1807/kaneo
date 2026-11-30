@@ -13,7 +13,8 @@
 			"filter": "Filter"
 		},
 		"a11y": {
-			"toggleSidebar": "Toggle sidebar"
+			"toggleSidebar": "Toggle sidebar",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Sidebar",
@@ -4200,12 +4201,12 @@
 		"status": {
 			"new": "New",
 			"triaged": "Reviewed",
-			"rejected": "Rejected",
+			"rejected": "Declined",
 			"approved": "Approved",
 			"in_progress": "In progress",
 			"delivered": "Delivered",
 			"needs_revision": "Needs revision",
-			"confirmed": "Confirmed"
+			"confirmed": "Completed"
 		},
 		"list": {
 			"empty": "No requests yet",
@@ -4216,33 +4217,42 @@
 				"request": "Request",
 				"project": "Project",
 				"status": "Status",
-				"received": "Received"
+				"received": "Received",
+				"updated": "Updated"
 			}
 		},
 		"portal": {
 			"nav": "My requests",
 			"title": "My requests",
+			"scope_one": "{{project}} · {{count}} request",
+			"scope_other": "{{project}} · {{count}} requests",
 			"all": "All",
 			"newRequest": "New request",
 			"overview": "Overview",
 			"overviewHint_one": "{{count}} request",
 			"overviewHint_other": "{{count}} requests",
+			"legendNameUnavailable": "{{label}}: count unavailable",
 			"active": "active",
 			"group": {
 				"waiting": "Waiting for review",
 				"in_progress": "In progress",
-				"awaiting": "Awaiting your confirmation",
+				"awaiting": "Awaiting confirmation",
+				"finished": "Completed or declined",
 				"all": "All requests"
 			},
 			"banner_one": "{{count}} request is ready for your confirmation",
 			"banner_other": "{{count}} requests are ready for your confirmation",
-			"bannerTitle": "Requests awaiting your confirmation",
+			"bannerTitle": "Awaiting confirmation",
 			"bannerAction": "Review",
 			"legendName_one": "{{label}}: {{count}} request",
 			"legendName_other": "{{label}}: {{count}} requests",
 			"showAll": "Show all {{total}} requests",
 			"showAllLoading": "Loading…",
-			"emptyGroup": "No requests in this group."
+			"emptyGroup": "No requests in {{group}}.",
+			"firstVisit": {
+				"title": "You have not sent a request yet",
+				"body": "A request is a piece of work you ask the team to do. Describe it, send it, and follow every step here."
+			}
 		},
 		"detail": {
 			"descriptionEmpty": "No description",
@@ -4260,17 +4270,18 @@
 				"submitted": "Submitted",
 				"received": "Received",
 				"inProgress": "In progress",
-				"awaiting": "Awaiting your confirmation",
+				"awaiting": "Awaiting confirmation",
 				"completed": "Completed",
-				"rejected": "Rejected",
+				"rejected": "Declined",
 				"revisionNote": "You sent feedback",
-				"rejectedNote": "This request was rejected"
+				"rejectedNote": "This request was declined"
 			},
 			"revisionTitle": "Need feedback",
 			"revisionDescription": "Tell us what needs to change. We will deliver this request again.",
-			"confirmedOn": "Confirmed on {{date}}",
+			"confirmedOn": "Completed on {{date}}",
 			"created": "Request created",
 			"status_changed": "Status changed",
+			"assignee_changed": "Assignee changed",
 			"task_linked": "Task linked",
 			"confirmed": "Confirmed",
 			"tasksProgress": "{{done}} of {{total}} tasks done",
@@ -4288,8 +4299,11 @@
 			"deliveredAgain": "{{actor}} delivered this request again: {{note}}",
 			"deliveredAgainNoNote": "{{actor}} delivered this request again",
 			"feedback": "{{actor}} sent feedback: {{note}}",
-			"confirmed": "{{actor}} confirmed this request",
-			"rejected": "{{actor}} rejected this request: {{note}}"
+			"confirmed": "{{actor}} completed this request",
+			"rejected": "{{actor}} declined this request: {{note}}",
+			"assigned": "{{actor}} assigned this request to {{to}}",
+			"reassigned": "{{actor}} reassigned this request from {{from}} to {{to}}",
+			"unassigned": "{{actor}} unassigned this request from {{from}}"
 		},
 		"form": {
 			"title": "New request",
@@ -4300,6 +4314,8 @@
 			"descriptionPlaceholder": "Add any detail that helps us understand the request",
 			"projectLabel": "Project",
 			"projectPlaceholder": "Choose a project",
+			"titleRequired": "Enter a title so the team knows what this request is about.",
+			"projectRequired": "Choose the project this request is for.",
 			"submit": "Send request",
 			"submitting": "Sending…",
 			"success": "Request sent",
@@ -4312,7 +4328,13 @@
 		"errors": {
 			"loadFailed": "Could not load this request",
 			"transitionFailed": "Could not change the status",
-			"transitionConflict": "Someone else just changed this request. Reloading."
+			"transitionConflict": "This request is now {{status}}.",
+			"transitionStale": "Someone else just changed this request. Reloading.",
+			"notAvailableTitle": "This request is not available",
+			"notAvailableDescription": "It may have been deleted, or it belongs to another account.",
+			"noAccessTitle": "You don't have access to this request",
+			"noAccessDescription": "You do not have access to change this request.",
+			"backToMyRequests": "Back to My requests"
 		},
 		"staff": {
 			"tab": "Intake",
@@ -4320,10 +4342,24 @@
 			"group": {
 				"triage": "Needs review",
 				"progress": "In progress",
-				"awaiting": "Awaiting guest",
-				"closed": "Closed"
+				"awaiting": "Awaiting guest"
 			},
-			"truncated": "Showing {{shown}} of {{total}} requests — filter by status to narrow",
+			"search": "Search requests",
+			"searchPlaceholder": "Search title or requester",
+			"projectFilter": "Project",
+			"allProjects": "All projects",
+			"noMatch": "No request matches that search.",
+			"pageOf": "Page {{page}} of {{total}}",
+			"previous": "Previous",
+			"next": "Next",
+			"requestedWithProgress": "{{name}} · {{done}} of {{total}} tasks done",
+			"requestedBy": "Requested by {{name}}",
+			"assignee": "Assignee",
+			"assignedTo": "Assigned to",
+			"unassigned": "Unassigned",
+			"assigneeNotAllowed": "You can only assign this request to yourself.",
+			"assigneeFailed": "Could not change the assignee",
+			"guest": "Guest",
 			"linkedTasks": "Linked tasks",
 			"attachTask": "Attach task",
 			"attachTitle": "Attach a task",
@@ -4337,7 +4373,10 @@
 			"deliverTitle": "Deliver request",
 			"deliverDescription": "Add a reply for the guest. They will see it in the activity.",
 			"rejectTitle": "Reject request",
-			"rejectDescription": "Tell the guest why this request is rejected. The note appears in their activity."
+			"rejectDescription": "Tell the guest why this request is rejected. The note appears in their activity.",
+			"waitingForGuest": "Waiting for the guest. Approve and decline only apply before delivery; a task can be attached while the request is approved or in progress. You can act again when the guest replies.",
+			"waitingForGuestViewer": "Waiting for the guest. Read-only: no triage, no delivery and no task attach on this request.",
+			"readOnly": "Read-only: you can view requests and their activity, but not triage, deliver, assign or attach tasks."
 		}
 	},
 	"team": {

@@ -51,15 +51,10 @@ async function transitionIntakeRequest(
   requestId: string,
   input: TransitionInput,
 ) {
-  const { row, isManager } = await resolveIntakeActor(c, requestId);
-  const actorClass = isManager ? "manage" : "guest";
+  const { row, actor } = await resolveIntakeActor(c, requestId);
   const target = TRANSITIONS[input.to];
 
-  if (
-    !target ||
-    !target.from.includes(row.status) ||
-    target.actor !== actorClass
-  ) {
+  if (!target || !target.from.includes(row.status) || target.actor !== actor) {
     throw conflict(row.status, input.to);
   }
 
@@ -136,8 +131,10 @@ async function transitionIntakeRequest(
     .where(eq(schema.projectTable.id, updated.projectId))
     .limit(1);
 
+  const { assigneeId: _assigneeId, ...updatedRequest } = updated;
+
   return {
-    ...updated,
+    ...updatedRequest,
     projectName: project?.name ?? "",
     displayId: `REQ-${updated.number}`,
   };

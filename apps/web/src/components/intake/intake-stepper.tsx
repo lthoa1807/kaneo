@@ -22,6 +22,7 @@ const STATUS_STEP: Partial<Record<IntakeStatus, number>> = {
   in_progress: 2,
   needs_revision: 2,
   delivered: 3,
+  confirmed: 4,
 };
 
 function stepsFor(status: IntakeStatus): Step[] {
@@ -31,9 +32,6 @@ function stepsFor(status: IntakeStatus): Step[] {
       { key: "received", state: "done" },
       { key: "rejected", state: "rejected" },
     ];
-  }
-  if (status === "confirmed") {
-    return MAIN_STEPS.map((key) => ({ key, state: "done" }));
   }
   const current = STATUS_STEP[status] ?? 0;
   return MAIN_STEPS.map((key, index) => ({
