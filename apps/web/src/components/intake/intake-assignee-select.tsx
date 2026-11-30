@@ -56,7 +56,10 @@ export function IntakeAssigneeSelect({
   const clearingOthers =
     !canAssignOthers && currentId !== null && currentId !== userId;
 
-  const change = (value: string) => {
+  // Base UI also calls this with null when the value is cleared; there is no
+  // "empty" option here, so treat it as no change.
+  const change = (value: string | null) => {
+    if (value === null) return;
     setError(null);
     assign.mutate(
       {

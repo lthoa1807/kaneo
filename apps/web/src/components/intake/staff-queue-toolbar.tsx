@@ -48,7 +48,9 @@ export function StaffQueueToolbar({
         <Select
           value={projectId ?? ALL_PROJECTS}
           onValueChange={(next) =>
-            onProjectChange(next === ALL_PROJECTS ? undefined : next)
+            onProjectChange(
+              next === ALL_PROJECTS || next === null ? undefined : next,
+            )
           }
         >
           <SelectTrigger
