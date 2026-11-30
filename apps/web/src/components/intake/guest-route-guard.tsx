@@ -23,7 +23,10 @@ export function GuestRouteGuard({
   // Settings routes carry no workspace param and a guest cannot load the
   // active workspace (no workspace:read), but the session still names it.
   const targetWorkspaceId =
-    workspaceId ?? workspace?.id ?? session?.session?.activeOrganizationId;
+    workspaceId ??
+    workspace?.id ??
+    // The session field is `string | null`; the hook takes `string | undefined`.
+    (session?.session?.activeOrganizationId || undefined);
   const membership = useGetWorkspaceMembership(targetWorkspaceId);
   const navigate = useNavigate();
   const isGuest = membership.data?.kind === "guest";
