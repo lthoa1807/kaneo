@@ -31,7 +31,7 @@ Scope: i18n/en-US.json, apps/web/src/components/intake/**, apps/web/src/hooks/qu
 
 ## P7 · Route guard and shell accessibility · authorization (attempt 1)
 Scope: apps/web/src/routes/**, apps/web/src/components/**, i18n/en-US.json
-- [ ] **AUTHORIZE the agent to start P7** | by: ________ | date: ____-__-__ <!-- gate:P7.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P7** | by: HOALT | date: 2026-11-30 | via: chat | quote: "authorize P7" <!-- gate:P7.authorize.1 -->
 
 ## P1 · Copy, states and one current step · review round 1
 Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-review.md
@@ -108,3 +108,9 @@ Report: execution/p06.md · diff: review/p06-diff.md · code review: review/p06-
 - [x] **APPROVE P6** | by: HOALT | date: 2026-11-30 | via: chat | quote: "cho commit P6 / Approve P6 rồi commit" <!-- gate:P6.review.2.approve -->
 - [ ] **REQUEST CHANGES on P6** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P6.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P6** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-11-30 | via: chat | quote: "cho commit P6 / Approve P6 rồi commit" <!-- gate:P6.review.2.commit -->
+
+## P7 · Route guard and shell accessibility · review round 1
+Report: execution/p07.md · diff: review/p07-diff.md · code review: review/p07-review.md
+- [x] **APPROVE P7** | by: HOALT | date: 2026-11-30 | via: chat | quote: "Approve và commit" <!-- gate:P7.review.1.approve -->
+- [ ] **REQUEST CHANGES on P7** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P7.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P7** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-11-30 | via: chat | quote: "Approve và commit" <!-- gate:P7.review.1.commit -->

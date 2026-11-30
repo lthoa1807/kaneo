@@ -137,24 +137,25 @@
 			"base_sha": "eedf6c31f05ad5413d13f0c24f357d9c0d7f1dc7",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "9017f246c70b792b211a08ca010e923bd2be2e63",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P7",
 			"name": "Route guard and shell accessibility",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": [],
 			"scope": [
 				"apps/web/src/routes/**",
 				"apps/web/src/components/**",
-				"i18n/en-US.json"
+				"i18n/en-US.json",
+				"i18n/**"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "9017f246c70b792b211a08ca010e923bd2be2e63",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -162,5 +163,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-11-30T02:41:41.785Z"
+	"updated_at": "2026-11-30T04:38:39.835Z"
 }

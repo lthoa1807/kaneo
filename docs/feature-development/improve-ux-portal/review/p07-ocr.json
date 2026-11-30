@@ -1,0 +1,54 @@
+{
+	"schema_version": "1",
+	"phase": "P7",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate rule --format json apps/web/src/components/intake/guest-route-guard.tsx apps/web/src/components/intake/request-unavailable.tsx apps/web/src/components/intake/guest-request-detail.tsx apps/web/src/components/intake/staff-request-detail.tsx apps/web/src/components/theme-toggle-dropdown.tsx apps/web/src/components/ui/sidebar.tsx apps/web/src/components/project/views/project-scope-link.tsx apps/web/src/components/project/views/project-scope-toggle.tsx 'apps/web/src/routes/_layout/_authenticated/dashboard/settings/workspace.tsx' 'apps/web/src/routes/_layout/_authenticated/dashboard/workspace/$workspaceId/members.tsx'",
+	"scope": [
+		"apps/web/src/routes/**",
+		"apps/web/src/components/**",
+		"i18n/** (user-approved scope extension pending)"
+	],
+	"rules_applied": [
+		"system: **/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts} (typos, dead code, duplicate code, hardcoding, strict equality, no any, null checks, no nested ternaries, hooks rules, render side effects, async/await, error handling, XSS/input escaping, secrets)"
+	],
+	"findings": [
+		{
+			"id": "P7-F1",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/guest-route-guard.tsx",
+			"line": "if (!membership.isSuccess) return null;",
+			"finding": "A failing membership query leaves the guarded route blank forever instead of showing an error or letting staff in.",
+			"status": "accepted",
+			"resolution": "Fail closed on purpose: without the identity a guest could reach the screen. A transient error blanks one navigation and the retry on the next mount recovers; the route's own API calls still enforce authorization, so nothing leaks either way."
+		},
+		{
+			"id": "P7-F2",
+			"severity": "Low",
+			"file": "apps/web/src/components/intake/request-unavailable.tsx",
+			"line": "backToQueue ? t(\"intake:staff.title\") : t(\"intake:errors.backToMyRequests\")",
+			"finding": "The staff return action reuses the page title \"Intake requests\" instead of a dedicated back label.",
+			"status": "accepted",
+			"resolution": "Deliberate scope choice: the screen has one action, its destination is the project queue, and the label reads as the destination. A dedicated key would need 22 locale files for a label that names the same page."
+		},
+		{
+			"id": "P7-F3",
+			"severity": "Low",
+			"file": "apps/web/src/components/project/views/project-scope-link.tsx",
+			"line": "active ? \"bg-accent text-foreground\" : \"text-foreground\"",
+			"finding": "Active and inactive tabs share one text colour after the contrast fix; the active state relies on the chip and aria-current only.",
+			"status": "accepted",
+			"resolution": "The previous inactive token measured 4.47:1 in dark (below 4.5). The chip background, shadow and aria-current still distinguish the active tab, so the visual hierarchy survives without a second low-contrast text token."
+		}
+	],
+	"checked_and_clean": [
+		"The guard reads membership kind, not capabilities: a guest also holds `intakeRequest:read`, so a capability check would let them through.",
+		"It renders nothing until the identity resolves and while redirecting, so the staff surface never flashes for a guest.",
+		"/members passes its route param; settings has no param and falls back to the active workspace, then to the session's active organization (a guest cannot load the active workspace).",
+		"Both routes that mount the guard are in scope, and no other route changed, so a wrong condition cannot lock staff out of board/task screens.",
+		"RequestUnavailable renders no request data; 403 and 404 get different copy so an access problem is not hidden as a missing record.",
+		"The heading is a real `h1`, not a div with role=heading, and the return action is the only control inside the screen.",
+		"`SidebarFooter` is a landmark element; nothing else moved, so the sidebar layout classes are unchanged.",
+		"The switch carries its accessible name via `aria-label` and the old sibling label is gone; no duplicate name remains.",
+		"No `any`, no `var`, no `==`, no nested ternaries, no inline styles, no secrets, no render side effects in the changed files."
+	]
+}

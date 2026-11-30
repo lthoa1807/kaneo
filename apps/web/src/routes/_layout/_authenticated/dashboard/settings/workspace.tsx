@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { GuestRouteGuard } from "@/components/intake/guest-route-guard";
 import getWorkspaces from "@/fetchers/workspace/get-workspaces";
 import { authClient } from "@/lib/auth-client";
 import type Workspace from "@/types/workspace";
@@ -39,5 +40,15 @@ export const Route = createFileRoute(
       organizationId: workspaces[0].id,
     });
   },
-  component: Outlet,
+  component: SettingsWorkspaceRoute,
 });
+
+// Guests hold no workspace:read: send them to their portal instead of an
+// empty settings form.
+function SettingsWorkspaceRoute() {
+  return (
+    <GuestRouteGuard>
+      <Outlet />
+    </GuestRouteGuard>
+  );
+}

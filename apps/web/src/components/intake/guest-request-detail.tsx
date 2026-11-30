@@ -10,6 +10,7 @@ import { HttpError } from "@/lib/http-error";
 import { toast } from "@/lib/toast";
 import { guestStatusLabelKey } from "./intake-groups";
 import { IntakeRequestDetail } from "./intake-request-detail";
+import { RequestUnavailable } from "./request-unavailable";
 import { actionsFor, type IntakeAction } from "./intake-actions";
 import type { IntakeStatus } from "./intake-status";
 import { RequestNoteDialog } from "./request-note-dialog";
@@ -45,6 +46,11 @@ export function GuestRequestDetail({
   }
 
   if (request.isError || !request.data) {
+    const status =
+      request.error instanceof HttpError ? request.error.status : null;
+    if (status === 403 || status === 404) {
+      return <RequestUnavailable status={status} workspaceId={workspaceId} />;
+    }
     return (
       <p role="alert" className="text-muted-foreground text-sm">
         {t("intake:errors.loadFailed")}

@@ -341,9 +341,14 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+// A footer landmark: the version link and theme toggle are auxiliary shell
+// content and axe `region` requires them inside a landmark.
+function SidebarFooter({
+  className,
+  ...props
+}: React.ComponentProps<"footer">) {
   return (
-    <div
+    <footer
       className={cn("flex flex-col gap-2 p-2", className)}
       data-sidebar="footer"
       data-slot="sidebar-footer"

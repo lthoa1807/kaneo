@@ -13,7 +13,8 @@
 			"filter": "फ़िल्टर"
 		},
 		"a11y": {
-			"toggleSidebar": "साइडबार टॉगल करें"
+			"toggleSidebar": "साइडबार टॉगल करें",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "साइडबार",
@@ -5424,7 +5425,12 @@
 			"loadFailed": "Could not load this request",
 			"transitionFailed": "Could not change the status",
 			"transitionConflict": "Someone else just changed this request. Reloading.",
-			"transitionStale": "Someone else just changed this request. Reloading."
+			"transitionStale": "Someone else just changed this request. Reloading.",
+			"backToMyRequests": "Back to My requests",
+			"noAccessDescription": "You do not have access to change this request.",
+			"noAccessTitle": "You don't have access to this request",
+			"notAvailableDescription": "It may have been deleted, or it belongs to another account.",
+			"notAvailableTitle": "This request is not available"
 		},
 		"form": {
 			"description": "Tell us what you need. We will review it and reply here.",

@@ -13,7 +13,8 @@
 			"filter": "Filter"
 		},
 		"a11y": {
-			"toggleSidebar": "Toggle sidebar"
+			"toggleSidebar": "Toggle sidebar",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Sidebar",
@@ -4328,7 +4329,12 @@
 			"loadFailed": "Could not load this request",
 			"transitionFailed": "Could not change the status",
 			"transitionConflict": "This request is now {{status}}.",
-			"transitionStale": "Someone else just changed this request. Reloading."
+			"transitionStale": "Someone else just changed this request. Reloading.",
+			"notAvailableTitle": "This request is not available",
+			"notAvailableDescription": "It may have been deleted, or it belongs to another account.",
+			"noAccessTitle": "You don't have access to this request",
+			"noAccessDescription": "You do not have access to change this request.",
+			"backToMyRequests": "Back to My requests"
 		},
 		"staff": {
 			"tab": "Intake",

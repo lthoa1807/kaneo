@@ -16,6 +16,7 @@ import { IntakeAssigneeSelect } from "./intake-assignee-select";
 import type { IntakeStatus } from "./intake-status";
 import { IntakeRequestDetail } from "./intake-request-detail";
 import { RequestNoteDialog } from "./request-note-dialog";
+import { RequestUnavailable } from "./request-unavailable";
 import { AttachTaskDialog } from "./attach-task-dialog";
 
 const ATTACH_WINDOW: ReadonlySet<IntakeStatus> = new Set([
@@ -58,6 +59,17 @@ export function StaffRequestDetail({
   }
 
   if (request.isError || !request.data) {
+    const status =
+      request.error instanceof HttpError ? request.error.status : null;
+    if (status === 403 || status === 404) {
+      return (
+        <RequestUnavailable
+          status={status}
+          workspaceId={workspaceId}
+          projectId={projectId}
+        />
+      );
+    }
     return (
       <p role="alert" className="text-muted-foreground text-sm">
         {t("intake:errors.loadFailed")}

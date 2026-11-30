@@ -84,7 +84,7 @@ export function ProjectScopeToggle({
             "inline-flex h-6 items-center rounded-[calc(var(--radius-lg)-3px)] px-2.5 font-medium text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
             intakeActive
               ? "bg-accent text-foreground shadow-xs/5"
-              : "text-muted-foreground hover:text-foreground",
+              : "text-foreground",
           )}
         >
           {t("intake:staff.tab")}

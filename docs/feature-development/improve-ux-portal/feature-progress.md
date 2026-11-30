@@ -20,10 +20,10 @@ Branch: feature/improve-ux-portal
 | P3 | Staff context and lifecycle actions | APPROVED | b9147224ae4ee5a0c1ea729ef1ad64eee13ae4ee |
 | P4 | Heading, finished filter, staff queue | APPROVED | f1417eee12281c822cb5d88fd787f6a49652cf41 |
 | P5 | Assignee | APPROVED | 8a13bb76e3e0cb88e6f57a12a22c8bba34a2ac9e |
-| P6 | Read-only staff scope | REVIEW_REQUIRED | - |
-| P7 | Route guard and shell accessibility | PENDING | - |
+| P6 | Read-only staff scope | APPROVED | 9017f246c70b792b211a08ca010e923bd2be2e63 |
+| P7 | Route guard and shell accessibility | REVIEW_REQUIRED | - |
 
 ## Waiting for you (edit docs/feature-development/improve-ux-portal/approvals.md)
-- P6 review: tick "P6.review.2.approve" or "P6.review.2.changes" (diff: review/p06-diff.md)
+- P7 review: tick "P7.review.1.approve" or "P7.review.1.changes" (diff: review/p07-diff.md)
 
-Updated: 2026-11-30T02:41:41.785Z
+Updated: 2026-11-30T04:38:39.835Z
