@@ -23,7 +23,7 @@ Review: implementation-plan.md (review sheet: review/gate-G3.md)
 
 ## G4 · Final acceptance
 Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
-- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+- [x] **APPROVE G4** | by: HOALT | date: 2026-11-30 | via: plannotator | quote: "approved" <!-- gate:G4 -->
 
 ## P1 · Copy, states and one current step · authorization (attempt 1)
 Scope: i18n/en-US.json, apps/web/src/components/intake/**, apps/web/src/hooks/queries/intake/**

@@ -2,15 +2,15 @@
 
 Feature: improve-ux-portal
 Profile: full
-Overall Status: IN_PROGRESS
-Stage: S5
+Overall Status: COMPLETED
+Stage: S7
 Branch: feature/improve-ux-portal
 
 ## Gates (from approvals.md)
 - [x] G1 Requirements approval (by HOALT, 2026-11-29)
 - [x] G2 UX/UI design approval (by HOALT, 2026-11-29)
 - [x] G3 Implementation plan approval (by HOALT, 2026-11-29)
-- [ ] G4 Final acceptance
+- [x] G4 Final acceptance (by HOALT, 2026-11-30)
 
 ## Phase Tracking
 | Phase | Name | Status | Commit |
@@ -21,9 +21,9 @@ Branch: feature/improve-ux-portal
 | P4 | Heading, finished filter, staff queue | APPROVED | f1417eee12281c822cb5d88fd787f6a49652cf41 |
 | P5 | Assignee | APPROVED | 8a13bb76e3e0cb88e6f57a12a22c8bba34a2ac9e |
 | P6 | Read-only staff scope | APPROVED | 9017f246c70b792b211a08ca010e923bd2be2e63 |
-| P7 | Route guard and shell accessibility | REVIEW_REQUIRED | - |
+| P7 | Route guard and shell accessibility | APPROVED | f57874aaa02af9212b82ad486f58dc5e809af77c |
 
 ## Waiting for you (edit docs/feature-development/improve-ux-portal/approvals.md)
-- P7 review: tick "P7.review.1.approve" or "P7.review.1.changes" (diff: review/p07-diff.md)
+- (nothing)
 
-Updated: 2026-11-30T04:38:39.835Z
+Updated: 2026-11-30T14:09:12.916Z
