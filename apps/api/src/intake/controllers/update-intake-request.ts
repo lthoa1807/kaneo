@@ -48,8 +48,10 @@ async function updateIntakeRequest(
     .where(eq(schema.projectTable.id, row.projectId))
     .limit(1);
 
+  const { assigneeId: _assigneeId, ...updatedRequest } = updated;
+
   return {
-    ...updated,
+    ...updatedRequest,
     projectName: project?.name ?? "",
     displayId: `REQ-${updated.number}`,
   };

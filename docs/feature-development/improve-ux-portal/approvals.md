@@ -65,7 +65,7 @@ Report: execution/p03.md · diff: review/p03-diff.md · code review: review/p03-
 
 ## P5 · Assignee · authorization (attempt 1)
 Scope: apps/api/src/database/schema.ts, apps/api/drizzle/**, apps/api/src/intake/**, apps/web/src/components/intake/**, apps/web/src/fetchers/intake/**, apps/web/src/hooks/mutations/intake/**, i18n/en-US.json, apps/docs/openapi.json, tests/api-integration/**
-- [ ] **AUTHORIZE the agent to start P5** | by: ________ | date: ____-__-__ <!-- gate:P5.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P5** | by: HOALT | date: 2026-11-29 | via: chat | quote: "start P5" <!-- gate:P5.authorize.1 -->
 
 ## P6 · Read-only staff scope · authorization (attempt 1)
 Scope: apps/api/src/intake/shared/intake-actor.ts, apps/api/src/intake/controllers/list-intake-requests.ts, apps/api/src/intake/controllers/get-intake-request.ts, apps/api/src/workspace-members/is-guest-role.ts, apps/web/src/components/intake/**, tests/api-integration/**
@@ -76,3 +76,19 @@ Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-
 - [x] **APPROVE P4** | by: HOALT | date: 2026-11-29 | via: plannotator | quote: "Approved in Plannotator (APPROVE, 0 annotations)" <!-- gate:P4.review.1.approve -->
 - [ ] **REQUEST CHANGES on P4** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P4.review.1.changes -->
 - [ ] **ALLOW THE AGENT TO COMMIT P4** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P4.review.1.commit -->
+
+## P5 · Assignee · review round 1
+Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-review.md
+- [ ] **APPROVE P5** | by: ________ | date: ____-__-__ <!-- gate:P5.review.1.approve -->
+- [x] **REQUEST CHANGES on P5** (write what to change in notes) | by: HOALT | date: 2026-11-29 | via: chat | quote: "tiến hành P5.revire.1.changes cho scope P5" | notes: Fix the four delegate-mode findings within P5 scope: (1) copy the member array instead of mutating the TanStack Query cache in intake-assignee-select.tsx; (2) re-read the assignee inside the transaction (SELECT ... FOR UPDATE) so a member's clear cannot remove someone else's assignment, and use that row for the activity's from; (3) add integration tests for a member clearing their own name and for re-assigning the current holder (no second activity entry); (4) skip the assignee name lookup for guests in get-intake-request.ts. <!-- gate:P5.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P5.review.1.commit -->
+
+## P5 · Assignee · authorization (attempt 2)
+Scope: apps/api/src/database/schema.ts, apps/api/drizzle/**, apps/api/src/intake/**, apps/web/src/components/intake/**, apps/web/src/fetchers/intake/**, apps/web/src/hooks/mutations/intake/**, i18n/en-US.json, apps/docs/openapi.json, tests/api-integration/**
+- [x] **AUTHORIZE the agent to start P5** | by: HOALT | date: 2026-11-29 | via: chat | quote: "tiến hành P5.revire.1.changes cho scope P5" <!-- gate:P5.authorize.2 -->
+
+## P5 · Assignee · review round 2
+Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-review.md
+- [x] **APPROVE P5** | by: HOALT | date: 2026-11-29 | via: chat | quote: "ok rồi thì duyệt" <!-- gate:P5.review.2.approve -->
+- [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-11-29 | via: chat | quote: "cho commit P5, có thể gợi ý lệnh" <!-- gate:P5.review.2.commit -->

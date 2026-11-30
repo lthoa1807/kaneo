@@ -5601,7 +5601,8 @@
 				"rejectedNote": "This request was rejected",
 				"revisionNote": "You sent feedback",
 				"submitted": "Submitted"
-			}
+			},
+			"assignee_changed": "Assignee changed"
 		},
 		"errors": {
 			"loadFailed": "Could not load this request",
@@ -5727,7 +5728,12 @@
 			"projectFilter": "Project",
 			"requestedWithProgress": "{{name}} · {{done}} of {{total}} tasks done",
 			"search": "Search requests",
-			"searchPlaceholder": "Search title or requester"
+			"searchPlaceholder": "Search title or requester",
+			"assignedTo": "Assigned to",
+			"assignee": "Assignee",
+			"assigneeFailed": "Could not change the assignee",
+			"assigneeNotAllowed": "You can only assign this request to yourself.",
+			"unassigned": "Unassigned"
 		},
 		"activity": {
 			"confirmed": "{{actor}} confirmed this request",
@@ -5741,7 +5747,10 @@
 			"team": "Team",
 			"you": "You",
 			"deliveredAgainNoNote": "{{actor}} delivered this request again",
-			"deliveredWithNote": "{{actor}} delivered this request for your review: {{note}}"
+			"deliveredWithNote": "{{actor}} delivered this request for your review: {{note}}",
+			"assigned": "{{actor}} assigned this request to {{to}}",
+			"reassigned": "{{actor}} reassigned this request from {{from}} to {{to}}",
+			"unassigned": "{{actor}} unassigned this request from {{from}}"
 		}
 	},
 	"dashboard": {

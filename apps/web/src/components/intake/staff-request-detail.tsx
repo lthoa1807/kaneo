@@ -12,6 +12,7 @@ import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { HttpError } from "@/lib/http-error";
 import { toast } from "@/lib/toast";
 import { actionsFor, type IntakeAction } from "./intake-actions";
+import { IntakeAssigneeSelect } from "./intake-assignee-select";
 import type { IntakeStatus } from "./intake-status";
 import { IntakeRequestDetail } from "./intake-request-detail";
 import { RequestNoteDialog } from "./request-note-dialog";
@@ -148,6 +149,15 @@ export function StaffRequestDetail({
           requesterName ? { id: data.createdById, name: requesterName } : null
         }
       />
+
+      {data.status === "triaged" && canManageIntake() ? (
+        <IntakeAssigneeSelect
+          workspaceId={workspaceId}
+          projectId={projectId}
+          requestId={requestId}
+          assignee={data.assignee}
+        />
+      ) : null}
 
       {linkedTasks.length > 0 ? (
         <section className="space-y-2">

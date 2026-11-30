@@ -24,6 +24,23 @@ function lineFor(
     return { key: "intake:activity.confirmed", params: { actor } };
   }
 
+  if (item.type === "assignee_changed") {
+    const from =
+      typeof item.eventData?.fromName === "string"
+        ? item.eventData.fromName
+        : null;
+    const to =
+      typeof item.eventData?.toName === "string" ? item.eventData.toName : null;
+    if (from && to) {
+      return { key: "intake:activity.reassigned", params: { actor, from, to } };
+    }
+    if (to) return { key: "intake:activity.assigned", params: { actor, to } };
+    if (from) {
+      return { key: "intake:activity.unassigned", params: { actor, from } };
+    }
+    return { key: "intake:detail.assignee_changed", params: {} };
+  }
+
   if (item.type === "status_changed") {
     const note = item.content ?? "";
     switch (statusName(item.eventData?.to)) {

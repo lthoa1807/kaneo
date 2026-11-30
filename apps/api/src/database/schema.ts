@@ -777,6 +777,12 @@ export const intakeRequestTable = pgTable(
         onDelete: "restrict",
         onUpdate: "cascade",
       }),
+    // Staff owner of the request; nullable until someone takes it at triage.
+    // Deleting the user clears it instead of deleting the request.
+    assigneeId: text("assignee_id").references(() => userTable.id, {
+      onDelete: "set null",
+      onUpdate: "cascade",
+    }),
     // Requester ≠ creator: for future channels the submitter may be an
     // integration while a human asked for the work. Null on guest-portal
     // requests, where the requester is the creator.
@@ -797,6 +803,7 @@ export const intakeRequestTable = pgTable(
   },
   (table) => [
     index("intake_request_createdById_idx").on(table.createdById),
+    index("intake_request_assigneeId_idx").on(table.assigneeId),
     index("intake_request_projectId_status_idx").on(
       table.projectId,
       table.status,

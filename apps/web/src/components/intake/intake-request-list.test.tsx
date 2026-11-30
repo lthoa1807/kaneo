@@ -54,6 +54,8 @@ describe("IntakeRequestList", () => {
     expect(row.textContent).toContain("yesterday");
     expect(row.textContent).toContain("intake:list.columns.project");
     expect(row.textContent).toContain("intake:list.columns.updated");
+    expect(row.textContent).toContain("intake:staff.unassigned");
+    expect(row.textContent).toContain("intake:staff.assignee");
     expect(row.className).toContain("touch-hitbox");
     expect(row.className).toContain("min-h-11");
     expect(row.className).toContain("@min-[860px]:grid");
@@ -69,6 +71,24 @@ describe("IntakeRequestList", () => {
       (column) => screen.getAllByText(`intake:list.columns.${column}`).length,
     );
     expect(headers).toEqual([1, 2, 2, 1]);
+    expect(screen.getAllByText("intake:staff.assignee")).toHaveLength(2);
+  });
+
+  it("names the assignee, and Unassigned when nobody has it", () => {
+    render(
+      <IntakeRequestList
+        items={[
+          { ...item, assignee: { id: "member-1", name: "Sam Rivera" } },
+          { ...item, id: "request-2", assignee: null },
+        ]}
+        onRowClick={() => {}}
+      />,
+    );
+
+    expect(screen.getByText("Sam Rivera")).toBeTruthy();
+    expect(
+      screen.getAllByText("intake:staff.unassigned").length,
+    ).toBeGreaterThan(0);
   });
 
   it("swaps the requester name for the linked-task progress", () => {

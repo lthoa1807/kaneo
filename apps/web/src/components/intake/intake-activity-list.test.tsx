@@ -167,4 +167,43 @@ describe("IntakeActivityList", () => {
 
     expect(screen.queryByText("Linked build task")).toBeNull();
   });
+
+  it("names both people when the assignee changes", () => {
+    const assigned = (
+      id: string,
+      fromName: string | null,
+      toName: string | null,
+    ) =>
+      ({
+        id,
+        type: "assignee_changed",
+        userId: "staff-1",
+        content: null,
+        eventData: { from: "x", to: "y", fromName, toName },
+        createdAt: "2026-11-01T10:00:00Z",
+      }) as IntakeActivity;
+
+    render(
+      <IntakeActivityList
+        items={[
+          assigned("a1", null, "Sam Rivera"),
+          assigned("a2", "Mina Okafor", "Sam Rivera"),
+          assigned("a3", "Mina Okafor", null),
+        ]}
+        currentUserId="staff-1"
+      />,
+    );
+
+    expect(
+      screen.getByText("intake:activity.assigned|actor=You,to=Sam Rivera"),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        "intake:activity.reassigned|actor=You,from=Mina Okafor,to=Sam Rivera",
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText("intake:activity.unassigned|actor=You,from=Mina Okafor"),
+    ).toBeTruthy();
+  });
 });

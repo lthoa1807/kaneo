@@ -47,3 +47,9 @@ export const transitionIntakeRequestBody = z.object({
   ]),
   note: z.string().max(10_000).optional(),
 });
+
+export const assignIntakeRequestBody = z.object({
+  assigneeId: z.string().nullable().openapi({
+    description: "Workspace member id, or null to clear the assignee.",
+  }),
+});

@@ -28,6 +28,9 @@ async function progressCounts(intakeRequestId: string) {
 
 async function getIntakeRequest(c: Context, requestId: string) {
   const { row, isManager } = await resolveIntakeActor(c, requestId);
+  // assigneeId is internal; guests must not receive it, and staff get the
+  // resolved assignee instead (below).
+  const { assigneeId, ...request } = row;
 
   const [project] = await db
     .select({ name: schema.projectTable.name, slug: schema.projectTable.slug })
@@ -45,7 +48,7 @@ async function getIntakeRequest(c: Context, requestId: string) {
     await progressCounts(requestId);
 
   const base = {
-    ...row,
+    ...request,
     projectName: project?.name ?? "",
     projectSlug: project?.slug ?? "",
     createdByName: author?.name ?? null,
@@ -54,11 +57,24 @@ async function getIntakeRequest(c: Context, requestId: string) {
     completedTaskCount,
   };
 
-  // Guests see progress only, never task internals.
+  // Guests see progress only, never task internals or an assignee.
   if (!isManager) return base;
+
+  // Only manage holders see an assignee, so only they pay for the lookup.
+  const assignee = assigneeId
+    ? (
+        await db
+          .select({ name: schema.userTable.name })
+          .from(schema.userTable)
+          .where(eq(schema.userTable.id, assigneeId))
+          .limit(1)
+      )[0]
+    : undefined;
 
   return {
     ...base,
+    assignee:
+      assigneeId && assignee ? { id: assigneeId, name: assignee.name } : null,
     linkedTasks: rows.map(({ id, number, title, status }) => ({
       id,
       number,

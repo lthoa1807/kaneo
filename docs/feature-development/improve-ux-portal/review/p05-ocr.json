@@ -1,0 +1,128 @@
+{
+	"schema_version": "1",
+	"phase": "P5",
+	"mode": "ocr-delegation",
+	"command": "ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' && ocr delegate rule --format json apps/api/src/database/schema.ts apps/api/drizzle apps/api/src/intake apps/web/src/components/intake apps/web/src/fetchers/intake apps/web/src/hooks/mutations/intake i18n/en-US.json tests/api-integration/intake-assignee.test.ts",
+	"scope": [
+		"apps/api/src/database/schema.ts",
+		"apps/api/drizzle/**",
+		"apps/api/src/intake/**",
+		"apps/web/src/components/intake/**",
+		"apps/web/src/fetchers/intake/**",
+		"apps/web/src/hooks/mutations/intake/**",
+		"i18n/*.json",
+		"apps/docs/openapi.json",
+		"tests/api-integration/**"
+	],
+	"rules_applied": [
+		"system: **/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts} (typos, dead code, duplicate code, hardcoding, strict equality, no any, null checks, no nested ternaries, hooks rules, render side effects, async/await, error handling, XSS/input escaping, secrets)",
+		"system: default (correctness, security, performance, maintainability, test coverage, requirement compliance)",
+		"system: **/*.{json,json5,jsonc} (valid JSON, duplicated keys, alignment with the code that reads it)"
+	],
+	"findings": [
+		{
+			"id": "P5-F1",
+			"severity": "Medium",
+			"file": "apps/api/src/intake/controllers/assign-intake-request.ts",
+			"line": "db.transaction: select ... for('update') / update / insert",
+			"finding": "The assignment write and the `assignee_changed` activity insert were two independent statements; a failed activity insert would leave the request assigned with no trail, breaking AC-45/FR-13.",
+			"status": "resolved",
+			"resolution": "Round 1: both statements moved into `db.transaction`. Round 2: the row is locked with `SELECT ... FOR UPDATE` and the status is re-checked inside the transaction, so the write and the activity see the same row."
+		},
+		{
+			"id": "P5-F2",
+			"severity": "Low",
+			"file": "apps/api/src/intake/controllers/assign-intake-request.ts",
+			"line": "eventData: { from: current.assigneeId, ... }",
+			"finding": "Under two simultaneous assignments the second activity entry could name a `from` observed before the first write, so it could say Unassigned while the first manager had already assigned someone.",
+			"status": "resolved",
+			"resolution": "The row lock makes `current.assigneeId` the value the update actually replaces; the activity records that locked value."
+		},
+		{
+			"id": "P5-F3",
+			"severity": "Low",
+			"file": "apps/api/src/intake/controllers/assign-intake-request.ts",
+			"line": "assertAssignableUser(targetId, workspaceId, row.projectId)",
+			"finding": "The shared `assert-assignable-user` helper also admits instance admins who are not workspace members, while the web picker lists project members from `/workspace/:id/members?assignable=true`, which reads workspace memberships only. The API accepts a target the picker cannot offer.",
+			"status": "accepted",
+			"resolution": "Reusing the helper keeps intake assignment consistent with task assignment, and refusing those users would be a behavior change outside P5. The picker simply never offers them."
+		},
+		{
+			"id": "P5-F4",
+			"severity": "Low",
+			"file": "apps/api/src/intake/controllers/assign-intake-request.ts",
+			"line": "no publishEvent",
+			"finding": "Assignment does not emit `intake_request.updated`, so a second staff tab keeps the old assignee until it refetches.",
+			"status": "accepted",
+			"resolution": "No web surface subscribes to intake events today; the notification subscriber only reacts to `to` (status). The list/detail queries are invalidated on the mutating client, and the realtime subscription is a separate cross-surface change (same as P4)."
+		},
+		{
+			"id": "P5-F5",
+			"severity": "Low",
+			"file": "apps/api/src/admin/controllers/remove-workspace-member.ts",
+			"line": "workspace membership delete",
+			"finding": "Requirement scenario 12 says a member removed from the workspace leaves `assignee_id` null. The FK `onDelete: set null` only fires when the user row is deleted, not when a workspace membership is removed, so the queue would keep showing that name.",
+			"status": "open",
+			"resolution": "Not fixable inside P5's declared file scope: the cleanup belongs in `handle-member-removed`/member removal. Needs a scope decision; see the phase report."
+		},
+		{
+			"id": "P5-F6",
+			"severity": "Nit",
+			"file": "apps/api/src/intake/controllers/assign-intake-request.ts",
+			"line": "projectName lookup after the transaction",
+			"finding": "The project name is read even when the request already has that assignee and nothing is written.",
+			"status": "accepted",
+			"resolution": "One indexed lookup on a single-request screen, same style as the detail controller; moving it into the transaction or the branch would duplicate the return shape."
+		},
+		{
+			"id": "P5-F7",
+			"severity": "Medium",
+			"file": "apps/web/src/components/intake/intake-assignee-select.tsx",
+			"line": "const options = canAssignOthers ? members : ...; options.push(assignee)",
+			"finding": "For owner/admin the picker pushed the current holder into the array returned by TanStack Query, mutating the cached project-members list during render. A holder who left the project (or an instance admin) then appeared as a choice in other pickers and failed with 403 when chosen.",
+			"status": "resolved",
+			"resolution": "`canAssignOthers ? [...members] : ...` copies the list before adding the current holder; the mutation test suite still passes."
+		},
+		{
+			"id": "P5-F8",
+			"severity": "Medium",
+			"file": "apps/api/src/intake/controllers/assign-intake-request.ts",
+			"line": "member rule against row.assigneeId, then update guarded on status only",
+			"finding": "A member's clear checked the observed holder before the write, so a manager reassigning to someone else in that gap could have their assignment cleared by the member — an action the rule forbids.",
+			"status": "resolved",
+			"resolution": "The row is locked and re-read inside the transaction; the member rule, the write and `from` all use the locked `current.assigneeId`."
+		},
+		{
+			"id": "P5-F9",
+			"severity": "Low",
+			"file": "tests/api-integration/intake-assignee.test.ts",
+			"line": "member self-clear and unchanged-holder branches",
+			"finding": "The member clearing their own name and the no-op re-assignment were untested, so a regression could 403 members or write a duplicate activity entry.",
+			"status": "resolved",
+			"resolution": "Two integration tests added: member clears self (200, null assignee, one activity with both names) and owner re-assigns the current holder (200, still one entry)."
+		},
+		{
+			"id": "P5-F10",
+			"severity": "Nice to have",
+			"file": "apps/api/src/intake/controllers/get-intake-request.ts",
+			"line": "assignee name lookup before the guest return",
+			"finding": "Guests paid for an assignee name lookup whose result was discarded, and the comment claimed only manage holders pay.",
+			"status": "resolved",
+			"resolution": "The lookup moved below `if (!isManager) return base;`, matching the comment."
+		}
+	],
+	"checked_and_clean": [
+		"Migration 0077 is additive and nullable (`ADD COLUMN`, FK `set null`, index) with no backfill; existing rows read as unassigned (AC-46).",
+		"Route middleware requires `intakeRequest: manage` through workspace access, so guests and viewers are refused before the controller (AC-41).",
+		"Owner/admin vs member split uses `splitRoles`, matching multi-role memberships.",
+		"Status other than `triaged` is 409 with `REQUEST_NOT_TRIAGED`; assignment never mutates status (AC-42/43).",
+		"Activity row stores actor id and both display names; the guest activity endpoint filters it out, and the web activity list renders assigned/reassigned/unassigned copy for staff (AC-45).",
+		"List mapping strips `assigneeId`/`assigneeName` and adds `assignee` only for manage holders; detail strips `assigneeId`; create/update/transition replies strip it (AC-44).",
+		"Left join on the assignee plus the same groupBy column keeps the paginated list and its aggregate in one query.",
+		"Web select renders only on `triaged` for manage holders, filters options to self for non-admin roles, disables while pending, and shows a permission-specific error.",
+		"Queue column grid gained exactly one 7 rem track and the row repeats its label while stacked; tests assert both header and label.",
+		"New i18n keys added to `en-US` and mirrored across all 22 locales; `i18n:check` clean.",
+		"OpenAPI export regenerated from the route schemas (assignee field, PATCH path, 403/404/409 responses); no manual edits.",
+		"Tests: 25 API integration cases across intake-assignee and intake-list-and-detail + 108 component tests; no skipped cases."
+	]
+}

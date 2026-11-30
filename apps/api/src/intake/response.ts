@@ -13,6 +13,13 @@ export const intakeStatusSchema = z
   ])
   .openapi({ description: "The intake request lifecycle status." });
 
+export const intakeAssigneeSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+  })
+  .openapi({ description: "The staff member responsible for the request." });
+
 export const intakeRequestSchema = z.object({
   id: z.string(),
   projectId: z.string(),
@@ -42,6 +49,10 @@ export const intakeRequestListItemSchema = intakeRequestSchema.extend({
   createdByName: z.string().nullable().openapi({
     description:
       "Display name of the account that submitted the request; the queue's requester cell and its search use it.",
+  }),
+  assignee: intakeAssigneeSchema.nullable().optional().openapi({
+    description:
+      "Manage holders only; omitted from guest responses. Null when nobody is assigned.",
   }),
   taskCount: z.number().openapi({
     description: "Linked tasks, across all statuses.",
@@ -84,6 +95,10 @@ export const intakeActivitySchema = z.object({
 
 export const intakeActivityListSchema = z.object({
   items: z.array(intakeActivitySchema),
+});
+
+export const intakeAssignedRequestSchema = intakeRequestSchema.extend({
+  assignee: intakeAssigneeSchema.nullable(),
 });
 
 export const intakeRequestDetailSchema = intakeRequestListItemSchema.extend({

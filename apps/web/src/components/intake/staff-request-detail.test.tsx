@@ -63,6 +63,10 @@ vi.mock("@/hooks/mutations/intake/use-attach-intake-task", () => ({
   useAttachIntakeTask: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
+vi.mock("./intake-assignee-select", () => ({
+  IntakeAssigneeSelect: () => <p>assignee-select</p>,
+}));
+
 vi.mock("@/hooks/queries/column/use-get-columns", () => ({
   useGetColumns: () => ({ data: [{ slug: "to-do", name: "To do" }] }),
 }));
@@ -121,6 +125,33 @@ function renderDetail() {
 }
 
 describe("StaffRequestDetail", () => {
+  it("offers the assignee picker only while reviewed", () => {
+    request.status = "triaged";
+    renderDetail();
+    expect(screen.getByText("assignee-select")).toBeTruthy();
+    cleanup();
+
+    for (const status of [
+      "new",
+      "approved",
+      "in_progress",
+      "delivered",
+    ] as const) {
+      request.status = status;
+      renderDetail();
+      expect(screen.queryByText("assignee-select")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("hides the assignee picker from a viewer", () => {
+    request.status = "triaged";
+    permissions.canManageIntake = false;
+    renderDetail();
+
+    expect(screen.queryByText("assignee-select")).toBeNull();
+  });
+
   it("offers triage actions on a new request and hides attach-task", () => {
     renderDetail();
 

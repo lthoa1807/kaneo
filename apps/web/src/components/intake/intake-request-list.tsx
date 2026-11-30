@@ -13,11 +13,11 @@ type IntakeRequestListProps = {
 };
 
 // Same container-query rule as the guest list: stacked by default, columns
-// once the list is 860 px wide, header hidden while stacked. The row keeps only
-// the columns this phase fills; assignee (P5) lands beside status.
+// once the list is 860 px wide, header hidden while stacked.
 const COLUMNS = {
-  withProject: "@min-[860px]:grid-cols-[minmax(0,1.35fr)_7rem_5rem_10.5rem]",
-  withoutProject: "@min-[860px]:grid-cols-[minmax(0,1fr)_5rem_10.5rem]",
+  withProject:
+    "@min-[860px]:grid-cols-[minmax(0,1.35fr)_7rem_5rem_10.5rem_7rem]",
+  withoutProject: "@min-[860px]:grid-cols-[minmax(0,1fr)_5rem_10.5rem_7rem]",
 };
 
 export function IntakeRequestList({
@@ -49,6 +49,7 @@ export function IntakeRequestList({
         {showProject ? <span>{t("intake:list.columns.project")}</span> : null}
         <span>{t("intake:list.columns.updated")}</span>
         <span>{t("intake:list.columns.status")}</span>
+        <span>{t("intake:staff.assignee")}</span>
       </div>
       <ul className="divide-y divide-border">
         {items.map((item) => {
@@ -101,6 +102,12 @@ export function IntakeRequestList({
                 </span>
                 <span className="order-2 @min-[860px]:order-none">
                   <IntakeStatusBadge status={item.status} />
+                </span>
+                <span className="order-5 text-muted-foreground text-xs @min-[860px]:order-none">
+                  <span className="@min-[860px]:hidden">
+                    {t("intake:staff.assignee")}{" "}
+                  </span>
+                  {item.assignee?.name ?? t("intake:staff.unassigned")}
                 </span>
               </button>
             </li>

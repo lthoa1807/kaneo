@@ -1,4 +1,5 @@
 import { and, count, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 import type { Context } from "hono";
 import db from "../../database";
 import {
@@ -14,6 +15,9 @@ import { groupStatuses, type IntakeGroup } from "../intake-groups";
 
 // Same completed definition as get-project-statistics.
 const completedSql = sql`case when ${taskTable.status} in ('done', 'archived') then 1 end`;
+
+// The creator and the assignee are both user rows, so one needs an alias.
+const assigneeUser = alias(userTable, "assignee_user");
 
 const emptyCounts = () => ({
   all: 0,
@@ -171,6 +175,8 @@ async function listIntakeRequests(
       status: intakeRequestTable.status,
       createdById: intakeRequestTable.createdById,
       createdByName: userTable.name,
+      assigneeId: assigneeUser.id,
+      assigneeName: assigneeUser.name,
       requesterName: intakeRequestTable.requesterName,
       requesterEmail: intakeRequestTable.requesterEmail,
       sourceType: intakeRequestTable.sourceType,
@@ -185,6 +191,7 @@ async function listIntakeRequests(
     .from(intakeRequestTable)
     .innerJoin(projectTable, eq(projectTable.id, intakeRequestTable.projectId))
     .innerJoin(userTable, eq(userTable.id, intakeRequestTable.createdById))
+    .leftJoin(assigneeUser, eq(assigneeUser.id, intakeRequestTable.assigneeId))
     .leftJoin(taskTable, eq(taskTable.intakeRequestId, intakeRequestTable.id))
     .where(where)
     .orderBy(
@@ -196,14 +203,29 @@ async function listIntakeRequests(
     )
     .limit(filters.limit)
     .offset((filters.page - 1) * filters.limit)
-    .groupBy(intakeRequestTable.id, projectTable.name, userTable.name);
+    .groupBy(
+      intakeRequestTable.id,
+      projectTable.name,
+      userTable.name,
+      assigneeUser.id,
+      assigneeUser.name,
+    );
 
   return {
-    items: items.map((item) => ({
+    items: items.map(({ assigneeId, assigneeName, ...item }) => ({
       ...item,
       displayId: `REQ-${item.number}`,
       taskCount: Number(item.taskCount),
       completedTaskCount: Number(item.completedTaskCount),
+      // Guests never receive an assignee, not even null.
+      ...(isManager
+        ? {
+            assignee:
+              assigneeId && assigneeName
+                ? { id: assigneeId, name: assigneeName }
+                : null,
+          }
+        : {}),
     })),
     total: Number(total),
     counts: {

@@ -136,8 +136,10 @@ async function transitionIntakeRequest(
     .where(eq(schema.projectTable.id, updated.projectId))
     .limit(1);
 
+  const { assigneeId: _assigneeId, ...updatedRequest } = updated;
+
   return {
-    ...updated,
+    ...updatedRequest,
     projectName: project?.name ?? "",
     displayId: `REQ-${updated.number}`,
   };

@@ -4280,6 +4280,7 @@
 			"confirmedOn": "Completed on {{date}}",
 			"created": "Request created",
 			"status_changed": "Status changed",
+			"assignee_changed": "Assignee changed",
 			"task_linked": "Task linked",
 			"confirmed": "Confirmed",
 			"tasksProgress": "{{done}} of {{total}} tasks done",
@@ -4298,7 +4299,10 @@
 			"deliveredAgainNoNote": "{{actor}} delivered this request again",
 			"feedback": "{{actor}} sent feedback: {{note}}",
 			"confirmed": "{{actor}} completed this request",
-			"rejected": "{{actor}} declined this request: {{note}}"
+			"rejected": "{{actor}} declined this request: {{note}}",
+			"assigned": "{{actor}} assigned this request to {{to}}",
+			"reassigned": "{{actor}} reassigned this request from {{from}} to {{to}}",
+			"unassigned": "{{actor}} unassigned this request from {{from}}"
 		},
 		"form": {
 			"title": "New request",
@@ -4344,6 +4348,11 @@
 			"next": "Next",
 			"requestedWithProgress": "{{name}} · {{done}} of {{total}} tasks done",
 			"requestedBy": "Requested by {{name}}",
+			"assignee": "Assignee",
+			"assignedTo": "Assigned to",
+			"unassigned": "Unassigned",
+			"assigneeNotAllowed": "You can only assign this request to yourself.",
+			"assigneeFailed": "Could not change the assignee",
 			"guest": "Guest",
 			"linkedTasks": "Linked tasks",
 			"attachTask": "Attach task",

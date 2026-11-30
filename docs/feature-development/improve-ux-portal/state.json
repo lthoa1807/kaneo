@@ -91,7 +91,7 @@
 		{
 			"id": "P5",
 			"name": "Assignee",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P3"],
 			"scope": [
 				"apps/api/src/database/schema.ts",
@@ -102,12 +102,13 @@
 				"apps/web/src/hooks/mutations/intake/**",
 				"i18n/en-US.json",
 				"apps/docs/openapi.json",
-				"tests/api-integration/**"
+				"tests/api-integration/**",
+				"i18n/**"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 2,
+			"rounds": 2,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "0cafdaea41c93b6bb0dddc817562cc7119417bc9",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -158,5 +159,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-11-29T22:17:16.600Z"
+	"updated_at": "2026-11-29T23:38:07.799Z"
 }
