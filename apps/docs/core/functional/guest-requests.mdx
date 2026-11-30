@@ -40,27 +40,29 @@ Every request moves through the same eight states. The guest sees the state, the
 | Approved | Staff | Worth doing; a task will carry the work |
 | Rejected | Staff | Not doing it; the reason appears in the guest's activity |
 | In progress | Staff | Work started, usually with a linked task |
-| Delivered | Staff | Work finished; the guest has the last word |
+| Delivered | Staff | Work finished; the guest sees **Awaiting confirmation** and has the last word |
 | Needs revision | Guest | The guest is not satisfied and says what to change |
 | Confirmed | Guest | The guest accepts the delivery; the request is closed |
 
-A guest can only move their own request, and only along the guest's two edges: **Request changes** from `Delivered`, and **Looks good, confirm** from `Delivered`. Everything else belongs to staff.
+A guest can only move their own request, and only along the guest's two edges: **Need feedback** from `Delivered`, and **Looks good, confirm** from `Delivered`. Everything else belongs to staff.
 
 A revision sends the request back to the staff: it sits in **Needs revision** until the team starts work on it again, with the guest's note in the activity.
 
 ## Work the staff side
 
-Open the project's **Intake** tab. Requests are grouped by what they need next: **Needs triage**, **In progress**, **Awaiting guest**, and **Closed**.
+Open the project's **Intake** tab. Requests are grouped by what they need next: **Needs review**, **In progress**, **Awaiting guest**, and **Completed or declined**.
 
-A request that has sat in **Needs triage** is the one to look at first. From the request you can:
+A request that has sat in **Needs review** is the one to look at first. From the request you can:
 
-- **Mark triaged** once you have read it.
+- **Mark reviewed** once you have read it.
 - **Reject** with a note. The note is what the guest reads, so write it for them.
 - **Approve**, which opens the actions that carry the work.
 - **Start work**, and later **Mark delivered**.
 - **Attach task**, which creates a task from the request text and links it back.
 
 The linked task shows its key, such as `KAN-12`, so staff can jump to the board, and the guest sees progress without seeing the task itself. You can attach more than one task; the guest reads it as "2 of 3 tasks done". Attaching is offered only while the request is approved, in progress, or needs revision.
+
+Once a request is marked reviewed and before it is approved, it shows an **Assigned to** picker. It starts as **Unassigned**; an owner or admin can pick any workspace member, while a member can only take the request themselves. The queue's **Assignee** column shows the same value, and every change is recorded in the request's activity.
 
 ## What a guest never sees
 

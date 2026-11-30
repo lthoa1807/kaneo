@@ -164,18 +164,27 @@ export function IntakeSummary({
   const { t } = useTranslation();
 
   if (!counts) {
+    // Same list markup as the legend below, so the skeleton height follows it
+    // at every breakpoint instead of guessing the row count.
     return (
       <section className="flex flex-col gap-4 rounded-xl border p-4">
         <Skeleton className="h-5 w-40" />
         <div className="flex flex-col items-center gap-4 sm:flex-row">
           <Skeleton className="size-24 shrink-0 rounded-full" />
-          <div className="flex w-full flex-col gap-0.5">
-            {Array.from({ length: 4 }, (_, index) => (
-              <Skeleton key={index} className="h-8 w-full" />
+          <ul className="grid w-full min-w-0 grid-cols-1 gap-0.5 sm:grid-cols-2">
+            {Array.from({ length: 3 }, (_, index) => (
+              <li key={index}>
+                <Skeleton className="h-8 w-full" />
+              </li>
             ))}
-            <Skeleton className="my-1 h-px w-full" />
-            <Skeleton className="h-8 w-full" />
-          </div>
+            <li aria-hidden="true" className="col-span-full my-1 border-t" />
+            <li>
+              <Skeleton className="h-8 w-full" />
+            </li>
+            <li className="sm:col-span-2">
+              <Skeleton className="h-8 w-full" />
+            </li>
+          </ul>
         </div>
       </section>
     );

@@ -145,7 +145,7 @@ describe("intake request list", () => {
     );
     mockAuthenticatedSession(member.user);
 
-    // Oldest waiting first, across the whole accessible scope.
+    // Staff keep the longest wait on top, across the whole accessible scope.
     const byStatus = await (
       await listRequests(member.workspace.id, "?status=new")
     ).json();
@@ -273,8 +273,8 @@ describe("intake request list", () => {
       )
     ).json();
     expect(finishedGroup.items.map((item: { id: string }) => item.id)).toEqual([
-      finished.id,
       rejected.id,
+      finished.id,
     ]);
     expect(finishedGroup.counts).toEqual(body.counts);
     expect(finishedGroup.total).toBe(2);
@@ -299,8 +299,17 @@ describe("intake request list", () => {
       await listRequests(guest.workspace.id, `?projectId=${project.id}`)
     ).json();
     const ids = all.items.map((item: { id: string }) => item.id);
-    expect(ids.slice(-2)).toEqual([finished.id, rejected.id]);
+    expect(ids.slice(-2)).toEqual([rejected.id, finished.id]);
     expect(ids).toHaveLength(6);
+    // Guest lists lead with the newest request; finished work stays last.
+    expect(all.items.map((item: { status: string }) => item.status)).toEqual([
+      "delivered",
+      "in_progress",
+      "triaged",
+      "new",
+      "rejected",
+      "confirmed",
+    ]);
   });
 
   it("counts finished work inside the manager's accessible projects only", async () => {

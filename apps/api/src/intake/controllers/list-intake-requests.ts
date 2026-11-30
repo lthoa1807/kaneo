@@ -1,4 +1,14 @@
-import { and, count, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
+import {
+  and,
+  count,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  or,
+  sql,
+  type SQL,
+} from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import type { Context } from "hono";
 import db from "../../database";
@@ -194,10 +204,15 @@ async function listIntakeRequests(
     .leftJoin(taskTable, eq(taskTable.intakeRequestId, intakeRequestTable.id))
     .where(where)
     .orderBy(
-      // Open work first, longest waiting on top; finished requests at the end.
+      // Open work first, finished requests at the end. Guests get their newest
+      // request on top (AC-15); staff keep the longest wait on top.
       sql`case when ${intakeRequestTable.status} in ('confirmed', 'rejected') then 1 else 0 end`,
-      intakeRequestTable.createdAt,
-      intakeRequestTable.number,
+      actor === "guest"
+        ? desc(intakeRequestTable.createdAt)
+        : intakeRequestTable.createdAt,
+      actor === "guest"
+        ? desc(intakeRequestTable.number)
+        : intakeRequestTable.number,
       intakeRequestTable.id,
     )
     .limit(filters.limit)
