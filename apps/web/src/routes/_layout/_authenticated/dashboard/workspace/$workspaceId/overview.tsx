@@ -1,4 +1,4 @@
-import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import WorkspaceLayout from "@/components/common/workspace-layout";
@@ -29,6 +29,7 @@ export const Route = createFileRoute(
 
 function RouteComponent() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { workspaceId } = Route.useParams();
   const { surfaces, ready } = useIntakeSurfaces();
   // Guests hold no task:read or project:read; disable, do not merely unrender.
@@ -90,14 +91,32 @@ function RouteComponent() {
                   <MetricTile
                     label={t("dashboard:tiles.projects")}
                     value={projects.data?.length}
+                    onOpen={() =>
+                      void navigate({
+                        to: "/dashboard/workspace/$workspaceId/projects",
+                        params: { workspaceId },
+                      })
+                    }
                   />
                   <MetricTile
                     label={t("dashboard:tiles.members")}
                     value={members.data?.total}
+                    onOpen={() =>
+                      void navigate({
+                        to: "/dashboard/workspace/$workspaceId/members",
+                        params: { workspaceId },
+                      })
+                    }
                   />
                   <MetricTile
                     label={t("dashboard:tiles.myOpen")}
                     value={assigned.data?.total}
+                    onOpen={() =>
+                      void navigate({
+                        to: "/dashboard/workspace/$workspaceId/my-tasks",
+                        params: { workspaceId },
+                      })
+                    }
                   />
                   <MetricTile
                     label={t("dashboard:tiles.myOverdue")}
