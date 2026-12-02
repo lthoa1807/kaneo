@@ -10,20 +10,22 @@ export default function ProjectLoadChart({
   onOpen: (projectId: string) => void;
 }) {
   const { t } = useTranslation();
-  const max = Math.max(1, ...series.map((row) => row.count));
+  // Projects without open tasks would be most of the rows and cannot drill down.
+  const visible = series.filter((row) => row.count > 0);
+  const max = Math.max(1, ...visible.map((row) => row.count));
 
   return (
     <WidgetCard
       title={t("dashboard:charts.byProject")}
       hint={t("dashboard:charts.byProjectHint")}
     >
-      {series.length === 0 ? (
+      {visible.length === 0 ? (
         <p className="text-muted-foreground text-xs">
           {t("dashboard:drill.empty")}
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {series.map((row) => (
+        <ul className="flex max-h-48 flex-col gap-2 overflow-y-auto">
+          {visible.map((row) => (
             <li key={row.projectId}>
               <button
                 type="button"

@@ -26,5 +26,16 @@ it("names each project with its count and opens that project", () => {
 
   fireEvent.click(screen.getByRole("button", { name: "Billing revamp: 7" }));
   expect(onOpen).toHaveBeenCalledWith("p1");
-  expect(screen.getByRole("button", { name: "Reporting: 0" })).toBeVisible();
+  // Zero-count projects are noise in a "open tasks" chart.
+  expect(screen.queryByRole("button", { name: "Reporting: 0" })).toBeNull();
+});
+
+it("says so when every project has no open tasks", () => {
+  render(
+    <ProjectLoadChart
+      series={[{ projectId: "p1", name: "Reporting", count: 0 }]}
+      onOpen={vi.fn()}
+    />,
+  );
+  expect(screen.getByText("dashboard:drill.empty")).toBeVisible();
 });
