@@ -31,7 +31,7 @@
 		{
 			"id": "P2",
 			"name": "API surface",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P1"],
 			"scope": ["apps/api/src/**", "apps/api/package.json"],
 			"starts": 2,
@@ -482,7 +482,7 @@
 				"apps/api/src/ws/redis-broadcast-adapter.ts": "13c84e36ca8bcb92dbfea7b9e7f71c4a510046fb",
 				"apps/api/src/ws/routes.ts": "73a332b2519a8aebfc3c0acdaf6cec2e220b756b"
 			},
-			"commit": null,
+			"commit": "4505b9744edeef816d891a507207b68450ff183c",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
@@ -532,5 +532,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-03T13:45:19.363Z"
+	"updated_at": "2026-12-03T14:06:16.836Z"
 }

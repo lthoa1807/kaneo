@@ -16,7 +16,7 @@ Branch: sync/upstream-2026-11
 |---|---|---|---|
 | P1 | Artifacts and DB dossier | APPROVED | 6af06fb7d0788235daa9e79659de6f3eb5f40040 |
 | P2 | API surface | PENDING | - |
-| P3 | Packages, plugin system, infra, tests | APPROVED | 3dbff63eff3745c98aa0eb440b113f4a7a56d1b9 |
+| P3 | Packages, plugin system, infra, tests | APPROVED | 4505b9744edeef816d891a507207b68450ff183c |
 | P4 | Web | PENDING | - |
 | P5 | Semantic, OpenAPI, final gates | PENDING | - |
 
@@ -24,4 +24,4 @@ Branch: sync/upstream-2026-11
 - P2 start: tick "P2.authorize.3" when you want the agent to start it
 - P4 start: tick "P4.authorize.1" when you want the agent to start it
 
-Updated: 2026-12-03T13:45:19.363Z
+Updated: 2026-12-03T14:06:16.836Z
