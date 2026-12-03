@@ -101,3 +101,19 @@ Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-
 - [x] **APPROVE P5** | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve" <!-- gate:P5.review.1.approve -->
 - [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve" <!-- gate:P5.review.1.commit -->
+
+## P6 · CI fixes · authorization (attempt 1)
+Scope: apps/api/src/index.ts, apps/api/src/utils/workspace-access-middleware.ts, apps/web/src/components/nav-main.tsx, apps/web/src/components/project/views/**
+- [x] **AUTHORIZE the agent to start P6** | by: HOALT | date: 2026-12-03 | via: chat | quote: "duyệt v5" <!-- gate:P6.authorize.1 -->
+
+## P6 · CI fixes · review round 1
+Report: execution/p06.md · diff: review/p06-diff.md · code review: review/p06-review.md
+- [ ] **APPROVE P6** | by: ________ | date: ____-__-__ <!-- gate:P6.review.1.approve -->
+- [ ] **REQUEST CHANGES on P6** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P6.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P6** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P6.review.1.commit -->
+
+## P6 · CI fixes · review round 2
+Report: execution/p06.md · diff: review/p06-diff.md · code review: review/p06-review.md
+- [x] **APPROVE P6** | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve P6" <!-- gate:P6.review.2.approve -->
+- [ ] **REQUEST CHANGES on P6** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P6.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P6** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve P6" <!-- gate:P6.review.2.commit -->

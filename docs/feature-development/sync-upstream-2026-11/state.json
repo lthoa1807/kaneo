@@ -528,10 +528,31 @@
 			"base_sha": "bfb9768c45c7d94c0a057184b32b8a639d091005",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
+			"commit": "2ca4ed1ffc333f7bfacbf84bcb6c726d866ad66c",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P6",
+			"name": "CI fixes",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P5"],
+			"scope": [
+				"apps/api/src/index.ts",
+				"apps/api/src/utils/workspace-access-middleware.ts",
+				"apps/web/src/components/nav-main.tsx",
+				"apps/web/src/components/project/views/**"
+			],
+			"starts": 1,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "2ca4ed1ffc333f7bfacbf84bcb6c726d866ad66c",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
 			"commit": null,
 			"blocked_reason": null,
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-03T14:39:00.100Z"
+	"updated_at": "2026-12-03T15:59:48.782Z"
 }

@@ -311,6 +311,23 @@ async function lookupScope(
       return activity ?? null;
     }
 
+    case "intakeRequest": {
+      // Intake requests are project-scoped: the project carries the workspace.
+      const [request] = await db
+        .select({
+          workspaceId: schema.projectTable.workspaceId,
+          projectId: schema.projectTable.id,
+        })
+        .from(schema.intakeRequestTable)
+        .innerJoin(
+          schema.projectTable,
+          eq(schema.intakeRequestTable.projectId, schema.projectTable.id),
+        )
+        .where(eq(schema.intakeRequestTable.id, id))
+        .limit(1);
+      return request ?? null;
+    }
+
     case "comment": {
       const [comment] = await db
         .select({

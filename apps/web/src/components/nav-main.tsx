@@ -4,11 +4,11 @@ import {
   House,
   Inbox,
   LayoutDashboard,
-  type LucideIcon,
   Mail,
   Puzzle,
   Users,
 } from "lucide-react";
+import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import {
   SidebarGroup,
@@ -30,7 +30,7 @@ import { usePluginLabel } from "@/lib/plugins/runtime/use-plugin-label";
 
 type NavItem = {
   title: string;
-  icon: LucideIcon;
+  icon: ComponentType<{ className?: string; "aria-hidden"?: true }>;
   url: string;
   count?: number;
   emphasizeCount?: boolean;
@@ -133,7 +133,7 @@ export function NavMain() {
                 className="h-8 text-sm"
                 onClick={() => navigate({ to: item.url })}
               >
-                <item.icon aria-hidden="true" />
+                <item.icon aria-hidden />
                 <span>{item.title}</span>
                 {item.count ? (
                   <span

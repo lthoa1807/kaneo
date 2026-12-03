@@ -49,7 +49,9 @@ export function useGoToProjectView({
         return;
       }
       const currentView = resolveProjectView(
-        currentRoute,
+        // "intake" is a project route, not a task view: fall back to the board
+        // layout the visitor last used.
+        currentRoute === "intake" ? "board" : currentRoute,
         linkedLayout ?? viewMode,
       );
       navigate(

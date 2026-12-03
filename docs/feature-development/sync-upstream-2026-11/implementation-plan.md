@@ -1,5 +1,5 @@
 # Implementation Plan: sync-upstream-2026-11
-Version: 1 | Status: DRAFT
+Version: 5 | Status: DRAFT
 
 ## Technical solution overview
 
@@ -386,9 +386,72 @@ Không đụng DB (migration đã ở P1).
 
 ---
 
+## P6 - CI fixes
+
+### Objective
+
+Đóng 3 regression merge mà CI (`Fork CI` run `47132620523`) phát hiện và 2 lỗi typecheck,
+để lấy bằng chứng xanh trước G4.
+
+### Scope
+
+`apps/api/src/index.ts`,
+`apps/api/src/utils/workspace-access-middleware.ts`,
+`apps/web/src/components/nav-main.tsx`,
+`apps/web/src/components/project/views/**`
+
+### Dependencies
+
+P5.
+
+### Tasks
+
+- [ ] `index.ts`: khôi phục `Content-Disposition` trong `exposeHeaders` (fork có, P2 lấy
+      upstream làm mất). 3 endpoint set header này: `calendar-feed/index.ts:65`,
+      `project-field/index.ts:337`, `public-asset-routes.ts:124`
+- [ ] `workspace-access-middleware.ts`: thêm case `"intakeRequest"` vào `lookupScope()`
+      (join `intake_request → project`), vì `LookupResource` đã khai từ P2 nhưng switch
+      thiếu nhánh → mọi `fromIntakeRequest()` trả 404
+- [ ] `project-views.ts`: `resolveProjectView` nhận `Exclude<ProjectRoute, "intake">`
+      (hợp đồng của fork) để `"intake"` không lọt vào return
+- [ ] `project-layout.tsx` + `use-go-to-project-view.ts`: call site xử `"intake"`
+- [ ] `nav-main.tsx`: `NavItem.icon` dùng đúng type upstream
+      `ComponentType<{ className?: string; "aria-hidden"?: true }>`, render `aria-hidden`
+
+### Expected Files
+
+- như Scope
+
+### Acceptance Criteria
+
+- AC-06 (`apps/api` typecheck) **exit 0**
+- AC-12 (`pnpm lint`) exit 0
+- `tests/api-integration/{cors,intake-tasks,intake-assignee}.test.ts` **pass**
+- `tsc` `apps/web` (job `check` của `fork-ci.yml`) xanh
+
+### Test Requirements
+
+- `pnpm --filter @kaneo/api exec vp test run` (unit)
+- `pnpm --filter @kaneo/api exec vp run test:integration:run` — 3 file trên, local; 4 shard trên CI
+- web scoped: `project-layout`, `project/views`, `calendar`, `backlog-list-view`
+- **không chạy local:** `tsc` `apps/web` + full integration suite (WSL 9.7 GB) → CI
+
+### Risk Assessment
+
+`Content-Disposition` thiếu thì **hỏng im lặng** (không lỗi server, chỉ hỏng tải file ở
+browser), nên giữ `cors.test.ts` xanh. `lookupScope` thiếu case thì 404 hàng loạt — thêm
+resource mới mà quên case sẽ lặp lại: tách helper khi thêm resource thứ 8.
+
+### Rollback / Migration
+
+Không đụng DB.
+
+---
+
 ## Change history
 | Version | Date | Reason | Impact |
 |---|---|---|---|
 | 1 | 2026-12-03 | Lập từ `requirement-spec.md` v2 (O2) | — |
 | 2 | 2026-12-03 | Người dùng sửa cách verify: dùng `fork-ci.yml` của repo `origin`, không dùng `ci.yml`/`ci-result` của upstream. Quote: "trên repo origin có Ci fork riêng, sử dụng flow này" | Đổi gate của P3/P4/P5 sang 2 job `check` + `integration`; bỏ `smoke`/`docker-build`/`storage` (fork không có), đường guest chuyển sang kiểm tay. Không đổi thứ tự, scope hay nội dung phase. |
 | 3 | 2026-12-03 | P1 BLOCKED: `database/schema.ts` import `../plugins/tangled/outcome-types`, file đó nằm ngoài scope P1. Người dùng chọn A — mở rộng scope. Quote: "thực hiện hướng A" | Thêm đúng 1 file vào scope P1 (`outcome-types.ts`). Không đổi P2–P5, không đổi thứ tự. Ghi lại 2 deviation của P1: `session-lock-budget.ts` chuyển việc xoá sang P2 (2 importer ngoài scope), `routeTree.gen.ts` regenerate là no-op (chưa route nào đổi). |
+| 4 | 2026-12-03 | CI `Fork CI` run `47132620523` đỏ sau P5: 2 regression merge thật (`lookupScope` thiếu case `intakeRequest` → 404 toàn bộ `/intake/requests/{id}/*`; `index.ts` mất `Content-Disposition` trong `exposeHeaders` → tải file qua browser hỏng) + 2 lỗi `TS2322` khi hợp nhất `nav-main`/`project-views`. Quote: "yes" | Thêm phase **P6 — CI fixes** (depends P5). Không đổi P1–P5, không đổi thứ tự đã commit. Detail: `review/p05-review.md` (Medium #5, #6) + `execution/p05.md`. |

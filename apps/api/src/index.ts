@@ -130,6 +130,8 @@ export function createApp() {
         "X-RateLimit-Limit",
         "X-RateLimit-Remaining",
         "X-RateLimit-Reset",
+        // Attachment downloads surface this header to browser clients.
+        "Content-Disposition",
       ],
       origin: (origin) => {
         // Reflecting an arbitrary origin alongside credentials lets any site
