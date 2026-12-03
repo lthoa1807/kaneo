@@ -23,6 +23,11 @@ export const genericWebhookEventToggles = integrationEvents
   .extend(genericWebhookOnlyEvents)
   .partial();
 
+// Telegram carries intake requests; other chat integrations do not.
+export const telegramEventToggles = integrationEvents
+  .extend({ intakeRequestCreated: z.boolean() })
+  .partial();
+
 export const integrationEventsSchema =
   integrationEvents.openapi("IntegrationEvents");
 export const genericWebhookEventsSchema = integrationEventsSchema

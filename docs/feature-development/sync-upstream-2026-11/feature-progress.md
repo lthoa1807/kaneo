@@ -17,10 +17,10 @@ Branch: sync/upstream-2026-11
 | P1 | Artifacts and DB dossier | APPROVED | 6af06fb7d0788235daa9e79659de6f3eb5f40040 |
 | P2 | API surface | APPROVED | 45213565974f040ae4810bb2276a7ca6b6d234ad |
 | P3 | Packages, plugin system, infra, tests | APPROVED | 4505b9744edeef816d891a507207b68450ff183c |
-| P4 | Web | REVIEW_REQUIRED | - |
-| P5 | Semantic, OpenAPI, final gates | PENDING | - |
+| P4 | Web | APPROVED | bfb9768c45c7d94c0a057184b32b8a639d091005 |
+| P5 | Semantic, OpenAPI, final gates | REVIEW_REQUIRED | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-11/approvals.md)
-- P4 review: tick "P4.review.1.approve" or "P4.review.1.changes" (diff: review/p04-diff.md)
+- P5 review: tick "P5.review.1.approve" or "P5.review.1.changes" (diff: review/p05-diff.md)
 
-Updated: 2026-12-03T14:16:44.965Z
+Updated: 2026-12-03T14:39:00.100Z

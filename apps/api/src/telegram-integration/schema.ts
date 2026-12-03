@@ -1,4 +1,4 @@
-import { telegramEventToggles } from "../integrations/schema";
+import { telegramEventToggles } from "../integrations/event-schemas";
 import { z } from "../openapi";
 import { isPlainServerUrl } from "../plugins/telegram/config";
 

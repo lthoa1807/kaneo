@@ -33,6 +33,8 @@ const router = vi.hoisted(() => ({
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => router.navigate,
   useLocation: () => ({ pathname: "/board" }),
+  // ProjectLayout reads the intake surfaces, which resolve the workspace id.
+  useParams: () => ({ workspaceId: "ws_1", projectId: "p_1" }),
   useSearch: () => undefined,
   useRouter: () => ({
     buildLocation: ({
@@ -73,6 +75,12 @@ vi.mock("@/hooks/queries/project/use-get-project", () => ({
 }));
 vi.mock("@/hooks/use-project-websocket", () => ({
   useProjectWebSocket: () => undefined,
+}));
+vi.mock("@/hooks/use-intake-surfaces", () => ({
+  useIntakeSurfaces: () => ({
+    ready: true,
+    surfaces: { staffIntake: true, portalIntake: false },
+  }),
 }));
 vi.mock("@/components/common/layout", () => {
   const Layout = ({ children }: { children: ReactNode }) => <>{children}</>;

@@ -91,3 +91,13 @@ Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-
 - [x] **APPROVE P4** | by: HOALT | date: 2026-12-03 | via: chat | quote: "Mở docs/feature-development/sync-upstream-2026-11/approvals.md → P4 round 1 → approve + allow commit." <!-- gate:P4.review.1.approve -->
 - [ ] **REQUEST CHANGES on P4** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P4.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P4** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "Mở docs/feature-development/sync-upstream-2026-11/approvals.md → P4 round 1 → approve + allow commit." <!-- gate:P4.review.1.commit -->
+
+## P5 · Semantic, OpenAPI, final gates · authorization (attempt 1)
+Scope: apps/api/src/task/controllers/create-task.ts, apps/api/src/intake/controllers/attach-intake-task.ts, apps/api/src/project/controllers/move-project.ts, apps/api/src/integrations/**, apps/api/src/telegram-integration/schema.ts, apps/web/src/components/project/views/**, apps/web/src/components/common/project-layout.tsx, apps/web/src/components/nav-main.tsx, apps/web/src/hooks/use-user-websocket.ts, apps/web/src/store/**, apps/web/src/routeTree.gen.ts, apps/docs/openapi.json
+- [x] **AUTHORIZE the agent to start P5** | by: HOALT | date: 2026-12-03 | via: chat | quote: "yes" <!-- gate:P5.authorize.1 -->
+
+## P5 · Semantic, OpenAPI, final gates · review round 1
+Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-review.md
+- [x] **APPROVE P5** | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve" <!-- gate:P5.review.1.approve -->
+- [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve" <!-- gate:P5.review.1.commit -->

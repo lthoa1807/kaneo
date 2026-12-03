@@ -1,29 +1,40 @@
 import type { LucideIcon } from "lucide-react";
 import {
   CalendarDays,
-  ChartGantt,
   Rows3,
   SquareKanban,
   SquircleDashed,
 } from "lucide-react";
+import {
+  isPluginLayoutId,
+  type PluginLayoutId,
+} from "@/lib/plugins/plugin-layout-id";
 import type { TaskLayout } from "@/store/user-preferences";
 
-export type ProjectView = "board" | "list" | "backlog" | "calendar" | "gantt";
+export type ProjectView =
+  | "board"
+  | "list"
+  | "backlog"
+  | "calendar"
+  | PluginLayoutId;
 
 export type ProjectRoute =
   | "board"
   | "backlog"
   | "calendar"
-  | "gantt"
-  | "intake";
+  | "intake"
+  | PluginLayoutId;
+export type BoardLayout = "board" | "list";
 
 export const PROJECT_ROUTE_PATHS = {
   board: "/dashboard/workspace/$workspaceId/project/$projectId/board",
   backlog: "/dashboard/workspace/$workspaceId/project/$projectId/backlog",
   calendar: "/dashboard/workspace/$workspaceId/project/$projectId/calendar",
-  gantt: "/dashboard/workspace/$workspaceId/project/$projectId/gantt",
   intake: "/dashboard/workspace/$workspaceId/project/$projectId/intake",
 } as const;
+
+export const PLUGIN_VIEW_PATH =
+  "/dashboard/workspace/$workspaceId/project/$projectId/plugin/$pluginId/$viewId";
 
 export const PROJECT_VIEWS: ReadonlyArray<{
   id: ProjectView;
@@ -50,11 +61,6 @@ export const PROJECT_VIEWS: ReadonlyArray<{
     labelKey: "tasks:calendar.title",
     icon: CalendarDays,
   },
-  {
-    id: "gantt",
-    labelKey: "tasks:view.gantt",
-    icon: ChartGantt,
-  },
 ];
 
 export function routeForView(view: ProjectView): ProjectRoute {
@@ -62,10 +68,25 @@ export function routeForView(view: ProjectView): ProjectRoute {
 }
 
 export function resolveProjectView(
-  route: Exclude<ProjectRoute, "intake">,
+  route: ProjectRoute,
   viewMode: "board" | "list",
 ): ProjectView {
   return route === "board" ? viewMode : route;
+}
+
+export function parseTaskLayout(value: unknown): TaskLayout | undefined {
+  if (
+    value === "board" ||
+    value === "list" ||
+    value === "calendar" ||
+    isPluginLayoutId(value)
+  ) {
+    return value;
+  }
+}
+
+export function parseBoardLayout(value: unknown): BoardLayout | undefined {
+  return value === "board" || value === "list" ? value : undefined;
 }
 
 export const TASK_LAYOUTS = PROJECT_VIEWS.filter(
@@ -75,8 +96,11 @@ export const TASK_LAYOUTS = PROJECT_VIEWS.filter(
 export function tasksViewFor(
   taskLayout: TaskLayout,
   viewMode: "board" | "list",
+  pluginLayouts: readonly PluginLayoutId[],
 ): ProjectView {
-  return taskLayout === "calendar" || taskLayout === "gantt"
-    ? taskLayout
-    : viewMode;
+  if (taskLayout === "calendar") return taskLayout;
+  if (isPluginLayoutId(taskLayout) && pluginLayouts.includes(taskLayout)) {
+    return taskLayout;
+  }
+  return viewMode;
 }

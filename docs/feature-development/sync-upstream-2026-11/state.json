@@ -498,14 +498,14 @@
 			"base_sha": "45213565974f040ae4810bb2276a7ca6b6d234ad",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "bfb9768c45c7d94c0a057184b32b8a639d091005",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P5",
 			"name": "Semantic, OpenAPI, final gates",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P4"],
 			"scope": [
 				"apps/api/src/task/controllers/create-task.ts",
@@ -519,12 +519,13 @@
 				"apps/web/src/hooks/use-user-websocket.ts",
 				"apps/web/src/store/**",
 				"apps/web/src/routeTree.gen.ts",
-				"apps/docs/openapi.json"
+				"apps/docs/openapi.json",
+				"apps/web/src/components/common/project-layout.test.tsx"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "bfb9768c45c7d94c0a057184b32b8a639d091005",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -532,5 +533,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-03T14:16:44.965Z"
+	"updated_at": "2026-12-03T14:39:00.100Z"
 }

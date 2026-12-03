@@ -1,19 +1,15 @@
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/cn";
-import { useUserPreferencesStore } from "@/store/user-preferences";
 import { isPlainClick } from "./is-plain-click";
 import { ProjectScopeLink } from "./project-scope-link";
-import {
-  PROJECT_ROUTE_PATHS,
-  type ProjectView,
-  tasksViewFor,
-} from "./project-views";
+import { PROJECT_ROUTE_PATHS, type ProjectView } from "./project-views";
 
 type ProjectScopeToggleProps = {
   workspaceId: string;
   projectId: string;
   currentView: ProjectView;
+  tasksView: ProjectView;
   onSelect: (view: ProjectView) => void;
   /** Only staff who can read intake see the tab. */
   showIntake?: boolean;
@@ -24,6 +20,7 @@ export function ProjectScopeToggle({
   workspaceId,
   projectId,
   currentView,
+  tasksView,
   onSelect,
   showIntake = false,
   intakeActive = false,
@@ -31,12 +28,7 @@ export function ProjectScopeToggle({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const router = useRouter();
-  const taskLayout = useUserPreferencesStore((state) => state.taskLayout);
-  const viewMode = useUserPreferencesStore((state) => state.viewMode);
   const onBacklog = currentView === "backlog";
-  const tasksView = onBacklog
-    ? tasksViewFor(taskLayout, viewMode)
-    : currentView;
 
   return (
     <nav
@@ -45,6 +37,7 @@ export function ProjectScopeToggle({
     >
       <ProjectScopeLink
         view={tasksView}
+        currentView={currentView}
         workspaceId={workspaceId}
         projectId={projectId}
         active={!onBacklog}
@@ -54,6 +47,7 @@ export function ProjectScopeToggle({
       </ProjectScopeLink>
       <ProjectScopeLink
         view="backlog"
+        currentView={currentView}
         workspaceId={workspaceId}
         projectId={projectId}
         active={onBacklog}
