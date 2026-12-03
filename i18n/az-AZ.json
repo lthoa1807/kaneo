@@ -164,6 +164,13 @@
 				"apply": "Keçidi tətbiq et",
 				"remove": "Keçidi sil"
 			}
+		},
+		"plugins": {
+			"commandFailed": "Plagin əmri uğursuz oldu",
+			"failedToLoad": "Bu plagin yüklənə bilmədi",
+			"openTaskFailed": "Tapşırığı açmaq alınmadı",
+			"unavailable": "Bu plagin görünüşü əlçatan deyil",
+			"layoutPageTitle": "{{name}} / {{view}}"
 		}
 	},
 	"auth": {
@@ -1071,7 +1078,9 @@
 			"validation": {
 				"nameRequired": "Rolun adı tələb olunur",
 				"nameExists": "Bu adda rol artıq mövcuddur",
-				"permissionRequired": "Ən azı bir icazə seçilməlidir"
+				"permissionRequired": "Ən azı bir icazə seçilməlidir",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "Rol yaradıldı",
@@ -1222,7 +1231,8 @@
 			"connect": "Qoş",
 			"configure": "Tənzimlə",
 			"done": "Hazır",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "Layihənin görünürlüğü",
@@ -1451,7 +1461,9 @@
 			"validation": {
 				"botTokenInvalid": "Etibarlı Telegram bot giriş nişanı daxil edin",
 				"chatIdRequired": "Söhbət identifikatoru tələb olunur",
-				"threadIdInvalid": "Etibarlı mövzu identifikatoru daxil edin"
+				"threadIdInvalid": "Etibarlı mövzu identifikatoru daxil edin",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram inteqrasiyası uğurla yadda saxlanıldı",
@@ -1474,7 +1486,10 @@
 			"chatLabelPlaceholder": "Mühəndislik yenilikləri",
 			"connect": "Telegram-a qoşul",
 			"botTokenSavedPlaceholder": "Yadda saxlanılıb. Əvəzləmək üçün yeni giriş nişanı yapışdırın.",
-			"loadError": "Telegram parametrlərini yükləmək alınmadı."
+			"loadError": "Telegram parametrlərini yükləmək alınmadı.",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org"
 		},
 		"repositoryBrowser": {
 			"title": "Repozitoriya seçin",
@@ -1525,7 +1540,8 @@
 				"pr_opened": "Birləşdirmə sorğusu açıldı",
 				"pr_merged": "Birləşdirmə sorğusu birləşdirildi",
 				"issue_opened": "Məsələ açıldı",
-				"issue_closed": "Məsələ bağlandı"
+				"issue_closed": "Məsələ bağlandı",
+				"issue_reopened": "Məsələ yenidən açıldı"
 			},
 			"connectMore": "{{providers}} üçün də avtomatlaşdırma istəyirsinizsə, onları <link>İnteqrasiyalar</link> bölməsində qoşun.",
 			"dontMove": "Köçürülməsin",
@@ -2549,7 +2565,8 @@
 				"webhookCreated": "Created webhook",
 				"webhookDeleted": "Deleted webhook",
 				"webhookSecretRotated": "Rotated webhook secret",
-				"webhookUpdated": "Updated webhook"
+				"webhookUpdated": "Updated webhook",
+				"pluginDataPurged": "Plaqin məlumatları silindi"
 			},
 			"categories": {
 				"all": "All actions",
@@ -2932,6 +2949,80 @@
 			"updateError": "Could not save the field",
 			"updateSuccess": "Project field saved",
 			"usageUnavailable": "Could not check where this field is used."
+		},
+		"workspacePlugins": {
+			"empty": {
+				"description": "Plaginlər instans administratoru tərəfindən kaneo.config.ts faylına əlavə edilir. Plagin quraşdırıldıqdan sonra burada görünür və iş sahəsinin inzibatçıları onu aktivləşdirə bilər.",
+				"link": "Plaginlər haqqında ətraflı",
+				"title": "Quraşdırılmış plagin yoxdur"
+			},
+			"enable": "{{name}} plaginini aktivləşdir",
+			"form": {
+				"none": "Heç biri",
+				"save": "Parametrləri yadda saxla",
+				"secretCancel": "Ləğv et",
+				"secretClear": "Təmizlə",
+				"secretConfigured": "Tənzimlənib",
+				"secretPlaceholder": "Yeni dəyər daxil edin",
+				"secretReplace": "Əvəzlə",
+				"secretUndo": "Geri qaytar",
+				"secretWillClear": "Yadda saxladıqda təmizlənəcək",
+				"selectPlaceholder": "Seçim edin"
+			},
+			"loadError": "Plaginləri yükləmək alınmadı. Yenidən cəhd etmək üçün səhifəni yeniləyin.",
+			"pageTitle": "Plagin parametrləri",
+			"status": {
+				"failed": "Yüklənə bilmədi",
+				"loaded": "Aktiv",
+				"loading": "Yüklənir"
+			},
+			"subtitle": "Bu iş sahəsinin hansı quraşdırılmış plaginlərdən istifadə edəcəyini seçin və onları tənzimləyin.",
+			"title": "Plaginlər",
+			"toast": {
+				"disabled": "{{name}} söndürüldü",
+				"enabled": "{{name}} aktivləşdirildi",
+				"invalid": "Bəzi parametrlər diqqət tələb edir",
+				"saved": "Plagin parametrləri yadda saxlanıldı",
+				"updateError": "Plagini yeniləmək alınmadı"
+			},
+			"builtIn": "Daxili"
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -2954,7 +3045,8 @@
 				"navigate": "Keçid et",
 				"open": "Aç",
 				"close": "Bağla"
-			}
+			},
+			"plugins": "Plaginlər"
 		},
 		"sidebar": {
 			"projects": "Layihələr",
@@ -3708,7 +3800,9 @@
 			"loadError": "Tapşırıqları yükləmək alınmadı.",
 			"dayTasksAriaLabel": "{{date}} tarixi üçün bütün tapşırıqları göstər",
 			"taskAriaLabel": "{{title}}, {{range}}: tapşırığı aç",
-			"noTasksThisMonth": "Bu ay heç nə planlaşdırılmayıb"
+			"noTasksThisMonth": "Bu ay heç nə planlaşdırılmayıb",
+			"wrapTaskTitles": "Wrap task titles",
+			"showAllTasks": "Show all tasks per day"
 		},
 		"gantt": {
 			"searchPlaceholder": "Tarixi təyin edilmiş tapşırıqları axtar...",
@@ -5192,7 +5286,8 @@
 				"synced": "Sinxronlaşdırılıb",
 				"title": "Keçidlər",
 				"titleLabel": "Başlıq",
-				"url": "URL"
+				"url": "URL",
+				"openFailed": "Couldn’t open this link."
 			},
 			"menu": {
 				"delete": "Tapşırığı sil",

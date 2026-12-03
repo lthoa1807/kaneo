@@ -164,6 +164,13 @@
 				"apply": "Bağlantıyı uygula",
 				"remove": "Bağlantıyı kaldır"
 			}
+		},
+		"plugins": {
+			"commandFailed": "Eklenti komutu başarısız oldu",
+			"failedToLoad": "Bu eklenti yüklenemedi",
+			"openTaskFailed": "Talep açılamadı",
+			"unavailable": "Bu eklenti görünümü kullanılamıyor",
+			"layoutPageTitle": "{{name}} / {{view}}"
 		}
 	},
 	"auth": {
@@ -977,7 +984,8 @@
 			"connect": "Bağla",
 			"configure": "Yapılandır",
 			"done": "Bitti",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "Proje Görünürlüğü",
@@ -1188,7 +1196,9 @@
 			"validation": {
 				"botTokenInvalid": "Geçerli bir Telegram bot belirteci girin",
 				"chatIdRequired": "Sohbet kimliği gereklidir",
-				"threadIdInvalid": "Geçerli bir konu kimliği girin"
+				"threadIdInvalid": "Geçerli bir konu kimliği girin",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram entegrasyonu başarıyla kaydedildi",
@@ -1211,7 +1221,10 @@
 			"chatLabelPlaceholder": "Mühendislik Güncellemeleri",
 			"connect": "Telegram bağla",
 			"botTokenSavedPlaceholder": "Kaydedildi. Değiştirmek için yeni bir belirteç yapıştırın.",
-			"loadError": "Telegram ayarları yüklenemedi."
+			"loadError": "Telegram ayarları yüklenemedi.",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org"
 		},
 		"repositoryBrowser": {
 			"title": "Bir depo seçin",
@@ -1262,7 +1275,8 @@
 				"pr_opened": "Pull request açıldı",
 				"pr_merged": "Pull request birleştirildi",
 				"issue_opened": "Sorun açıldı",
-				"issue_closed": "Sorun kapatıldı"
+				"issue_closed": "Sorun kapatıldı",
+				"issue_reopened": "Sorun yeniden açıldı"
 			},
 			"connectMore": "<link>Entegrasyonlar</link> bölümünden {{providers}} bağlantısı kurarak bunları da otomatikleştirin.",
 			"dontMove": "Taşınmasın",
@@ -1479,7 +1493,9 @@
 			"validation": {
 				"nameRequired": "Rol adı gereklidir",
 				"nameExists": "Bu ada sahip bir rol zaten var",
-				"permissionRequired": "En az bir izin seçilmelidir"
+				"permissionRequired": "En az bir izin seçilmelidir",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "Rol oluşturuldu",
@@ -2549,7 +2565,8 @@
 				"webhookCreated": "Created webhook",
 				"webhookDeleted": "Deleted webhook",
 				"webhookSecretRotated": "Rotated webhook secret",
-				"webhookUpdated": "Updated webhook"
+				"webhookUpdated": "Updated webhook",
+				"pluginDataPurged": "Eklenti verileri silindi"
 			},
 			"categories": {
 				"all": "All actions",
@@ -2932,6 +2949,80 @@
 			"updateError": "Could not save the field",
 			"updateSuccess": "Project field saved",
 			"usageUnavailable": "Could not check where this field is used."
+		},
+		"workspacePlugins": {
+			"empty": {
+				"description": "Eklentiler, örnek yöneticisi tarafından kaneo.config.ts dosyasına eklenir. Yüklenen eklentiler burada görünür ve çalışma alanı yöneticileri bunları etkinleştirebilir.",
+				"link": "Eklentiler hakkında bilgi edinin",
+				"title": "Yüklü eklenti yok"
+			},
+			"enable": "{{name}} eklentisini etkinleştir",
+			"form": {
+				"none": "Hiçbiri",
+				"save": "Ayarları kaydet",
+				"secretCancel": "İptal",
+				"secretClear": "Temizle",
+				"secretConfigured": "Yapılandırıldı",
+				"secretPlaceholder": "Yeni bir değer girin",
+				"secretReplace": "Değiştir",
+				"secretUndo": "Geri al",
+				"secretWillClear": "Kaydettiğinizde temizlenecek",
+				"selectPlaceholder": "Bir seçenek seçin"
+			},
+			"loadError": "Eklentiler yüklenemedi. Tekrar denemek için sayfayı yenileyin.",
+			"pageTitle": "Eklenti Ayarları",
+			"status": {
+				"failed": "Yüklenemedi",
+				"loaded": "Etkin",
+				"loading": "Yükleniyor"
+			},
+			"subtitle": "Bu çalışma alanının hangi yüklü eklentileri kullanacağını seçin ve yapılandırın.",
+			"title": "Eklentiler",
+			"toast": {
+				"disabled": "{{name}} devre dışı bırakıldı",
+				"enabled": "{{name}} etkinleştirildi",
+				"invalid": "Bazı ayarların kontrol edilmesi gerekiyor",
+				"saved": "Eklenti ayarları kaydedildi",
+				"updateError": "Eklenti güncellenemedi"
+			},
+			"builtIn": "Yerleşik"
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -2954,7 +3045,8 @@
 				"navigate": "Gezin",
 				"open": "Aç",
 				"close": "Kapat"
-			}
+			},
+			"plugins": "Eklentiler"
 		},
 		"sidebar": {
 			"projects": "Projeler",
@@ -3846,7 +3938,9 @@
 			"title": "Takvim",
 			"today": "Bugün",
 			"loadError": "Talepler yüklenemedi.",
-			"noTasksThisMonth": "Bu ay planlanmış bir şey yok"
+			"noTasksThisMonth": "Bu ay planlanmış bir şey yok",
+			"wrapTaskTitles": "Wrap task titles",
+			"showAllTasks": "Show all tasks per day"
 		},
 		"descriptionSearchLoading": "Searching full descriptions…",
 		"descriptionSearchError": "Description search failed. Results may be incomplete.",
@@ -5192,7 +5286,8 @@
 				"synced": "Eşitlendi",
 				"title": "Bağlantılar",
 				"titleLabel": "Başlık",
-				"url": "URL"
+				"url": "URL",
+				"openFailed": "Couldn’t open this link."
 			},
 			"menu": {
 				"delete": "Talebi sil",

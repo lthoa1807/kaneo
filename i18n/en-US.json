@@ -164,6 +164,13 @@
 				"apply": "Apply link",
 				"remove": "Remove link"
 			}
+		},
+		"plugins": {
+			"failedToLoad": "This plugin failed to load",
+			"unavailable": "This plugin view is not available",
+			"commandFailed": "The plugin command failed",
+			"openTaskFailed": "Could not open the task",
+			"layoutPageTitle": "{{name}} / {{view}}"
 		}
 	},
 	"auth": {
@@ -304,7 +311,7 @@
 			"signIn": "Sign in",
 			"toast": {
 				"acceptFailed": "Failed to accept invitation",
-				"acceptSuccess": "Invitation accepted — you can start from the sidebar."
+				"acceptSuccess": "Invitation accepted! Welcome to the team."
 			},
 			"description": "{{inviterName}} invited you to this workspace on Kaneo.",
 			"invitedBy": "Invited by",
@@ -979,7 +986,8 @@
 				"webhookCreated": "Created webhook",
 				"webhookUpdated": "Updated webhook",
 				"webhookDeleted": "Deleted webhook",
-				"webhookSecretRotated": "Rotated webhook secret"
+				"webhookSecretRotated": "Rotated webhook secret",
+				"pluginDataPurged": "Purged plugin data"
 			},
 			"fields": {
 				"name": "name",
@@ -1500,7 +1508,9 @@
 			"validation": {
 				"nameRequired": "Role name is required",
 				"nameExists": "A role with this name already exists",
-				"permissionRequired": "At least one permission must be selected"
+				"permissionRequired": "At least one permission must be selected",
+				"noCommas": "Role name may not contain commas",
+				"nameTooLong": "Role name must be 64 characters or fewer"
 			},
 			"toast": {
 				"created": "Role created",
@@ -1915,7 +1925,8 @@
 			"statusPaused": "Paused",
 			"connect": "Connect",
 			"configure": "Configure",
-			"done": "Done"
+			"done": "Done",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "Project Visibility",
@@ -2254,7 +2265,9 @@
 			"validation": {
 				"botTokenInvalid": "Enter a valid Telegram bot token",
 				"chatIdRequired": "Chat ID is required",
-				"threadIdInvalid": "Enter a valid topic ID"
+				"threadIdInvalid": "Enter a valid topic ID",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server"
 			},
 			"toast": {
 				"saved": "Telegram integration saved successfully",
@@ -2277,7 +2290,10 @@
 			"chatLabelPlaceholder": "Engineering Updates",
 			"connect": "Connect Telegram",
 			"loadError": "Couldn't load the Telegram settings.",
-			"botTokenSavedPlaceholder": "Saved. Paste a new token to replace it."
+			"botTokenSavedPlaceholder": "Saved. Paste a new token to replace it.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org."
 		},
 		"repositoryBrowser": {
 			"title": "Choose a repository",
@@ -2328,7 +2344,8 @@
 				"pr_opened": "Pull request opened",
 				"pr_merged": "Pull request merged",
 				"issue_opened": "Issue opened",
-				"issue_closed": "Issue closed"
+				"issue_closed": "Issue closed",
+				"issue_reopened": "Issue reopened"
 			},
 			"dontMove": "Don't move",
 			"emptyTitle": "No connected repositories",
@@ -2932,6 +2949,80 @@
 			"updateError": "Could not save the field",
 			"updateSuccess": "Project field saved",
 			"usageUnavailable": "Could not check where this field is used."
+		},
+		"workspacePlugins": {
+			"pageTitle": "Plugin Settings",
+			"title": "Plugins",
+			"subtitle": "Choose which installed plugins this workspace uses and configure them.",
+			"loadError": "Could not load plugins. Refresh the page to try again.",
+			"enable": "Enable {{name}}",
+			"builtIn": "Built in",
+			"empty": {
+				"title": "No plugins installed",
+				"description": "Plugins are added by the instance operator in kaneo.config.ts. Once a plugin is installed, it appears here for workspace admins to turn on.",
+				"link": "Learn about plugins"
+			},
+			"status": {
+				"loading": "Loading",
+				"loaded": "Active",
+				"failed": "Failed to load"
+			},
+			"form": {
+				"save": "Save settings",
+				"none": "None",
+				"selectPlaceholder": "Select an option",
+				"secretPlaceholder": "Enter a new value",
+				"secretConfigured": "Configured",
+				"secretReplace": "Replace",
+				"secretClear": "Clear",
+				"secretCancel": "Cancel",
+				"secretUndo": "Undo",
+				"secretWillClear": "Will be cleared when you save"
+			},
+			"toast": {
+				"enabled": "{{name}} turned on",
+				"disabled": "{{name}} turned off",
+				"saved": "Plugin settings saved",
+				"invalid": "Some settings need attention",
+				"updateError": "Could not update the plugin"
+			}
+		},
+		"tangledIntegration": {
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"webhookUrl": "Webhook URL",
+			"baseUrl": "Tangled read API origin",
+			"repositoryDid": "Repository DID",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID.",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"branchPattern": "Branch naming pattern",
+			"active": "Enable this connection",
+			"connect": "Connect Tangled",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"loadError": "Could not load the Tangled connection.",
+			"retry": "Retry",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomes": {
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"taskNotFound": "No task matches the branch name.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection."
+			}
 		}
 	},
 	"navigation": {
@@ -2954,7 +3045,8 @@
 				"navigate": "Navigate",
 				"open": "Open",
 				"close": "Close"
-			}
+			},
+			"plugins": "Plugins"
 		},
 		"sidebar": {
 			"projects": "Projects",
@@ -3695,7 +3787,9 @@
 			"loadError": "Failed to load tasks.",
 			"dayTasksAriaLabel": "Show all tasks for {{date}}",
 			"taskAriaLabel": "{{title}}, {{range}}: open task",
-			"noTasksThisMonth": "Nothing scheduled this month"
+			"noTasksThisMonth": "Nothing scheduled this month",
+			"wrapTaskTitles": "Wrap task titles",
+			"showAllTasks": "Show all tasks per day"
 		},
 		"gantt": {
 			"searchPlaceholder": "Search scheduled tickets...",
@@ -3999,7 +4093,7 @@
 		},
 		"toast": {
 			"acceptError": "Failed to accept invitation",
-			"acceptSuccess": "Invitation accepted — you can start from the sidebar.",
+			"acceptSuccess": "Invitation accepted! Welcome to the team.",
 			"rejectError": "Failed to reject invitation",
 			"rejectSuccess": "Invitation rejected"
 		}
@@ -4868,7 +4962,8 @@
 				"empty": "No links",
 				"url": "URL",
 				"titleLabel": "Title",
-				"optional": "Optional"
+				"optional": "Optional",
+				"openFailed": "Couldn’t open this link."
 			},
 			"time": {
 				"title": "Time",
