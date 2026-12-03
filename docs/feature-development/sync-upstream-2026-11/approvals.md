@@ -81,3 +81,13 @@ Report: execution/p03.md · diff: review/p03-diff.md · code review: review/p03-
 - [x] **APPROVE P3** | by: HOALT | date: 2026-12-03 | via: chat | quote: "aprrove" <!-- gate:P3.review.1.approve -->
 - [ ] **REQUEST CHANGES on P3** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P3.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P3** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "aprrove" <!-- gate:P3.review.1.commit -->
+
+## P4 · Web · authorization (attempt 1)
+Scope: apps/web/**, apps/web/package.json
+- [x] **AUTHORIZE the agent to start P4** | by: HOALT | date: 2026-12-03 | via: chat | quote: "yes" <!-- gate:P4.authorize.1 -->
+
+## P4 · Web · review round 1
+Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-review.md
+- [x] **APPROVE P4** | by: HOALT | date: 2026-12-03 | via: chat | quote: "Mở docs/feature-development/sync-upstream-2026-11/approvals.md → P4 round 1 → approve + allow commit." <!-- gate:P4.review.1.approve -->
+- [ ] **REQUEST CHANGES on P4** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P4.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P4** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "Mở docs/feature-development/sync-upstream-2026-11/approvals.md → P4 round 1 → approve + allow commit." <!-- gate:P4.review.1.commit -->

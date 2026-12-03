@@ -40,7 +40,7 @@
 			"base_sha": "6af06fb7d0788235daa9e79659de6f3eb5f40040",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "45213565974f040ae4810bb2276a7ca6b6d234ad",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
@@ -489,13 +489,13 @@
 		{
 			"id": "P4",
 			"name": "Web",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P3"],
 			"scope": ["apps/web/**", "apps/web/package.json"],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "45213565974f040ae4810bb2276a7ca6b6d234ad",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -532,5 +532,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-03T14:06:16.836Z"
+	"updated_at": "2026-12-03T14:16:44.965Z"
 }

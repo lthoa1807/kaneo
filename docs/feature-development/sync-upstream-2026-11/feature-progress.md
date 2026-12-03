@@ -3,7 +3,7 @@
 Feature: sync-upstream-2026-11
 Profile: standard
 Overall Status: IN_PROGRESS
-Stage: S4
+Stage: S5
 Branch: sync/upstream-2026-11
 
 ## Gates (from approvals.md)
@@ -15,13 +15,12 @@ Branch: sync/upstream-2026-11
 | Phase | Name | Status | Commit |
 |---|---|---|---|
 | P1 | Artifacts and DB dossier | APPROVED | 6af06fb7d0788235daa9e79659de6f3eb5f40040 |
-| P2 | API surface | PENDING | - |
+| P2 | API surface | APPROVED | 45213565974f040ae4810bb2276a7ca6b6d234ad |
 | P3 | Packages, plugin system, infra, tests | APPROVED | 4505b9744edeef816d891a507207b68450ff183c |
-| P4 | Web | PENDING | - |
+| P4 | Web | REVIEW_REQUIRED | - |
 | P5 | Semantic, OpenAPI, final gates | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-11/approvals.md)
-- P2 start: tick "P2.authorize.3" when you want the agent to start it
-- P4 start: tick "P4.authorize.1" when you want the agent to start it
+- P4 review: tick "P4.review.1.approve" or "P4.review.1.changes" (diff: review/p04-diff.md)
 
-Updated: 2026-12-03T14:06:16.836Z
+Updated: 2026-12-03T14:16:44.965Z
