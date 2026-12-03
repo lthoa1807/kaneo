@@ -141,12 +141,16 @@ P1.
 
 ### Tasks
 
-- [ ] `git checkout upstream/main -- apps/api/src` (trừ các file để dành cho P5:
-      `task/controllers/create-task.ts`, `intake/controllers/attach-intake-task.ts`,
-      `project/controllers/move-project.ts`, `integrations/schema.ts`,
-      `integrations/event-schemas.ts`, `telegram-integration/schema.ts`)
-- [ ] `git rm apps/api/src/integrations/response.ts` nếu P5 chưa xử lý
-- [ ] Thêm `/config`, `/intake`, `/project-field` vào `authenticated-routes.ts`
+- [ ] `git checkout upstream/main -- apps/api/src` **rồi restore** file fork-only:
+      `comm -23 <(git diff --name-only 8d9eea2d..main -- apps/api/src) <(git diff --name-only 8d9eea2d..upstream/main -- apps/api/src)`
+      rồi `git checkout HEAD -- <các path đó>`. B1: `checkout <ref> -- <dir>` ghi đè
+      cả file upstream không đụng (81 file fork-owned ở P2)
+- [ ] Kiểm sau khi checkout: `comm -23 <(git diff --name-only HEAD -- apps/api) <(git diff --name-only 8d9eea2d..upstream/main -- apps/api)` phải **rỗng**
+- [ ] `git rm` 2 file upstream đã bỏ: `apps/api/src/database/session-lock-budget.ts`,
+      `apps/api/src/integrations/response.ts` (không còn importer nào)
+- [ ] Thêm `/intake`, `/project-field` vào `authenticated-routes.ts` — **không**
+      thêm `/config`: upstream đã mount trong `index.ts` (public, trước auth
+      middleware), thêm nữa là mount trùng (M1)
 - [ ] Xác nhận logic `Content-Disposition` của fork đã có nhà ở
       `public-asset-routes.ts`, không còn helper mồ côi trong `index.ts`
 - [ ] Giữ `intake/` và `project-field/` của fork (upstream không có)
@@ -161,10 +165,13 @@ P1.
 - AC-05 (route fork trong `authenticated-routes.ts`)
 - AC-02 (không xoá file intake/project-field/custom-field của fork)
 - AC-15 (path upstream sở hữu khớp `upstream/main`, trừ file conflict)
+- AC-06 (api typecheck) **chuyển sang P3**: P2 không thể xanh trước khi có
+  `@kaneo/plugin-sdk` + `@kaneo/plugin-loader` (P3 scope). P2 đóng với 45 lỗi đã
+  phân loại, **không phải regression của P2** (H2)
 
 ### Test Requirements
 
-- `pnpm --filter @kaneo/api typecheck`
+- `pnpm --filter @kaneo/api typecheck` (kỳ vọng **đỏ** ở P2 — 45 lỗi, gate thực ở P3)
 - `pnpm --filter @kaneo/api test` (unit)
 - `pnpm openapi:check` (kỳ vọng đỏ cho tới P5 — ghi lại, không sửa)
 
