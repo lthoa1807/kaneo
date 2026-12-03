@@ -353,6 +353,17 @@ async function lookupScope(
       return comment ?? null;
     }
 
+    case "projectField": {
+      const [field] = await db
+        .select({
+          workspaceId: schema.workspaceCustomFieldDefinitionTable.workspaceId,
+        })
+        .from(schema.workspaceCustomFieldDefinitionTable)
+        .where(eq(schema.workspaceCustomFieldDefinitionTable.id, id))
+        .limit(1);
+      return field ? { workspaceId: field.workspaceId, projectId: null } : null;
+    }
+
     case "column": {
       const [column] = await db
         .select({
@@ -404,8 +415,12 @@ async function lookupScope(
       return field ?? null;
     }
 
-    default:
-      return null;
+    default: {
+      // Adding a resource to LookupResource without a case here must fail the
+      // build: a silent null turns into a 404 for every route using it.
+      const exhaustive: never = resource;
+      return exhaustive;
+    }
   }
 }
 

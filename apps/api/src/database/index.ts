@@ -97,6 +97,7 @@ import {
   workspaceCustomFieldDefinitionTable,
   workspaceMemberAccessTable,
   workspaceMemberProjectTable,
+  workspacePluginTable,
   workspaceTable,
   workspaceUserTable,
 } from "./schema";
@@ -159,6 +160,7 @@ export const schema = {
   workspaceCustomFieldDefinitionTable,
   workspaceMemberAccessTable,
   workspaceMemberProjectTable,
+  workspacePluginTable,
   workspaceTable,
   workspaceUserTable,
   accountTableRelations,

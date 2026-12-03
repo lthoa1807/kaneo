@@ -549,10 +549,31 @@
 			"base_sha": "2ca4ed1ffc333f7bfacbf84bcb6c726d866ad66c",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
+			"commit": "2a900dae5b51fda01e82ee6c1166ff5145173127",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P7",
+			"name": "Post-merge harden",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P6"],
+			"scope": [
+				"apps/api/src/utils/workspace-access-middleware.ts",
+				"apps/api/src/activity/index.ts",
+				"apps/api/src/database/index.ts",
+				"apps/api/src/auth.ts"
+			],
+			"starts": 1,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "2a900dae5b51fda01e82ee6c1166ff5145173127",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
 			"commit": null,
 			"blocked_reason": null,
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-03T15:59:48.782Z"
+	"updated_at": "2026-12-03T17:56:09.482Z"
 }

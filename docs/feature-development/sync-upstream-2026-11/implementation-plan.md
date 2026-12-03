@@ -1,5 +1,5 @@
 # Implementation Plan: sync-upstream-2026-11
-Version: 5 | Status: DRAFT
+Version: 6 | Status: DRAFT
 
 ## Technical solution overview
 
@@ -448,6 +448,66 @@ Không đụng DB.
 
 ---
 
+## P7 - Post-merge harden
+
+### Objective
+
+Vá 2 lỗi merge còn lại mà full integration suite phát hiện (`lookupScope` thiếu
+`projectField`) và đóng lớp lỗi im lặng của `switch`, cộng 1 patch nhỏ để AC-12
+(`fork-ci.yml` xanh) đạt được.
+
+### Scope
+
+`apps/api/src/utils/workspace-access-middleware.ts`,
+`apps/api/src/activity/index.ts`
+
+### Dependencies
+
+P6.
+
+### Tasks
+
+- [ ] `lookupScope()`: thêm `case "projectField"` (lookup
+      `schema.workspaceCustomFieldDefinitionTable`, trả `{ workspaceId, projectId: null }`)
+      — **fork đã có case này, P2 làm rơi**; hiện 3 route `fromProjectField`
+      (`apps/api/src/project-field/index.ts:225,245,273`) trả 404
+- [ ] `lookupScope()`: `default` đổi thành `const _exhaustive: never = resource` để resource mới
+      thiếu case thành **lỗi typecheck**, không còn 404 im lặng
+- [ ] `activity/index.ts` subscriber `task.status_changed`: `data.type ?? "status_changed"`, kèm
+      comment `shortcut:` ghi rõ đây là lệch upstream (upstream test
+      `tests/api-integration/plugin-host.test.ts:454` emit payload **không có** `type`, và code
+      upstream y hệt ta nên upstream/main đỏ cùng lỗi)
+
+### Expected Files
+
+- như Scope
+
+### Acceptance Criteria
+
+- AC-06 (`apps/api` typecheck) **exit 0**
+- 7 file integration đang đỏ xanh hết: `plugin-host`, `plugin-purge`,
+  `plugin-workspace-update-race`, `project-field-lifecycle`, `project-field-definitions`,
+  `native-auth-boundary`, `integration-label-echo-loop`
+- AC-12: `fork-ci.yml` cả 5 job success
+
+### Test Requirements
+
+- `pnpm --filter @kaneo/api typecheck`
+- `vp test run --config vitest.integration.config.ts` trên **đúng 7 file trên** (local, DB sạch)
+- full 4 shard trên CI
+
+### Risk Assessment
+
+`default: never` là ràng buộc compile: thêm resource vào `LookupResource` mà quên case sẽ **vỡ
+build**, không phải 404 lúc chạy — đúng hướng. Patch `activity` là điểm lệch upstream **duy
+nhất** của phase này; phải giữ comment `shortcut:` để lần sync sau biết mà bỏ khi upstream sửa.
+
+### Rollback / Migration
+
+Không đụng DB.
+
+---
+
 ## Change history
 | Version | Date | Reason | Impact |
 |---|---|---|---|
@@ -455,3 +515,4 @@ Không đụng DB.
 | 2 | 2026-12-03 | Người dùng sửa cách verify: dùng `fork-ci.yml` của repo `origin`, không dùng `ci.yml`/`ci-result` của upstream. Quote: "trên repo origin có Ci fork riêng, sử dụng flow này" | Đổi gate của P3/P4/P5 sang 2 job `check` + `integration`; bỏ `smoke`/`docker-build`/`storage` (fork không có), đường guest chuyển sang kiểm tay. Không đổi thứ tự, scope hay nội dung phase. |
 | 3 | 2026-12-03 | P1 BLOCKED: `database/schema.ts` import `../plugins/tangled/outcome-types`, file đó nằm ngoài scope P1. Người dùng chọn A — mở rộng scope. Quote: "thực hiện hướng A" | Thêm đúng 1 file vào scope P1 (`outcome-types.ts`). Không đổi P2–P5, không đổi thứ tự. Ghi lại 2 deviation của P1: `session-lock-budget.ts` chuyển việc xoá sang P2 (2 importer ngoài scope), `routeTree.gen.ts` regenerate là no-op (chưa route nào đổi). |
 | 4 | 2026-12-03 | CI `Fork CI` run `47132620523` đỏ sau P5: 2 regression merge thật (`lookupScope` thiếu case `intakeRequest` → 404 toàn bộ `/intake/requests/{id}/*`; `index.ts` mất `Content-Disposition` trong `exposeHeaders` → tải file qua browser hỏng) + 2 lỗi `TS2322` khi hợp nhất `nav-main`/`project-views`. Quote: "yes" | Thêm phase **P6 — CI fixes** (depends P5). Không đổi P1–P5, không đổi thứ tự đã commit. Detail: `review/p05-review.md` (Medium #5, #6) + `execution/p05.md`. |
+| 5 | 2026-12-03 | Full integration suite local (DB sạch) sau P6 còn **24 fail / 7 file**. Review (OCR delegate + ponytail) chỉ ra: (a) `lookupScope()` thiếu `case "projectField"` — fork đã có, P2 làm rơi → 3 route project-field 404 và kéo theo plugin tests; (b) `default: return null` khiến thiếu case là 404 im lặng, đã lặp 2 lần; (c) `plugin-host` 7 fail là **nợ upstream** (test + subscriber + events đều identical `upstream/main`). Quote: "dựa trên review, giờ nên làm gì tiếp" | Thêm phase **P7 — Post-merge harden** (depends P6, scope 2 file). Không đổi P1–P6. |

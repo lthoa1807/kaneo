@@ -3,7 +3,7 @@
 Feature: sync-upstream-2026-11
 Profile: standard
 Overall Status: IN_PROGRESS
-Stage: S6
+Stage: S5
 Branch: sync/upstream-2026-11
 
 ## Gates (from approvals.md)
@@ -19,9 +19,10 @@ Branch: sync/upstream-2026-11
 | P3 | Packages, plugin system, infra, tests | APPROVED | 4505b9744edeef816d891a507207b68450ff183c |
 | P4 | Web | APPROVED | bfb9768c45c7d94c0a057184b32b8a639d091005 |
 | P5 | Semantic, OpenAPI, final gates | APPROVED | 2ca4ed1ffc333f7bfacbf84bcb6c726d866ad66c |
-| P6 | CI fixes | APPROVED | e08e0757f7866dfbdf5912dbc259ce7d3151edcf |
+| P6 | CI fixes | APPROVED | 2a900dae5b51fda01e82ee6c1166ff5145173127 |
+| P7 | Post-merge harden | REVIEW_REQUIRED | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-11/approvals.md)
-- (nothing)
+- P7 review: tick "P7.review.2.approve" or "P7.review.2.changes" (diff: review/p07-diff.md)
 
-Updated: 2026-12-03T15:59:48.782Z
+Updated: 2026-12-03T17:56:09.482Z

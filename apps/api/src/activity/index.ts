@@ -292,10 +292,18 @@ subscribeToEvent<{
   assigneeId?: string;
   type: string;
 }>("task.status_changed", async (data) => {
-  await createActivity(data.taskId, data.type, data.userId, null, {
-    oldStatus: data.oldStatus,
-    newStatus: data.newStatus,
-  });
+  // shortcut: upstream emits this event without `type` and its own subscriber would insert
+  // null; default it here instead of diverging the event contract. Drop when upstream fixes.
+  await createActivity(
+    data.taskId,
+    data.type ?? "status_changed",
+    data.userId,
+    null,
+    {
+      oldStatus: data.oldStatus,
+      newStatus: data.newStatus,
+    },
+  );
 });
 
 subscribeToEvent<{

@@ -117,3 +117,19 @@ Report: execution/p06.md · diff: review/p06-diff.md · code review: review/p06-
 - [x] **APPROVE P6** | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve P6" <!-- gate:P6.review.2.approve -->
 - [ ] **REQUEST CHANGES on P6** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P6.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P6** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "approve P6" <!-- gate:P6.review.2.commit -->
+
+## P7 · Post-merge harden · authorization (attempt 1)
+Scope: apps/api/src/utils/workspace-access-middleware.ts, apps/api/src/activity/index.ts
+- [x] **AUTHORIZE the agent to start P7** | by: HOALT | date: 2026-12-03 | via: chat | quote: "duyệt v6" <!-- gate:P7.authorize.1 -->
+
+## P7 · Post-merge harden · review round 1
+Report: execution/p07.md · diff: review/p07-diff.md · code review: review/p07-review.md
+- [ ] **APPROVE P7** | by: ________ | date: ____-__-__ <!-- gate:P7.review.1.approve -->
+- [ ] **REQUEST CHANGES on P7** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P7.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P7** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P7.review.1.commit -->
+
+## P7 · Post-merge harden · review round 2
+Report: execution/p07.md · diff: review/p07-diff.md · code review: review/p07-review.md
+- [x] **APPROVE P7** | by: HOALT | date: 2026-12-03 | via: chat | quote: "approvals.md → P7" <!-- gate:P7.review.2.approve -->
+- [ ] **REQUEST CHANGES on P7** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P7.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P7** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "approvals.md → P7" <!-- gate:P7.review.2.commit -->
