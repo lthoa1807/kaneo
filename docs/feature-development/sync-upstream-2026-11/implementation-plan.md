@@ -1,5 +1,5 @@
 # Implementation Plan: sync-upstream-2026-11
-Version: 6 | Status: DRAFT
+Version: 7 | Status: DRAFT
 
 ## Technical solution overview
 
@@ -508,6 +508,57 @@ Không đụng DB.
 
 ---
 
+## P8 - Integration leftovers
+
+### Objective
+
+Đóng 2 fail integration còn lại sau P7. Cả hai **không phải nợ upstream** — đã kiểm bằng
+`git show upstream/main:<path>`, chúng là lỗi của lần sync này.
+
+### Scope
+
+`apps/api/src/project/index.ts`,
+`tests/api-integration/session-lock-budget.test.ts`
+
+### Dependencies
+
+P7.
+
+### Tasks
+
+- [ ] `project/index.ts` (PUT `/{id}`): khôi phục `intakeEnabled` trong destructure + truyền vào
+      `updateProjectCtrl` (fork có 2 chỗ, merge làm rơi) → hiện PUT trả `intakeEnabled: false`
+      dù body gửi `true`
+- [ ] Xoá `tests/api-integration/session-lock-budget.test.ts`: test của **fork** cho module
+      `database/session-lock-budget.ts` mà upstream đã xoá (thay bằng `request-lease.ts` +
+      4 test riêng đang xanh). Giữ lại là test đỏ cho code không còn tồn tại
+
+### Expected Files
+
+- như Scope (1 sửa + 1 xoá)
+
+### Acceptance Criteria
+
+- `apps/api` `tsc --noEmit` **exit 0** (chạy trên CI — local máy này treo)
+- `project-intake-flag.test.ts` và `session-lock-budget.test.ts` không còn trong fail list
+- AC-12: `fork-ci.yml` cả 5 job success
+
+### Test Requirements
+
+- **Chỉ CI** (4 shard). Local `tsc`/`lint` treo (execve EBUSY) → không chạy lại trên máy này
+
+### Risk Assessment
+
+`intakeEnabled` là cờ bật portal cho project: thiếu nó thì bật intake qua UI trả 200 nhưng không
+lưu, người dùng tưởng đã bật. Xoá test stale không làm mất coverage vì `request-lease*` (4 file)
+đã phủ mô hình lease thay thế.
+
+### Rollback / Migration
+
+Không đụng DB.
+
+---
+
 ## Change history
 | Version | Date | Reason | Impact |
 |---|---|---|---|
@@ -516,3 +567,4 @@ Không đụng DB.
 | 3 | 2026-12-03 | P1 BLOCKED: `database/schema.ts` import `../plugins/tangled/outcome-types`, file đó nằm ngoài scope P1. Người dùng chọn A — mở rộng scope. Quote: "thực hiện hướng A" | Thêm đúng 1 file vào scope P1 (`outcome-types.ts`). Không đổi P2–P5, không đổi thứ tự. Ghi lại 2 deviation của P1: `session-lock-budget.ts` chuyển việc xoá sang P2 (2 importer ngoài scope), `routeTree.gen.ts` regenerate là no-op (chưa route nào đổi). |
 | 4 | 2026-12-03 | CI `Fork CI` run `47132620523` đỏ sau P5: 2 regression merge thật (`lookupScope` thiếu case `intakeRequest` → 404 toàn bộ `/intake/requests/{id}/*`; `index.ts` mất `Content-Disposition` trong `exposeHeaders` → tải file qua browser hỏng) + 2 lỗi `TS2322` khi hợp nhất `nav-main`/`project-views`. Quote: "yes" | Thêm phase **P6 — CI fixes** (depends P5). Không đổi P1–P5, không đổi thứ tự đã commit. Detail: `review/p05-review.md` (Medium #5, #6) + `execution/p05.md`. |
 | 5 | 2026-12-03 | Full integration suite local (DB sạch) sau P6 còn **24 fail / 7 file**. Review (OCR delegate + ponytail) chỉ ra: (a) `lookupScope()` thiếu `case "projectField"` — fork đã có, P2 làm rơi → 3 route project-field 404 và kéo theo plugin tests; (b) `default: return null` khiến thiếu case là 404 im lặng, đã lặp 2 lần; (c) `plugin-host` 7 fail là **nợ upstream** (test + subscriber + events đều identical `upstream/main`). Quote: "dựa trên review, giờ nên làm gì tiếp" | Thêm phase **P7 — Post-merge harden** (depends P6, scope 2 file). Không đổi P1–P6. |
+| 6 | 2026-12-03 | CI `47168460626` sau P7: `check` xanh + shard 2,3 xanh; shard 1,4 đỏ 2 test. Triage từ log CI: (a) `project-intake-flag` — PUT project làm rơi `intakeEnabled` (fork có 2 chỗ, merge mất) nên body `true` bị bỏ, đọc lại `false`; (b) `session-lock-budget` — test **fork** cho module `database/session-lock-budget.ts` mà upstream đã xoá. Quote: "chạy xong chưa" | Thêm phase **P8 — Integration leftovers** (depends P7, scope 1 sửa + 1 xoá). Không đổi P1–P7. Local `tsc`/`lint` bắt đầu treo (execve EBUSY) → mọi gate còn lại dồn CI. |

@@ -570,10 +570,29 @@
 			"base_sha": "2a900dae5b51fda01e82ee6c1166ff5145173127",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
+			"commit": "75028b91702f6c2a283d9c37e70692d3f2685ed7",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P8",
+			"name": "Integration leftovers",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P7"],
+			"scope": [
+				"apps/api/src/project/index.ts",
+				"tests/api-integration/session-lock-budget.test.ts"
+			],
+			"starts": 1,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "75028b91702f6c2a283d9c37e70692d3f2685ed7",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
 			"commit": null,
 			"blocked_reason": null,
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-03T17:56:09.482Z"
+	"updated_at": "2026-12-04T01:20:49.428Z"
 }

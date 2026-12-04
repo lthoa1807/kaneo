@@ -133,3 +133,19 @@ Report: execution/p07.md · diff: review/p07-diff.md · code review: review/p07-
 - [x] **APPROVE P7** | by: HOALT | date: 2026-12-03 | via: chat | quote: "approvals.md → P7" <!-- gate:P7.review.2.approve -->
 - [ ] **REQUEST CHANGES on P7** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P7.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P7** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-03 | via: chat | quote: "approvals.md → P7" <!-- gate:P7.review.2.commit -->
+
+## P8 · Integration leftovers · authorization (attempt 1)
+Scope: apps/api/src/project/index.ts, tests/api-integration/session-lock-budget.test.ts
+- [x] **AUTHORIZE the agent to start P8** | by: HOALT | date: 2026-12-04 | via: chat | quote: "duyệt P8" <!-- gate:P8.authorize.1 -->
+
+## P8 · Integration leftovers · review round 1
+Report: execution/p08.md · diff: review/p08-diff.md · code review: review/p08-review.md
+- [ ] **APPROVE P8** | by: ________ | date: ____-__-__ <!-- gate:P8.review.1.approve -->
+- [ ] **REQUEST CHANGES on P8** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P8.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P8** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P8.review.1.commit -->
+
+## P8 · Integration leftovers · review round 2
+Report: execution/p08.md · diff: review/p08-diff.md · code review: review/p08-review.md
+- [x] **APPROVE P8** | by: HOALT | date: 2026-12-04 | via: chat | quote: "approve P8 round 2" <!-- gate:P8.review.2.approve -->
+- [ ] **REQUEST CHANGES on P8** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P8.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P8** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-04 | via: chat | quote: "approve P8 round 2" <!-- gate:P8.review.2.commit -->
