@@ -589,10 +589,29 @@
 			"base_sha": "75028b91702f6c2a283d9c37e70692d3f2685ed7",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
+			"commit": "4532ef2d7e5c3093b866ae26817cba11c960eb9f",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P9",
+			"name": "Board payload and realtime",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P8"],
+			"scope": [
+				"apps/api/src/task/controllers/get-tasks.ts",
+				"apps/api/src/ws/index.ts"
+			],
+			"starts": 1,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "4532ef2d7e5c3093b866ae26817cba11c960eb9f",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
 			"commit": null,
 			"blocked_reason": null,
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-04T01:20:49.428Z"
+	"updated_at": "2026-12-04T01:39:43.388Z"
 }

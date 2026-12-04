@@ -149,3 +149,19 @@ Report: execution/p08.md · diff: review/p08-diff.md · code review: review/p08-
 - [x] **APPROVE P8** | by: HOALT | date: 2026-12-04 | via: chat | quote: "approve P8 round 2" <!-- gate:P8.review.2.approve -->
 - [ ] **REQUEST CHANGES on P8** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P8.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P8** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-04 | via: chat | quote: "approve P8 round 2" <!-- gate:P8.review.2.commit -->
+
+## P9 · Board payload and realtime · authorization (attempt 1)
+Scope: apps/api/src/task/controllers/get-tasks.ts, apps/api/src/ws/index.ts
+- [x] **AUTHORIZE the agent to start P9** | by: HOALT | date: 2026-12-04 | via: chat | quote: "duyệt P9" <!-- gate:P9.authorize.1 -->
+
+## P9 · Board payload and realtime · review round 1
+Report: execution/p09.md · diff: review/p09-diff.md · code review: review/p09-review.md
+- [ ] **APPROVE P9** | by: ________ | date: ____-__-__ <!-- gate:P9.review.1.approve -->
+- [ ] **REQUEST CHANGES on P9** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P9.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P9** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P9.review.1.commit -->
+
+## P9 · Board payload and realtime · review round 2
+Report: execution/p09.md · diff: review/p09-diff.md · code review: review/p09-review.md
+- [x] **APPROVE P9** | by: HOALT | date: 2026-12-04 <!-- gate:P9.review.2.approve -->
+- [ ] **REQUEST CHANGES on P9** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P9.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P9** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-04 <!-- gate:P9.review.2.commit -->
