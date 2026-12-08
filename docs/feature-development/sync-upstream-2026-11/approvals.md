@@ -18,7 +18,7 @@ Review: implementation-plan.md (review sheet: review/gate-G3.md)
 
 ## G4 · Final acceptance
 Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
-- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+- [x] **APPROVE G4** | by: HOALT | date: 2026-12-08 | via: chat | quote: "approve G4" <!-- gate:G4 -->
 
 ## P1 · Artifacts and DB dossier · blocked (Người dùng sửa cách verify: repo origin có CI fork riêng (fork-ci.yml: jobs 'check' + 'integration'), không dùng ci.yml/ci-result của upstream như spec v2 và plan v1 giả định)
 - [x] **UNBLOCK P1** (the problem is resolved; put instructions in notes) | by: HOALT | date: 2026-12-03 | via: plannotator | quote: "ok" | notes: ________ <!-- gate:P1.unblock.1 -->
