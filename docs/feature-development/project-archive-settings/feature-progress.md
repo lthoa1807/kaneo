@@ -2,8 +2,8 @@
 
 Feature: project-archive-settings
 Profile: light
-Overall Status: IN_PROGRESS
-Stage: S5
+Overall Status: COMPLETED
+Stage: S7
 Branch: main
 
 ## Gates (from approvals.md)
@@ -12,9 +12,9 @@ Branch: main
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Replay upstream archive PR with local resolutions | REVIEW_REQUIRED | - |
+| P1 | Replay upstream archive PR with local resolutions | APPROVED | 0753d3975869c690f7825095b497182d89c740d9 |
 
 ## Waiting for you (edit docs/feature-development/project-archive-settings/approvals.md)
-- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
+- (nothing)
 
-Updated: 2026-12-08T21:51:51.835Z
+Updated: 2026-12-08T22:34:19.268Z
