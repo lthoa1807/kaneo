@@ -18,8 +18,8 @@ vi.mock("@/hooks/queries/workspace/use-active-workspace", () => ({
   default: () => ({ data: { id: "workspace-1" } }),
 }));
 
-vi.mock("@/hooks/queries/workspace-users/use-active-workspace-user", () => ({
-  useGetActiveWorkspaceUser: () => ({ data: { role: "member" } }),
+vi.mock("@/hooks/queries/workspace/use-get-workspace-membership", () => ({
+  default: () => ({ data: { role: "member" } }),
 }));
 
 vi.mock("@/lib/auth-client", () => ({
