@@ -174,6 +174,39 @@ describe("user WebSocket lifecycle", () => {
     expect(navigate).toHaveBeenCalledWith({ to: "/dashboard" });
   });
 
+  it("refetches a workspace's plugins when another member changes them", () => {
+    renderHook(useUserWebSocket);
+    act(() =>
+      TestSocket.instances[0].onmessage?.({
+        data: JSON.stringify({
+          type: "WORKSPACE_PLUGIN_UPDATED",
+          workspaceId: "workspace",
+          pluginId: "progress",
+          enabled: false,
+        }),
+      }),
+    );
+    expect(client.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: ["plugins", "workspace"],
+    });
+  });
+
+  it("refetches plugins after reconnecting, since updates sent while offline are lost", () => {
+    renderHook(useUserWebSocket);
+    const first = TestSocket.instances[0];
+    act(() => first.open());
+    expect(client.invalidateQueries).not.toHaveBeenCalled();
+    act(() => {
+      first.onclose?.();
+      vi.runOnlyPendingTimers();
+    });
+    const second = TestSocket.instances[1];
+    act(() => second.open());
+    expect(client.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: ["plugins"],
+    });
+  });
+
   it("ignores events from an old account without stopping the new account's keepalive", () => {
     const { rerender, unmount } = renderHook(useUserWebSocket);
     const old = TestSocket.instances[0];
@@ -353,38 +386,6 @@ describe("user WebSocket lifecycle", () => {
     expect(auth.notify).toHaveBeenCalledWith("$listOrg");
     expect(auth.notify).toHaveBeenCalledWith("$activeOrgSignal");
     expect(auth.notify).toHaveBeenCalledWith("$sessionSignal");
-  });
-
-  it("refreshes project fields and table values after a field change", () => {
-    renderHook(useUserWebSocket);
-    act(() =>
-      TestSocket.instances[0].onmessage?.({
-        data: JSON.stringify({
-          type: "PROJECT_FIELD_DEFINITIONS_CHANGED",
-          workspaceId: "workspace",
-        }),
-      }),
-    );
-    for (const queryKey of [
-      ["project-fields", "workspace"],
-      ["project-field-table", "workspace"],
-      ["project-field-values"],
-    ])
-      expect(client.invalidateQueries).toHaveBeenCalledWith({ queryKey });
-    client.invalidateQueries.mockClear();
-    act(() =>
-      TestSocket.instances[0].onmessage?.({
-        data: JSON.stringify({
-          type: "PROJECT_FIELD_VALUES_CHANGED",
-          workspaceId: "workspace",
-        }),
-      }),
-    );
-    for (const queryKey of [
-      ["project-field-values"],
-      ["project-field-table", "workspace"],
-    ])
-      expect(client.invalidateQueries).toHaveBeenCalledWith({ queryKey });
   });
 
   it("refreshes project lists in every tab after a project access change", () => {

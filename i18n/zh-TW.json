@@ -164,6 +164,13 @@
 				"apply": "套用連結",
 				"remove": "移除連結"
 			}
+		},
+		"plugins": {
+			"commandFailed": "外掛程式指令執行失敗",
+			"failedToLoad": "此外掛程式載入失敗",
+			"openTaskFailed": "無法開啟任務",
+			"unavailable": "此外掛程式檢視無法使用",
+			"layoutPageTitle": "{{name}} / {{view}}"
 		}
 	},
 	"auth": {
@@ -1061,7 +1068,9 @@
 			"validation": {
 				"nameRequired": "請輸入角色名稱",
 				"nameExists": "已有同名的角色",
-				"permissionRequired": "至少需要選擇一項權限"
+				"permissionRequired": "至少需要選擇一項權限",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "角色已建立",
@@ -1212,7 +1221,8 @@
 			"connect": "連接",
 			"configure": "設定",
 			"done": "完成",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "專案可見度",
@@ -1441,7 +1451,9 @@
 			"validation": {
 				"botTokenInvalid": "請輸入有效的 Telegram 機器人 Token",
 				"chatIdRequired": "必須提供聊天 ID",
-				"threadIdInvalid": "請輸入有效的主題 ID"
+				"threadIdInvalid": "請輸入有效的主題 ID",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server"
 			},
 			"toast": {
 				"saved": "Telegram 整合已儲存",
@@ -1464,7 +1476,10 @@
 			"chatLabelPlaceholder": "工程團隊動態",
 			"connect": "連線 Telegram",
 			"botTokenSavedPlaceholder": "已儲存。貼上新的 Token 即可取代。",
-			"loadError": "無法載入 Telegram 設定。"
+			"loadError": "無法載入 Telegram 設定。",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org."
 		},
 		"repositoryBrowser": {
 			"title": "選擇 Repo",
@@ -1515,7 +1530,8 @@
 				"pr_opened": "PR 已開啟",
 				"pr_merged": "PR 已合併",
 				"issue_opened": "Issue 已開啟",
-				"issue_closed": "Issue 已關閉"
+				"issue_closed": "Issue 已關閉",
+				"issue_reopened": "Issue 已重新開啟"
 			},
 			"connectMore": "在<link>整合</link>中連接 {{providers}}，也能為它們設定自動化。",
 			"dontMove": "不移動",
@@ -2507,7 +2523,8 @@
 				"webhookCreated": "Created webhook",
 				"webhookDeleted": "Deleted webhook",
 				"webhookSecretRotated": "Rotated webhook secret",
-				"webhookUpdated": "Updated webhook"
+				"webhookUpdated": "Updated webhook",
+				"pluginDataPurged": "已清除外掛程式資料"
 			},
 			"categories": {
 				"all": "All actions",
@@ -2883,6 +2900,80 @@
 			"updateError": "Could not save the field",
 			"updateSuccess": "Project field saved",
 			"usageUnavailable": "Could not check where this field is used."
+		},
+		"workspacePlugins": {
+			"builtIn": "內建",
+			"empty": {
+				"description": "外掛程式由執行個體管理員在 kaneo.config.ts 中新增。外掛程式安裝後會顯示在這裡，供工作區管理員啟用。",
+				"link": "瞭解外掛程式",
+				"title": "未安裝任何外掛程式"
+			},
+			"enable": "啟用 {{name}}",
+			"form": {
+				"none": "無",
+				"save": "儲存設定",
+				"secretCancel": "取消",
+				"secretClear": "清除",
+				"secretConfigured": "已設定",
+				"secretPlaceholder": "輸入新值",
+				"secretReplace": "取代",
+				"secretUndo": "復原",
+				"secretWillClear": "儲存後將清除",
+				"selectPlaceholder": "選擇一個選項"
+			},
+			"loadError": "無法載入外掛程式，請重新整理頁面後再試一次。",
+			"pageTitle": "外掛程式設定",
+			"status": {
+				"failed": "載入失敗",
+				"loaded": "運作中",
+				"loading": "載入中"
+			},
+			"subtitle": "選擇此工作區要使用哪些已安裝的外掛程式，並進行設定。",
+			"title": "外掛程式",
+			"toast": {
+				"disabled": "已停用 {{name}}",
+				"enabled": "已啟用 {{name}}",
+				"invalid": "部分設定需要處理",
+				"saved": "外掛程式設定已儲存",
+				"updateError": "無法更新外掛程式"
+			}
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -2905,7 +2996,8 @@
 				"navigate": "移動",
 				"open": "開啟",
 				"close": "關閉"
-			}
+			},
+			"plugins": "外掛程式"
 		},
 		"sidebar": {
 			"projects": "專案",
@@ -3650,7 +3742,9 @@
 			"loadError": "載入任務失敗。",
 			"dayTasksAriaLabel": "查看 {{date}} 的所有任務",
 			"taskAriaLabel": "{{title}}，{{range}}：開啟任務",
-			"noTasksThisMonth": "本月沒有排程"
+			"noTasksThisMonth": "本月沒有排程",
+			"wrapTaskTitles": "Wrap task titles",
+			"showAllTasks": "Show all tasks per day"
 		},
 		"gantt": {
 			"searchPlaceholder": "搜尋已排程的任務…",
@@ -5108,7 +5202,8 @@
 				"synced": "已同步",
 				"title": "連結",
 				"titleLabel": "標題",
-				"url": "URL"
+				"url": "URL",
+				"openFailed": "Couldn’t open this link."
 			},
 			"menu": {
 				"delete": "刪除任務",

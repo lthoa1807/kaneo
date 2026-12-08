@@ -2,6 +2,7 @@ import { HTTPException } from "hono/http-exception";
 import { subscribeToEvent } from "../events";
 import {
   apiRouter,
+  type BaseVariables,
   createRoute,
   errorResponse,
   jsonResponse,
@@ -184,7 +185,7 @@ const deleteCommentRoute = createRoute({
   },
 });
 
-const activity = apiRouter()
+const activity = apiRouter<BaseVariables & { workspaceId: string }>()
   .openapi(getWorkspaceActivitiesRoute, async (c) =>
     c.json(
       await getWorkspaceActivities(
@@ -218,7 +219,12 @@ const activity = apiRouter()
   })
   .openapi(createCommentRoute, async (c) => {
     const { taskId, comment } = c.req.valid("json");
-    return c.json(await createComment(taskId, c.get("userId"), comment), 200);
+    return c.json(
+      await createComment(taskId, c.get("userId"), comment, {
+        workspaceId: c.get("workspaceId"),
+      }),
+      200,
+    );
   })
   .openapi(updateCommentRoute, async (c) => {
     const { activityId, comment } = c.req.valid("json");
@@ -286,10 +292,18 @@ subscribeToEvent<{
   assigneeId?: string;
   type: string;
 }>("task.status_changed", async (data) => {
-  await createActivity(data.taskId, data.type, data.userId, null, {
-    oldStatus: data.oldStatus,
-    newStatus: data.newStatus,
-  });
+  // shortcut: upstream emits this event without `type` and its own subscriber would insert
+  // null; default it here instead of diverging the event contract. Drop when upstream fixes.
+  await createActivity(
+    data.taskId,
+    data.type ?? "status_changed",
+    data.userId,
+    null,
+    {
+      oldStatus: data.oldStatus,
+      newStatus: data.newStatus,
+    },
+  );
 });
 
 subscribeToEvent<{

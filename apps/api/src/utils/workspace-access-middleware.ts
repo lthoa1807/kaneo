@@ -8,14 +8,16 @@ import { validateWorkspaceAccess } from "./validate-workspace-access";
 type LookupResource =
   | "project"
   | "task"
-  | "intakeRequest"
   | "label"
+  | "labelDeletion"
   | "timeEntry"
   | "activity"
   | "comment"
   | "column"
   | "workflowRule"
   | "customField"
+  // Fork: intake portal + project custom fields.
+  | "intakeRequest"
   | "projectField";
 
 type WorkspaceIdSource =
@@ -26,6 +28,7 @@ type WorkspaceIdSource =
       type: "lookup";
       resource: LookupResource;
       idKey: string;
+      projectParam?: string;
     }
   | {
       type: "lookupMany";
@@ -41,6 +44,7 @@ const RESOURCE_NOT_FOUND: Record<LookupResource, string> = {
   task: "Task not found",
   intakeRequest: "Intake request not found",
   label: "Label not found",
+  labelDeletion: "Label not found",
   timeEntry: "Time entry not found",
   activity: "Activity not found",
   comment: "Comment not found",
@@ -101,7 +105,11 @@ export function workspaceAccessMiddleware(
         if (id) {
           notFoundMessage = RESOURCE_NOT_FOUND[source.resource];
           const scope = await lookupScope(source.resource, id);
-          if (!scope) {
+          if (
+            !scope ||
+            (source.projectParam !== undefined &&
+              scope.projectId !== c.req.param(source.projectParam))
+          ) {
             throw new HTTPException(404, { message: notFoundMessage });
           }
           workspaceId = scope.workspaceId;
@@ -202,22 +210,6 @@ async function lookupScope(
       return task ?? null;
     }
 
-    case "intakeRequest": {
-      const [row] = await db
-        .select({
-          workspaceId: schema.projectTable.workspaceId,
-          projectId: schema.intakeRequestTable.projectId,
-        })
-        .from(schema.intakeRequestTable)
-        .innerJoin(
-          schema.projectTable,
-          eq(schema.intakeRequestTable.projectId, schema.projectTable.id),
-        )
-        .where(eq(schema.intakeRequestTable.id, id))
-        .limit(1);
-      return row ?? null;
-    }
-
     case "label": {
       const [label] = await db
         .select({
@@ -244,6 +236,39 @@ async function lookupScope(
         workspaceId: label.workspaceId,
         projectId: label.taskProjectId ?? null,
       };
+    }
+
+    case "labelDeletion": {
+      const label = await lookupScope("label", id);
+      if (label) return label;
+      const [pending] = await db
+        .select({
+          workspaceId: schema.labelDeletionTable.workspaceId,
+          taskWorkspaceId: schema.projectTable.workspaceId,
+          projectId: schema.projectTable.id,
+        })
+        .from(schema.labelDeletionTable)
+        .innerJoin(
+          schema.taskTable,
+          eq(schema.labelDeletionTable.taskId, schema.taskTable.id),
+        )
+        .innerJoin(
+          schema.projectTable,
+          eq(schema.taskTable.projectId, schema.projectTable.id),
+        )
+        .where(
+          and(
+            eq(schema.labelDeletionTable.id, id),
+            eq(schema.labelDeletionTable.deletionId, id),
+          ),
+        )
+        .limit(1);
+      if (
+        !pending?.workspaceId ||
+        pending.workspaceId !== pending.taskWorkspaceId
+      )
+        return null;
+      return { workspaceId: pending.workspaceId, projectId: pending.projectId };
     }
 
     case "timeEntry": {
@@ -286,6 +311,23 @@ async function lookupScope(
       return activity ?? null;
     }
 
+    case "intakeRequest": {
+      // Intake requests are project-scoped: the project carries the workspace.
+      const [request] = await db
+        .select({
+          workspaceId: schema.projectTable.workspaceId,
+          projectId: schema.projectTable.id,
+        })
+        .from(schema.intakeRequestTable)
+        .innerJoin(
+          schema.projectTable,
+          eq(schema.intakeRequestTable.projectId, schema.projectTable.id),
+        )
+        .where(eq(schema.intakeRequestTable.id, id))
+        .limit(1);
+      return request ?? null;
+    }
+
     case "comment": {
       const [comment] = await db
         .select({
@@ -309,6 +351,17 @@ async function lookupScope(
         )
         .limit(1);
       return comment ?? null;
+    }
+
+    case "projectField": {
+      const [field] = await db
+        .select({
+          workspaceId: schema.workspaceCustomFieldDefinitionTable.workspaceId,
+        })
+        .from(schema.workspaceCustomFieldDefinitionTable)
+        .where(eq(schema.workspaceCustomFieldDefinitionTable.id, id))
+        .limit(1);
+      return field ? { workspaceId: field.workspaceId, projectId: null } : null;
     }
 
     case "column": {
@@ -362,19 +415,12 @@ async function lookupScope(
       return field ?? null;
     }
 
-    case "projectField": {
-      const [field] = await db
-        .select({
-          workspaceId: schema.workspaceCustomFieldDefinitionTable.workspaceId,
-        })
-        .from(schema.workspaceCustomFieldDefinitionTable)
-        .where(eq(schema.workspaceCustomFieldDefinitionTable.id, id))
-        .limit(1);
-      return field ? { workspaceId: field.workspaceId, projectId: null } : null;
+    default: {
+      // Adding a resource to LookupResource without a case here must fail the
+      // build: a silent null turns into a 404 for every route using it.
+      const exhaustive: never = resource;
+      return exhaustive;
     }
-
-    default:
-      return null;
   }
 }
 
@@ -401,14 +447,6 @@ export const workspaceAccess = {
       ],
     }),
 
-  fromIntakeRequest: (idKey = "requestId") =>
-    workspaceAccessMiddleware({
-      sources: [
-        { type: "lookup", resource: "intakeRequest", idKey },
-        { type: "query", key: "workspaceId" },
-      ],
-    }),
-
   fromTaskId: (idKey = "taskId") =>
     workspaceAccessMiddleware({
       sources: [
@@ -428,6 +466,25 @@ export const workspaceAccess = {
         { type: "lookup", resource: "label", idKey },
         { type: "query", key: "workspaceId" },
       ],
+    }),
+
+  fromLabelDeletion: (idKey = "id") =>
+    workspaceAccessMiddleware({
+      sources: [{ type: "lookup", resource: "labelDeletion", idKey }],
+    }),
+
+  // Fork: intake portal + project custom fields (upstream has no such routes).
+  fromIntakeRequest: (idKey = "requestId") =>
+    workspaceAccessMiddleware({
+      sources: [
+        { type: "lookup", resource: "intakeRequest", idKey },
+        { type: "query", key: "workspaceId" },
+      ],
+    }),
+
+  fromProjectField: (idKey = "id") =>
+    workspaceAccessMiddleware({
+      sources: [{ type: "lookup", resource: "projectField", idKey }],
     }),
 
   fromTimeEntry: (idKey = "id") =>
@@ -473,11 +530,6 @@ export const workspaceAccess = {
   fromCustomField: (idKey = "id") =>
     workspaceAccessMiddleware({
       sources: [{ type: "lookup", resource: "customField", idKey }],
-    }),
-
-  fromProjectField: (idKey = "id") =>
-    workspaceAccessMiddleware({
-      sources: [{ type: "lookup", resource: "projectField", idKey }],
     }),
 
   fromProjectId: (idKey = "projectId") =>

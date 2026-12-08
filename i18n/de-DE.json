@@ -164,6 +164,13 @@
 				"apply": "Link übernehmen",
 				"remove": "Link entfernen"
 			}
+		},
+		"plugins": {
+			"commandFailed": "Der Plug-in-Befehl ist fehlgeschlagen",
+			"failedToLoad": "Dieses Plug-in konnte nicht geladen werden",
+			"openTaskFailed": "Die Aufgabe konnte nicht geöffnet werden",
+			"unavailable": "Diese Plug-in-Ansicht ist nicht verfügbar",
+			"layoutPageTitle": "{{name}} / {{view}}"
 		}
 	},
 	"auth": {
@@ -1140,7 +1147,8 @@
 			"connect": "Verbinden",
 			"configure": "Konfigurieren",
 			"done": "Fertig",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "Projektsichtbarkeit",
@@ -1351,7 +1359,9 @@
 			"validation": {
 				"botTokenInvalid": "Gib einen gültigen Telegram-Bot-Token ein",
 				"chatIdRequired": "Chat-ID ist erforderlich",
-				"threadIdInvalid": "Gib eine gültige Themen-ID ein"
+				"threadIdInvalid": "Gib eine gültige Themen-ID ein",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram-Integration erfolgreich gespeichert",
@@ -1374,7 +1384,10 @@
 			"chatLabelPlaceholder": "Entwicklungsupdates",
 			"connect": "Telegram verbinden",
 			"botTokenSavedPlaceholder": "Gespeichert. Füge einen neuen Token ein, um ihn zu ersetzen.",
-			"loadError": "Die Telegram-Einstellungen konnten nicht geladen werden."
+			"loadError": "Die Telegram-Einstellungen konnten nicht geladen werden.",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org"
 		},
 		"repositoryBrowser": {
 			"title": "Repository auswählen",
@@ -1425,7 +1438,8 @@
 				"pr_opened": "Pull Request geöffnet",
 				"pr_merged": "Pull Request gemergt",
 				"issue_opened": "Issue geöffnet",
-				"issue_closed": "Issue geschlossen"
+				"issue_closed": "Issue geschlossen",
+				"issue_reopened": "Issue wieder geöffnet"
 			},
 			"connectMore": "Verbinde {{providers}} unter <link>Integrationen</link>, um sie ebenfalls zu automatisieren.",
 			"dontMove": "Nicht verschieben",
@@ -1642,7 +1656,9 @@
 			"validation": {
 				"nameRequired": "Rollenname ist erforderlich",
 				"nameExists": "Eine Rolle mit diesem Namen existiert bereits",
-				"permissionRequired": "Mindestens eine Berechtigung muss ausgewählt werden"
+				"permissionRequired": "Mindestens eine Berechtigung muss ausgewählt werden",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "Rolle erstellt",
@@ -2549,7 +2565,8 @@
 				"webhookCreated": "Created webhook",
 				"webhookDeleted": "Deleted webhook",
 				"webhookSecretRotated": "Rotated webhook secret",
-				"webhookUpdated": "Updated webhook"
+				"webhookUpdated": "Updated webhook",
+				"pluginDataPurged": "Plug-in-Daten gelöscht"
 			},
 			"categories": {
 				"all": "All actions",
@@ -2932,6 +2949,80 @@
 			"updateError": "Could not save the field",
 			"updateSuccess": "Project field saved",
 			"usageUnavailable": "Could not check where this field is used."
+		},
+		"workspacePlugins": {
+			"empty": {
+				"description": "Plug-ins werden von der Instanzadministration in kaneo.config.ts hinzugefügt. Sobald ein Plug-in installiert ist, erscheint es hier und Workspace-Admins können es aktivieren.",
+				"link": "Mehr über Plug-ins erfahren",
+				"title": "Keine Plug-ins installiert"
+			},
+			"enable": "{{name}} aktivieren",
+			"form": {
+				"none": "Keine",
+				"save": "Einstellungen speichern",
+				"secretCancel": "Abbrechen",
+				"secretClear": "Löschen",
+				"secretConfigured": "Konfiguriert",
+				"secretPlaceholder": "Neuen Wert eingeben",
+				"secretReplace": "Ersetzen",
+				"secretUndo": "Rückgängig",
+				"secretWillClear": "Wird beim Speichern gelöscht",
+				"selectPlaceholder": "Option auswählen"
+			},
+			"loadError": "Plug-ins konnten nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+			"pageTitle": "Plug-in-Einstellungen",
+			"status": {
+				"failed": "Laden fehlgeschlagen",
+				"loaded": "Aktiv",
+				"loading": "Lädt"
+			},
+			"subtitle": "Wähle, welche installierten Plug-ins dieser Workspace nutzt, und konfiguriere sie.",
+			"title": "Plug-ins",
+			"toast": {
+				"disabled": "{{name}} deaktiviert",
+				"enabled": "{{name}} aktiviert",
+				"invalid": "Einige Einstellungen müssen geprüft werden",
+				"saved": "Plug-in-Einstellungen gespeichert",
+				"updateError": "Das Plug-in konnte nicht aktualisiert werden"
+			},
+			"builtIn": "Integriert"
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -2954,7 +3045,8 @@
 				"navigate": "Navigieren",
 				"open": "Öffnen",
 				"close": "Schließen"
-			}
+			},
+			"plugins": "Plug-ins"
 		},
 		"sidebar": {
 			"projects": "Projekte",
@@ -3846,7 +3938,9 @@
 			"title": "Kalender",
 			"today": "Heute",
 			"loadError": "Aufgaben konnten nicht geladen werden.",
-			"noTasksThisMonth": "Diesen Monat ist nichts geplant"
+			"noTasksThisMonth": "Diesen Monat ist nichts geplant",
+			"wrapTaskTitles": "Wrap task titles",
+			"showAllTasks": "Show all tasks per day"
 		},
 		"descriptionSearchLoading": "Vollständige Beschreibungen werden durchsucht…",
 		"descriptionSearchError": "Die Suche in Beschreibungen ist fehlgeschlagen. Ergebnisse sind möglicherweise unvollständig.",
@@ -4686,7 +4780,8 @@
 				"empty": "Keine Links",
 				"url": "URL",
 				"titleLabel": "Titel",
-				"optional": "Optional"
+				"optional": "Optional",
+				"openFailed": "Couldn’t open this link."
 			},
 			"time": {
 				"title": "Zeit",

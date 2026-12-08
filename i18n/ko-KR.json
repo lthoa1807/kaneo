@@ -164,6 +164,13 @@
 				"apply": "링크 적용",
 				"remove": "링크 제거"
 			}
+		},
+		"plugins": {
+			"commandFailed": "플러그인 명령이 실패했습니다",
+			"failedToLoad": "이 플러그인을 불러오지 못했습니다",
+			"openTaskFailed": "작업을 열 수 없습니다",
+			"unavailable": "이 플러그인 보기를 사용할 수 없습니다",
+			"layoutPageTitle": "{{name}} / {{view}}"
 		}
 	},
 	"auth": {
@@ -969,7 +976,8 @@
 			"connect": "연결",
 			"configure": "구성",
 			"done": "완료",
-			"turnedOffByAdmin": "Turned off by an administrator"
+			"turnedOffByAdmin": "Turned off by an administrator",
+			"tangledSectionSubtitle": "Link Tangled branches to tasks and automate task status."
 		},
 		"projectVisibility": {
 			"pageTitle": "프로젝트 공개 설정",
@@ -1180,7 +1188,9 @@
 			"validation": {
 				"botTokenInvalid": "유효한 Telegram 봇 토큰을 입력하세요",
 				"chatIdRequired": "채팅 ID는 필수입니다",
-				"threadIdInvalid": "유효한 토픽 ID를 입력하세요"
+				"threadIdInvalid": "유효한 토픽 ID를 입력하세요",
+				"botTokenRequiredForServer": "Enter the bot token again to use a different server",
+				"serverUrlInvalid": "Enter a valid server URL, for example https://tg.example.com"
 			},
 			"toast": {
 				"saved": "Telegram 연동이 저장되었습니다",
@@ -1203,7 +1213,10 @@
 			"chatLabelPlaceholder": "엔지니어링 업데이트",
 			"connect": "Telegram 연결",
 			"botTokenSavedPlaceholder": "저장되었습니다. 교체하려면 새 토큰을 붙여넣으세요.",
-			"loadError": "Telegram 설정을 불러오지 못했습니다."
+			"loadError": "Telegram 설정을 불러오지 못했습니다.",
+			"serverUrlHint": "Optional. Set this if you run your own Bot API server. Leave empty to use api.telegram.org.",
+			"serverUrlLabel": "Bot API server URL",
+			"serverUrlPlaceholder": "https://api.telegram.org"
 		},
 		"repositoryBrowser": {
 			"title": "저장소 선택",
@@ -1254,7 +1267,8 @@
 				"pr_opened": "풀 리퀘스트 열림",
 				"pr_merged": "풀 리퀘스트 병합됨",
 				"issue_opened": "이슈 열림",
-				"issue_closed": "이슈 닫힘"
+				"issue_closed": "이슈 닫힘",
+				"issue_reopened": "이슈 다시 열림"
 			},
 			"connectMore": "<link>연동</link>에서 {{providers}}을(를) 연결하면 함께 자동화할 수 있습니다.",
 			"dontMove": "이동 안 함",
@@ -1470,7 +1484,9 @@
 			"validation": {
 				"nameRequired": "역할 이름은 필수입니다",
 				"nameExists": "같은 이름의 역할이 이미 있습니다",
-				"permissionRequired": "최소 한 개의 권한을 선택해야 합니다"
+				"permissionRequired": "최소 한 개의 권한을 선택해야 합니다",
+				"nameTooLong": "Role name must be 64 characters or fewer",
+				"noCommas": "Role name may not contain commas"
 			},
 			"toast": {
 				"created": "역할이 생성되었습니다",
@@ -2507,7 +2523,8 @@
 				"webhookCreated": "Created webhook",
 				"webhookDeleted": "Deleted webhook",
 				"webhookSecretRotated": "Rotated webhook secret",
-				"webhookUpdated": "Updated webhook"
+				"webhookUpdated": "Updated webhook",
+				"pluginDataPurged": "플러그인 데이터 삭제됨"
 			},
 			"categories": {
 				"all": "All actions",
@@ -2883,6 +2900,80 @@
 			"updateError": "Could not save the field",
 			"updateSuccess": "Project field saved",
 			"usageUnavailable": "Could not check where this field is used."
+		},
+		"workspacePlugins": {
+			"empty": {
+				"description": "플러그인은 인스턴스 관리자가 kaneo.config.ts에서 추가합니다. 플러그인이 설치되면 여기에 표시되며 워크스페이스 관리자가 활성화할 수 있습니다.",
+				"link": "플러그인 자세히 알아보기",
+				"title": "설치된 플러그인이 없습니다"
+			},
+			"enable": "{{name}} 활성화",
+			"form": {
+				"none": "없음",
+				"save": "설정 저장",
+				"secretCancel": "취소",
+				"secretClear": "지우기",
+				"secretConfigured": "구성됨",
+				"secretPlaceholder": "새 값 입력",
+				"secretReplace": "교체",
+				"secretUndo": "실행 취소",
+				"secretWillClear": "저장하면 지워집니다",
+				"selectPlaceholder": "옵션 선택"
+			},
+			"loadError": "플러그인을 불러올 수 없습니다. 페이지를 새로고침한 후 다시 시도하세요.",
+			"pageTitle": "플러그인 설정",
+			"status": {
+				"failed": "불러오기 실패",
+				"loaded": "활성",
+				"loading": "로딩 중"
+			},
+			"subtitle": "이 워크스페이스에서 사용할 설치된 플러그인을 선택하고 구성합니다.",
+			"title": "플러그인",
+			"toast": {
+				"disabled": "{{name}} 비활성화됨",
+				"enabled": "{{name}} 활성화됨",
+				"invalid": "확인이 필요한 설정이 있습니다",
+				"saved": "플러그인 설정이 저장되었습니다",
+				"updateError": "플러그인을 업데이트하지 못했습니다"
+			},
+			"builtIn": "기본 제공"
+		},
+		"tangledIntegration": {
+			"active": "Enable this connection",
+			"baseUrl": "Tangled read API origin",
+			"branchPattern": "Branch naming pattern",
+			"connect": "Connect Tangled",
+			"disconnectDescription": "This removes the connection and its managed links. Manual links and tasks remain.",
+			"disconnectTitle": "Disconnect Tangled?",
+			"instructions": "Choose a spindle in Tangled, then create a signed webhook using the URL below. The Kaneo API must be publicly reachable without redirects. Pull request events are not linked automatically.",
+			"loadError": "Could not load the Tangled connection.",
+			"outcomeEmpty": "No Tangled deliveries have been processed yet.",
+			"outcomeError": "Could not load the latest delivery result.",
+			"outcomeLoading": "Loading the latest delivery result…",
+			"outcomes": {
+				"branchConflict": "The branch is linked to a different task. Review the existing link.",
+				"branchLinked": "A branch was linked to a task.",
+				"branchUnchanged": "The branch link is up to date.",
+				"branchUnmatched": "The branch name does not match this project's pattern.",
+				"prUnsupported": "Pull request events cannot be linked automatically yet.",
+				"repositoryChanged": "The repository identity changed. Verify and update the connection.",
+				"tagIgnored": "Tag updates are not linked to tasks.",
+				"taskNotFound": "No task matches the branch name.",
+				"upstreamFailed": "Could not read the current branch from Tangled. Check the read API and retry.",
+				"branchMissing": "The branch no longer exists. Scheduled reconciliation removes its link."
+			},
+			"removed": "Tangled connection removed",
+			"removeError": "Could not disconnect Tangled. Try again.",
+			"repositoryDid": "Repository DID",
+			"repositoryId": "Webhook repository identity (owner DID/name)",
+			"repositoryUrl": "Repository URL",
+			"retry": "Retry",
+			"saved": "Tangled connection saved",
+			"saveError": "Could not save the Tangled connection. Check the repository identity and read API, then retry.",
+			"secret": "Webhook secret",
+			"secretHint": "Leave the secret blank to keep the current secret. Use the same secret in Tangled.",
+			"webhookUrl": "Webhook URL",
+			"repositoryDidHint": "Disconnect and reconnect Tangled to change the repository DID."
 		}
 	},
 	"navigation": {
@@ -2905,7 +2996,8 @@
 				"navigate": "이동",
 				"open": "열기",
 				"close": "닫기"
-			}
+			},
+			"plugins": "플러그인"
 		},
 		"sidebar": {
 			"projects": "프로젝트",
@@ -3650,7 +3742,9 @@
 			"loadError": "작업을 불러오지 못했습니다.",
 			"dayTasksAriaLabel": "{{date}}의 모든 작업 보기",
 			"taskAriaLabel": "{{title}}, {{range}}: 작업 열기",
-			"noTasksThisMonth": "이번 달 예정된 항목이 없습니다"
+			"noTasksThisMonth": "이번 달 예정된 항목이 없습니다",
+			"wrapTaskTitles": "Wrap task titles",
+			"showAllTasks": "Show all tasks per day"
 		},
 		"gantt": {
 			"searchPlaceholder": "예약된 티켓 검색...",
@@ -5108,7 +5202,8 @@
 				"synced": "동기화됨",
 				"title": "링크",
 				"titleLabel": "제목",
-				"url": "URL"
+				"url": "URL",
+				"openFailed": "Couldn’t open this link."
 			},
 			"menu": {
 				"delete": "작업 삭제",

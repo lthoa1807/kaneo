@@ -4,6 +4,7 @@ import { HttpError } from "@/lib/http-error";
 export type TelegramIntegration = {
   id: string;
   projectId: string;
+  serverUrl: string | null;
   chatId: string;
   threadId: number | null;
   chatLabel: string | null;
@@ -16,7 +17,6 @@ export type TelegramIntegration = {
     taskTitleChanged: boolean;
     taskDescriptionChanged: boolean;
     taskCommentCreated: boolean;
-    intakeRequestCreated?: boolean;
   };
   isActive: boolean | null;
   createdAt: string;
