@@ -3,7 +3,7 @@
 Feature: sync-upstream-2026-11
 Profile: standard
 Overall Status: IN_PROGRESS
-Stage: S5
+Stage: S6
 Branch: sync/upstream-2026-11
 
 ## Gates (from approvals.md)
@@ -22,9 +22,9 @@ Branch: sync/upstream-2026-11
 | P6 | CI fixes | APPROVED | 2a900dae5b51fda01e82ee6c1166ff5145173127 |
 | P7 | Post-merge harden | APPROVED | 75028b91702f6c2a283d9c37e70692d3f2685ed7 |
 | P8 | Integration leftovers | APPROVED | 4532ef2d7e5c3093b866ae26817cba11c960eb9f |
-| P9 | Board payload and realtime | REVIEW_REQUIRED | - |
+| P9 | Board payload and realtime | APPROVED | da518ce561d851c803839359512ae8357aba65fc |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-11/approvals.md)
-- P9 review: tick "P9.review.2.approve" or "P9.review.2.changes" (diff: review/p09-diff.md)
+- (nothing)
 
-Updated: 2026-12-04T01:39:43.388Z
+Updated: 2026-12-04T01:46:52.433Z
