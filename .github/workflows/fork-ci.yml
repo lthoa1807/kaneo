@@ -36,6 +36,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Run web unit tests
+        run: pnpm --filter @kaneo/web test
       - name: Lint
         run: pnpm lint
       - name: Check locale files against en-US
