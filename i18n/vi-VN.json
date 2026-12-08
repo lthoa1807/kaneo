@@ -1193,7 +1193,15 @@
 				"yes": "Yes"
 			},
 			"acceptIntake": "Accept guest requests",
-			"acceptIntakeHint": "Guests with access to this project can submit requests. Turning it off keeps the requests already made."
+			"acceptIntakeHint": "Guests with access to this project can submit requests. Turning it off keeps the requests already made.",
+			"archiveModalConfirm": "Lưu trữ dự án",
+			"archiveModalDescription": "{{name}} sẽ biến mất khỏi danh sách dự án. Các công việc vẫn được giữ lại.",
+			"archiveModalTitle": "Lưu trữ dự án?",
+			"archiveProject": "Lưu trữ dự án",
+			"archiveProjectDescription": "Ẩn {{name}} khỏi danh sách dự án. Các công việc vẫn được giữ lại.",
+			"archiving": "Đang lưu trữ...",
+			"toastArchived": "Đã lưu trữ dự án",
+			"toastArchiveError": "Không thể lưu trữ dự án"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Tích hợp",

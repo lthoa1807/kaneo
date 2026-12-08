@@ -2,6 +2,7 @@ import * as v from "valibot";
 
 const projectMessageFields = {
   projectId: v.string(),
+  workspaceId: v.optional(v.string()),
   taskId: v.optional(v.string()),
   sourceTaskId: v.optional(v.string()),
   targetTaskId: v.optional(v.string()),
@@ -23,6 +24,7 @@ export const projectMessageSchema = v.union([
       "TASK_MOVED",
       "TASK_RELATION_UPDATED",
       "TASK_UPDATED",
+      "WORKSPACE_PROJECTS_CHANGED",
     ]),
   }),
   v.object({

@@ -1,0 +1,96 @@
+{
+	"schema": "ocr-delegation-review/1",
+	"target": "P1 replay of usekaneo/kaneo#2162 (31f6b381b, 3e842baf8, c95f9dc3e) on fork main b97e46b86",
+	"mode": "delegation",
+	"ocr": {
+		"version": "1.14.9",
+		"note": "ocr delegate preview + ocr delegate rule (no LLM endpoint configured; delegation is the repository rule). The emitted rule is one default group; its five sections were applied by the host agent."
+	},
+	"rule_groups": [
+		"default: correctness, security, performance, maintainability, test coverage"
+	],
+	"scope_reviewed": [
+		"apps/api/src/project/index.ts",
+		"apps/api/src/ws/index.ts",
+		"apps/api/src/ws/project-message-schema.ts",
+		"apps/api/src/ws/project-read-access.ts",
+		"apps/api/src/ws/project-read-permissions.ts",
+		"apps/web/src/components/settings/project-general/project-danger-zone.tsx",
+		"apps/web/src/components/settings/project-general/project-danger-zone.test.tsx",
+		"apps/web/src/components/settings/project-general/project-general-page.tsx",
+		"apps/web/src/fetchers/project/archive-project.ts",
+		"apps/web/src/hooks/mutations/project/use-archive-project.ts",
+		"apps/web/src/hooks/mutations/project/use-archive-project.test.tsx",
+		"apps/web/src/hooks/use-user-websocket.ts",
+		"apps/web/src/hooks/use-user-websocket-lifecycle.test.tsx",
+		"tests/api-integration/project-archive.test.ts"
+	],
+	"findings": [
+		{
+			"id": "M1",
+			"severity": "medium",
+			"area": "api/ws",
+			"file": "apps/api/src/ws/project-message-schema.ts",
+			"finding": "projectMessageSchema is a closed valibot picklist; an API instance still running the old build during a rolling deploy rejects WORKSPACE_PROJECTS_CHANGED from Redis and its local sockets never refresh.",
+			"case": "Two instances share Redis, one upgraded: archive on the new instance is published, the old instance fails validation and its connected tabs stay stale until reload.",
+			"verdict": "Confirmed",
+			"origin": "introduced by this change",
+			"disposition": "accepted; single-instance self-hosting is the default and the event is only a refresh hint (a reload shows the correct list)."
+		},
+		{
+			"id": "M2",
+			"severity": "medium",
+			"area": "api/ws",
+			"file": "apps/api/src/ws/index.ts:805-843",
+			"finding": "refreshWorkspaceProjects() scans every user socket in the instance and recomputes membership, project access and role permissions with a fresh authorizationBatch, so the access cache never hits on this path.",
+			"case": "Workspace with many open sockets: one extra membership + role + project-access query set per archive call.",
+			"verdict": "Confirmed",
+			"origin": "introduced by this change",
+			"disposition": "accepted; archive is a rare user action and the work is bounded by connected users, not by workspace size."
+		},
+		{
+			"id": "L1",
+			"severity": "low",
+			"area": "i18n",
+			"file": "i18n/es-ES.json (and 18 other locales)",
+			"finding": "The 8 new settings:projectGeneral.* keys were backfilled with English in every locale except vi-VN (translated by hand); upstream Spanish commit 7b6c2c30c was intentionally skipped.",
+			"case": "Spanish user sees the archive row and dialog in English while the rest of the settings page is Spanish.",
+			"verdict": "Intended",
+			"origin": "deliberate scope (approved plan)",
+			"disposition": "English fallback is the repository i18n policy for untranslated keys; es-ES wording can follow in a translation pass."
+		},
+		{
+			"id": "L2",
+			"severity": "low",
+			"area": "tests",
+			"file": "tests/api-integration/project-archive.test.ts",
+			"finding": "No case for an instance admin who is not a workspace member, although hasInstanceAdminRole is wired through both getProjectReadAccess and filterUsersWithProjectAccess.",
+			"case": "Instance admin opens the project list; archive from another tab should refresh it.",
+			"verdict": "Confirmed",
+			"origin": "introduced (test gap)",
+			"disposition": "coverage gap, not a defect; add an admin connection in a later test pass if the behavior regresses."
+		},
+		{
+			"id": "L3",
+			"severity": "low",
+			"area": "verification",
+			"file": "n/a",
+			"finding": "Web/API typecheck and the production build were not run on this WSL box (memory limit).",
+			"case": "A type error outside the focused test graph would only surface in CI.",
+			"verdict": "Confirmed",
+			"origin": "environment limitation, covered by the plan",
+			"disposition": "Fork CI covers typecheck, build, i18n:check, openapi:check and the 4 integration shards."
+		},
+		{
+			"id": "L4",
+			"severity": "low",
+			"area": "mobile",
+			"file": "apps/mobile/src/app/(app)/index.tsx:31-47",
+			"finding": "The mobile user-socket handler only reacts to NOTIFICATION_CREATED and the access events; it ignores WORKSPACE_PROJECTS_CHANGED, so mobile project lists do not refresh live after an archive.",
+			"case": "Archive on web while the mobile home/list is open: it updates on the next fetch, not immediately.",
+			"verdict": "Confirmed",
+			"origin": "deliberate scope (P1 scope excludes apps/mobile)",
+			"disposition": "not a defect for P1; one-line follow-up (invalidate on the new type) if mobile live refresh is wanted."
+		}
+	]
+}

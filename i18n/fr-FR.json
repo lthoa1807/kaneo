@@ -963,7 +963,15 @@
 				"yes": "Yes"
 			},
 			"acceptIntake": "Accept guest requests",
-			"acceptIntakeHint": "Guests with access to this project can submit requests. Turning it off keeps the requests already made."
+			"acceptIntakeHint": "Guests with access to this project can submit requests. Turning it off keeps the requests already made.",
+			"archiveModalConfirm": "Archive project",
+			"archiveModalDescription": "{{name}} disappears from the project list. Its tasks are kept.",
+			"archiveModalTitle": "Archive project?",
+			"archiveProject": "Archive project",
+			"archiveProjectDescription": "Hides {{name}} from the project list. Its tasks are kept.",
+			"archiving": "Archiving...",
+			"toastArchived": "Project archived",
+			"toastArchiveError": "Failed to archive project"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Intégrations",

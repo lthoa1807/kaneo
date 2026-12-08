@@ -1,0 +1,37 @@
+{
+	"feature": "project-archive-settings",
+	"profile": "light",
+	"branch": "main",
+	"user": "",
+	"approvers": [],
+	"required": ["G3"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "Replay upstream archive PR with local resolutions",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"apps/web/src/components/settings/project-general/**",
+				"apps/web/src/fetchers/project/**",
+				"apps/web/src/hooks/mutations/project/**",
+				"apps/web/src/hooks/use-user-websocket.ts",
+				"apps/web/src/hooks/use-user-websocket-lifecycle.test.tsx",
+				"apps/api/src/project/index.ts",
+				"apps/api/src/ws/**",
+				"tests/api-integration/project-archive.test.ts",
+				"i18n/**"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "b97e46b861d20930f93c7dc759c35ec9c81e84af",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "0753d3975869c690f7825095b497182d89c740d9",
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-12-08T22:34:19.268Z"
+}
