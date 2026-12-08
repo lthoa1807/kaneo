@@ -1,5 +1,12 @@
 # Requirement Specification: sync-upstream-2026-11
-Version: 1 | Status: DRAFT
+Version: 1 | Status: CLOSED (2026-12-08)
+
+- Branch `sync/upstream-2026-11` đã merge vào `main` qua PR #27, merge commit `525c82ea936c`.
+- G4 approved (2026-12-08). Fork CI 5/5 pass trên `6547c6e2`; e2e chạy thật trên UAT
+  (`uat-upstream-2026-11`, báo cáo `dogfood-output/uat-upstream-20261208/report.md`).
+- Còn lại ngoài phạm vi branch: deploy VPS theo
+  [`runbook-production-deploy.md`](./runbook-production-deploy.md) — phải lùi cursor
+  `drizzle.__drizzle_migrations` trước khi start image mới.
 
 ## 1. Goal and context
 

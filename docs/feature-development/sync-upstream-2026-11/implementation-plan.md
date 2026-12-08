@@ -1,5 +1,5 @@
 # Implementation Plan: sync-upstream-2026-11
-Version: 8 | Status: DRAFT
+Version: 8 | Status: CLOSED (2026-12-08) — P1–P9 executed, approved and merged via PR #27
 
 ## Technical solution overview
 
