@@ -963,7 +963,15 @@
 			"archiveProjectDescription": "Hides {{name}} from the project list. Its tasks are kept.",
 			"archiving": "Archiving...",
 			"toastArchived": "Project archived",
-			"toastArchiveError": "Failed to archive project"
+			"toastArchiveError": "Failed to archive project",
+			"restoreProject": "Restore project",
+			"restoreProjectDescription": "Returns {{name}} to the project list. Its tasks are kept.",
+			"restoreModalTitle": "Restore project?",
+			"restoreModalDescription": "{{name}} reappears in the project list. Its tasks are kept.",
+			"restoreModalConfirm": "Restore project",
+			"restoring": "Restoring...",
+			"toastRestored": "Project restored",
+			"toastRestoreError": "Failed to restore project"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Entegrasyonlar",
