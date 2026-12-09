@@ -13,10 +13,13 @@ import { Route } from "./projects";
 const m = vi.hoisted(() => ({
   search: {} as Record<string, unknown>,
   navigate: vi.fn(),
+  useGetProjects: vi.fn(),
+  sortableRow: vi.fn(),
   projects: [] as {
     id: string;
     name: string;
     icon: string;
+    archivedAt?: string | null;
     statistics: {
       totalTasks: number;
       completedTasks: number;
@@ -62,9 +65,7 @@ vi.mock("@dnd-kit/sortable", () => ({
   verticalListSortingStrategy: vi.fn(),
 }));
 vi.mock("@/components/project-list/sortable-project-row", () => ({
-  SortableProjectRow: ({ children }: { children?: ReactNode }) => (
-    <tr>{children}</tr>
-  ),
+  SortableProjectRow: m.sortableRow,
 }));
 vi.mock("@/components/project-table/project-fields-table", () => ({
   ProjectFieldsTable: () => <div>fields table</div>,
@@ -102,7 +103,7 @@ vi.mock("@/components/shared/modals/create-project-modal", () => ({
   default: () => null,
 }));
 vi.mock("@/hooks/queries/project/use-get-projects", () => ({
-  default: () => ({ data: m.projects, isLoading: false }),
+  default: m.useGetProjects,
 }));
 vi.mock("@/hooks/mutations/project/use-reorder-projects", () => ({
   default: () => vi.fn(),
@@ -131,6 +132,13 @@ beforeEach(() => {
   m.search = {};
   m.canCreate = true;
   m.projects = [];
+  m.useGetProjects.mockImplementation(() => ({
+    data: m.projects,
+    isLoading: false,
+  }));
+  m.sortableRow.mockImplementation(({ children }: { children?: ReactNode }) => (
+    <tr>{children}</tr>
+  ));
 });
 afterEach(() => {
   cleanup();
@@ -173,5 +181,113 @@ describe("projects route views", () => {
     ];
     render(<RouteComponent />);
     expect(screen.getByText("Alpha")).toBeTruthy();
+  });
+
+  it("defaults to excluding archived projects", () => {
+    render(<RouteComponent />);
+    expect(m.useGetProjects).toHaveBeenCalledWith(
+      expect.objectContaining({ includeArchived: false }),
+    );
+  });
+
+  it("passes includeArchived from the URL to the projects query", () => {
+    m.search = { includeArchived: true };
+    render(<RouteComponent />);
+    expect(m.useGetProjects).toHaveBeenCalledWith(
+      expect.objectContaining({ includeArchived: true }),
+    );
+  });
+
+  it("toggles includeArchived in the URL", () => {
+    render(<RouteComponent />);
+    fireEvent.click(screen.getByRole("checkbox"));
+    const updater = m.navigate.mock.calls[0]?.[0]?.search as (
+      previous: Record<string, unknown>,
+    ) => Record<string, unknown>;
+    expect(updater({})).toEqual({ includeArchived: true });
+  });
+
+  it("clears includeArchived when the toggle is switched off", () => {
+    m.search = { includeArchived: true };
+    render(<RouteComponent />);
+    fireEvent.click(screen.getByRole("checkbox"));
+    const updater = m.navigate.mock.calls[0]?.[0]?.search as (
+      previous: Record<string, unknown>,
+    ) => Record<string, unknown>;
+    expect(updater({ includeArchived: true })).toEqual({});
+  });
+
+  it("marks archived rows with the archived badge", () => {
+    m.projects = [
+      {
+        id: "active",
+        name: "Alpha",
+        icon: "Layout",
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+      {
+        id: "archived",
+        name: "Beta",
+        icon: "Layout",
+        archivedAt: "2026-12-01T00:00:00.000Z",
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+    ];
+    render(<RouteComponent />);
+    expect(screen.getByText("Alpha")).toBeTruthy();
+    expect(screen.getByText("workspace:projects.table.archived")).toBeTruthy();
+  });
+
+  it("disables reordering while archived rows are shown", () => {
+    m.search = { includeArchived: true };
+    m.projects = [
+      {
+        id: "project",
+        name: "Alpha",
+        icon: "Layout",
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+    ];
+    render(<RouteComponent />);
+    const rowProps = m.sortableRow.mock.calls[0]?.[0] as {
+      canReorder: boolean;
+    };
+    expect(rowProps.canReorder).toBe(false);
+  });
+
+  it("keeps reordering enabled for the active list", () => {
+    m.projects = [
+      {
+        id: "project",
+        name: "Alpha",
+        icon: "Layout",
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+    ];
+    render(<RouteComponent />);
+    const rowProps = m.sortableRow.mock.calls[0]?.[0] as {
+      canReorder: boolean;
+    };
+    expect(rowProps.canReorder).toBe(true);
   });
 });

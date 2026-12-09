@@ -1,0 +1,29 @@
+{
+	"feature": "include-archived-projects",
+	"profile": "light",
+	"branch": "main",
+	"user": "",
+	"approvers": [],
+	"required": ["G3"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "Overview include-archived toggle",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"apps/web/src/routes/_layout/_authenticated/dashboard/workspace/$workspaceId/projects*"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "14422e8ccec8ab790c6173d6a3531c7c46872782",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": null,
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-12-09T22:31:32.146Z"
+}

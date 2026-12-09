@@ -34,6 +34,7 @@ import PageTitle from "@/components/page-title";
 import CreateProjectModal from "@/components/shared/modals/create-project-modal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Empty,
   EmptyContent,
@@ -92,6 +93,7 @@ function RouteComponent() {
   const navigate = useNavigate();
   const { data: projects, isLoading } = useGetProjects({
     workspaceId,
+    includeArchived: Boolean(search.includeArchived),
     enabled: view === "overview",
   });
   const { data: projectFields } = useProjectFields(workspaceId);
@@ -132,6 +134,17 @@ function RouteComponent() {
       search: (previous: ProjectsSearch) => ({
         ...previous,
         view: next === "fields" ? "fields" : undefined,
+      }),
+      replace: true,
+    });
+  };
+
+  const toggleIncludeArchived = (checked: boolean) => {
+    void navigate({
+      to: ".",
+      search: (previous: ProjectsSearch) => ({
+        ...previous,
+        includeArchived: checked || undefined,
       }),
       replace: true,
     });
@@ -213,6 +226,17 @@ function RouteComponent() {
         fieldCount={projectFields?.length ?? 0}
         onChange={switchView}
       />
+      {view === "overview" ? (
+        <label className="flex items-center gap-2 px-1 text-sm">
+          <Checkbox
+            checked={search.includeArchived === true}
+            onCheckedChange={(checked) =>
+              toggleIncludeArchived(checked === true)
+            }
+          />
+          {t("workspace:projects.table.includeArchived")}
+        </label>
+      ) : null}
       {canCreate ? (
         <Button
           variant="outline"
@@ -401,13 +425,18 @@ function RouteComponent() {
                       <SortableProjectRow
                         key={project.id}
                         id={project.id}
-                        canReorder={canReorder}
+                        canReorder={canReorder && !search.includeArchived}
                         onClick={() => handleProjectClick(project.id)}
                       >
                         <TableCell className="py-3">
                           <div className="flex items-center gap-3">
                             <IconComponent className="w-5 h-5 text-muted-foreground" />
                             <span className="font-medium">{project.name}</span>
+                            {project.archivedAt ? (
+                              <Badge variant="secondary" size="sm">
+                                {t("workspace:projects.table.archived")}
+                              </Badge>
+                            ) : null}
                           </div>
                         </TableCell>
                         <TableCell className="py-3">
