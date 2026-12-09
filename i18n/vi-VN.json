@@ -1201,7 +1201,15 @@
 			"archiveProjectDescription": "Ẩn {{name}} khỏi danh sách dự án. Các công việc vẫn được giữ lại.",
 			"archiving": "Đang lưu trữ...",
 			"toastArchived": "Đã lưu trữ dự án",
-			"toastArchiveError": "Không thể lưu trữ dự án"
+			"toastArchiveError": "Không thể lưu trữ dự án",
+			"restoreProject": "Khôi phục dự án",
+			"restoreProjectDescription": "Đưa {{name}} trở lại danh sách dự án. Các công việc vẫn được giữ lại.",
+			"restoreModalTitle": "Khôi phục dự án?",
+			"restoreModalDescription": "{{name}} sẽ xuất hiện trở lại trong danh sách dự án. Các công việc vẫn được giữ lại.",
+			"restoreModalConfirm": "Khôi phục dự án",
+			"restoring": "Đang khôi phục...",
+			"toastRestored": "Đã khôi phục dự án",
+			"toastRestoreError": "Không thể khôi phục dự án"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Tích hợp",

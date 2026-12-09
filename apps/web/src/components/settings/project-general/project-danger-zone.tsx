@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { ArchiveIcon, Trash2Icon } from "lucide-react";
+import { ArchiveIcon, ArchiveRestoreIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "@/components/settings/confirm-dialog";
@@ -10,12 +10,14 @@ import { SettingsSection } from "@/components/settings/settings-section";
 import { Button } from "@/components/ui/button";
 import useArchiveProject from "@/hooks/mutations/project/use-archive-project";
 import useDeleteProject from "@/hooks/mutations/project/use-delete-project";
+import useUnarchiveProject from "@/hooks/mutations/project/use-unarchive-project";
 import { toast } from "@/lib/toast";
 import type { ProjectWithTasks } from "@/types/project";
 
 type ProjectDangerZoneProps = {
   project: ProjectWithTasks | undefined;
   isCurrentProject: boolean;
+  isArchived?: boolean;
   workspaceId: string | undefined;
   canArchive: boolean;
   canDelete: boolean;
@@ -24,6 +26,7 @@ type ProjectDangerZoneProps = {
 export function ProjectDangerZone({
   project,
   isCurrentProject,
+  isArchived = false,
   workspaceId,
   canArchive,
   canDelete,
@@ -33,9 +36,12 @@ export function ProjectDangerZone({
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [restoreOpen, setRestoreOpen] = useState(false);
   const { mutateAsync: deleteProject, isPending } = useDeleteProject();
   const { mutateAsync: archiveProject, isPending: isArchiving } =
     useArchiveProject();
+  const { mutateAsync: unarchiveProject, isPending: isRestoring } =
+    useUnarchiveProject();
   const name = project?.name ?? "";
 
   const leaveProject = async () => {
@@ -66,6 +72,24 @@ export function ProjectDangerZone({
     }
   };
 
+  const handleRestore = async () => {
+    if (!isCurrentProject || !project?.id) return;
+
+    try {
+      await unarchiveProject({ id: project.id });
+      toast.success(t("settings:projectGeneral.toastRestored"), {
+        icon: ArchiveRestoreIcon,
+      });
+      setRestoreOpen(false);
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : t("settings:projectGeneral.toastRestoreError"),
+      );
+    }
+  };
+
   const handleDelete = async () => {
     if (!isCurrentProject || !project?.id) return;
 
@@ -88,7 +112,29 @@ export function ProjectDangerZone({
   return (
     <SettingsSection title={t("settings:projectGeneral.dangerZone")}>
       <SettingsCard tone="danger">
-        {canArchive ? (
+        {canArchive && isArchived ? (
+          <SettingsRow
+            stack
+            title={t("settings:projectGeneral.restoreProject")}
+            description={t(
+              "settings:projectGeneral.restoreProjectDescription",
+              {
+                name,
+              },
+            )}
+          >
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!project || !isCurrentProject}
+              onClick={() => setRestoreOpen(true)}
+            >
+              {t("settings:projectGeneral.restoreProject")}
+            </Button>
+          </SettingsRow>
+        ) : null}
+        {canArchive && !isArchived ? (
           <SettingsRow
             stack
             title={t("settings:projectGeneral.archiveProject")}
@@ -141,6 +187,18 @@ export function ProjectDangerZone({
         pendingLabel={t("settings:projectGeneral.archiving")}
         pending={isArchiving}
         onConfirm={handleArchive}
+      />
+      <ConfirmDialog
+        open={restoreOpen}
+        onOpenChange={setRestoreOpen}
+        title={t("settings:projectGeneral.restoreModalTitle")}
+        description={t("settings:projectGeneral.restoreModalDescription", {
+          name,
+        })}
+        confirmLabel={t("settings:projectGeneral.restoreModalConfirm")}
+        pendingLabel={t("settings:projectGeneral.restoring")}
+        pending={isRestoring}
+        onConfirm={handleRestore}
       />
       {canDelete ? (
         <ConfirmDialog
