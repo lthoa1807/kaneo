@@ -19,6 +19,7 @@ import { ProjectDangerZone } from "./project-danger-zone";
 const m = vi.hoisted(() => ({
   deleteProject: vi.fn(),
   archiveProject: vi.fn(),
+  unarchiveProject: vi.fn(),
   navigate: vi.fn(),
   invalidate: vi.fn(),
   success: vi.fn(),
@@ -40,6 +41,9 @@ vi.mock("@/hooks/mutations/project/use-delete-project", () => ({
 vi.mock("@/hooks/mutations/project/use-archive-project", () => ({
   default: () => ({ mutateAsync: m.archiveProject, isPending: false }),
 }));
+vi.mock("@/hooks/mutations/project/use-unarchive-project", () => ({
+  default: () => ({ mutateAsync: m.unarchiveProject, isPending: false }),
+}));
 vi.mock("@/lib/toast", () => ({
   toast: { success: m.success, error: m.error },
 }));
@@ -53,6 +57,7 @@ describe("ProjectDangerZone", () => {
     vi.clearAllMocks();
     m.deleteProject.mockResolvedValue(undefined);
     m.archiveProject.mockResolvedValue(undefined);
+    m.unarchiveProject.mockResolvedValue(undefined);
     Object.defineProperty(Element.prototype, "getAnimations", {
       configurable: true,
       value: () => [],
@@ -190,5 +195,100 @@ describe("ProjectDangerZone", () => {
         name: "settings:projectGeneral.deleteProject",
       }),
     ).toBeNull();
+  });
+
+  it("does not offer restore while the project is active", () => {
+    render(
+      <ProjectDangerZone
+        project={project}
+        isCurrentProject
+        workspaceId="w1"
+        canArchive
+        canDelete={false}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", {
+        name: "settings:projectGeneral.archiveProject",
+      }),
+    ).toBeEnabled();
+    expect(
+      screen.queryByRole("button", {
+        name: "settings:projectGeneral.restoreProject",
+      }),
+    ).toBeNull();
+  });
+
+  it("asks before restoring an archived project and stays on the page", async () => {
+    render(
+      <ProjectDangerZone
+        project={project}
+        isArchived
+        isCurrentProject
+        workspaceId="w1"
+        canArchive
+        canDelete={false}
+      />,
+    );
+
+    expect(
+      screen.queryByRole("button", {
+        name: "settings:projectGeneral.archiveProject",
+      }),
+    ).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "settings:projectGeneral.restoreProject",
+      }),
+    );
+    expect(m.unarchiveProject).not.toHaveBeenCalled();
+
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "settings:projectGeneral.restoreModalConfirm",
+      }),
+    );
+
+    await waitFor(() =>
+      expect(m.unarchiveProject).toHaveBeenCalledWith({ id: "p1" }),
+    );
+    await waitFor(() => expect(m.success).toHaveBeenCalled());
+    expect(m.navigate).not.toHaveBeenCalled();
+  });
+
+  it("shows the api error and does not navigate when restoring is refused", async () => {
+    m.unarchiveProject.mockRejectedValue(
+      new Error("Another project in the workspace uses this key"),
+    );
+    render(
+      <ProjectDangerZone
+        project={project}
+        isArchived
+        isCurrentProject
+        workspaceId="w1"
+        canArchive
+        canDelete={false}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "settings:projectGeneral.restoreProject",
+      }),
+    );
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "settings:projectGeneral.restoreModalConfirm",
+      }),
+    );
+
+    await waitFor(() =>
+      expect(m.error).toHaveBeenCalledWith(
+        "Another project in the workspace uses this key",
+      ),
+    );
+    expect(m.navigate).not.toHaveBeenCalled();
   });
 });

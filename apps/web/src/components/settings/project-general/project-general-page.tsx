@@ -7,6 +7,8 @@ import { ProjectDetailsSection } from "@/components/settings/project-general/pro
 import { ProjectTasksSection } from "@/components/settings/project-general/project-tasks-section";
 import { useProjectAutosave } from "@/components/settings/project-general/use-project-autosave";
 import { SettingsPage } from "@/components/settings/settings-page";
+import { Badge } from "@/components/ui/badge";
+import useGetProject from "@/hooks/queries/project/use-get-project";
 import { useGetTasks } from "@/hooks/queries/task/use-get-tasks";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
@@ -17,6 +19,11 @@ export function ProjectGeneralPage() {
   const { projectId: rawProjectId } = useParams({ strict: false });
   const projectId = rawProjectId ?? "";
   const { data: project } = useGetTasks(projectId);
+  const { data: projectDetail } = useGetProject({
+    id: projectId,
+    workspaceId: workspace?.id || "",
+  });
+  const isArchived = Boolean(projectDetail?.archivedAt);
   const isCurrentProject = project?.id === projectId;
   const { canUpdateProjects, canDeleteProjects } = useWorkspacePermission();
   const canEdit = canUpdateProjects();
@@ -31,7 +38,16 @@ export function ProjectGeneralPage() {
     <>
       <PageTitle title={t("settings:projectGeneral.pageTitle")} />
       <SettingsPage
-        title={t("settings:projectGeneral.title")}
+        title={
+          <>
+            {t("settings:projectGeneral.title")}
+            {isArchived ? (
+              <Badge variant="secondary" size="sm" className="ml-2">
+                {t("workspace:projects.table.archived")}
+              </Badge>
+            ) : null}
+          </>
+        }
         description={
           isCurrentProject && project?.name
             ? t("settings:projectGeneral.subtitle", { name: project.name })
@@ -55,6 +71,7 @@ export function ProjectGeneralPage() {
           <ProjectDangerZone
             project={project}
             isCurrentProject={isCurrentProject}
+            isArchived={isArchived}
             workspaceId={workspace?.id}
             canArchive={canEdit}
             canDelete={canDelete}
