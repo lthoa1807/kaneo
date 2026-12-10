@@ -20,10 +20,10 @@
 			"base_sha": "14422e8ccec8ab790c6173d6a3531c7c46872782",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "f8dc67c213ad3576a0f833c47c0e18ea83e313d0",
 			"blocked_reason": null,
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-09T22:31:32.146Z"
+	"updated_at": "2026-12-09T22:39:01.217Z"
 }
