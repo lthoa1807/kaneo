@@ -2,8 +2,8 @@
 
 Feature: include-archived-projects
 Profile: light
-Overall Status: IN_PROGRESS
-Stage: S5
+Overall Status: COMPLETED
+Stage: S7
 Branch: main
 
 ## Gates (from approvals.md)
@@ -12,9 +12,9 @@ Branch: main
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Overview include-archived toggle | REVIEW_REQUIRED | - |
+| P1 | Overview include-archived toggle | APPROVED | f8dc67c213ad3576a0f833c47c0e18ea83e313d0 |
 
 ## Waiting for you (edit docs/feature-development/include-archived-projects/approvals.md)
-- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
+- (nothing)
 
-Updated: 2026-12-09T22:31:32.146Z
+Updated: 2026-12-09T22:39:01.217Z
