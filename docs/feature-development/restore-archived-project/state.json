@@ -1,0 +1,31 @@
+{
+	"feature": "restore-archived-project",
+	"profile": "light",
+	"branch": "feat/restore-archived-project",
+	"user": "",
+	"approvers": [],
+	"required": ["G3"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "Restore from archived rows",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"apps/web/src/components/project-list/**",
+				"apps/web/src/components/project-table/**",
+				"apps/web/src/routes/_layout/_authenticated/dashboard/workspace/$workspaceId/projects*"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "702a70bce9b84ba97d4d9271269f838abb07f86a",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": null,
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-12-13T01:06:50.519Z"
+}

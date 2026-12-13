@@ -22,6 +22,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TrialExpiredCallout } from "@/components/billing/trial-expired-callout";
 import WorkspaceLayout from "@/components/common/workspace-layout";
+import { RestoreProjectMenu } from "@/components/project-list/restore-project-menu";
 import { SortableProjectRow } from "@/components/project-list/sortable-project-row";
 import { ProjectFieldsTable } from "@/components/project-table/project-fields-table";
 import { ProjectsViewSwitch } from "@/components/project-table/projects-view-switch";
@@ -158,9 +159,9 @@ function RouteComponent() {
     });
   };
 
-  // Matches the API, which gates /project/reorder on `project: ["update"]`
-  // alone — not the create+update+delete bundle.
-  const canReorder = canUpdateProjects();
+  // Restore and reorder both need `project: ["update"]`; the API gates them on
+  // that alone, not the create+update+delete bundle.
+  const canUpdate = canUpdateProjects();
 
   // Below these thresholds the row is still a link and the page still scrolls;
   // above them the gesture becomes a drag.
@@ -425,7 +426,7 @@ function RouteComponent() {
                       <SortableProjectRow
                         key={project.id}
                         id={project.id}
-                        canReorder={canReorder && !search.includeArchived}
+                        canReorder={canUpdate && !search.includeArchived}
                         onClick={() => handleProjectClick(project.id)}
                       >
                         <TableCell className="py-3">
@@ -433,9 +434,17 @@ function RouteComponent() {
                             <IconComponent className="w-5 h-5 text-muted-foreground" />
                             <span className="font-medium">{project.name}</span>
                             {project.archivedAt ? (
-                              <Badge variant="secondary" size="sm">
-                                {t("workspace:projects.table.archived")}
-                              </Badge>
+                              <>
+                                <Badge variant="secondary" size="sm">
+                                  {t("workspace:projects.table.archived")}
+                                </Badge>
+                                {canUpdate ? (
+                                  <RestoreProjectMenu
+                                    projectId={project.id}
+                                    projectName={project.name}
+                                  />
+                                ) : null}
+                              </>
                             ) : null}
                           </div>
                         </TableCell>

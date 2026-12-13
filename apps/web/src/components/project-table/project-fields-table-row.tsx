@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { RestoreProjectMenu } from "@/components/project-list/restore-project-menu";
 import { ProjectFieldCell } from "@/components/project-table/project-field-cell";
 import type {
   ProjectFieldDefinition,
@@ -86,9 +87,17 @@ export function ProjectFieldsTableRow({
           {project.name}
         </Link>
         {project.archivedAt ? (
-          <Badge variant="secondary" size="sm">
-            {t("workspace:projects.table.archived")}
-          </Badge>
+          <>
+            <Badge variant="secondary" size="sm">
+              {t("workspace:projects.table.archived")}
+            </Badge>
+            {canEdit ? (
+              <RestoreProjectMenu
+                projectId={project.id}
+                projectName={project.name}
+              />
+            ) : null}
+          </>
         ) : null}
       </div>
       <div role="cell" className="flex min-w-0 items-center gap-2 px-3">

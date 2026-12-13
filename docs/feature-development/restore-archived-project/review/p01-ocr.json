@@ -1,0 +1,41 @@
+{
+	"schema_version": "1",
+	"mode": "delegation",
+	"generated_at": "2026-12-13T08:05:00Z",
+	"tool": "ocr delegate (rules group 1: src system group)",
+	"files": [
+		"apps/web/src/components/project-list/restore-project-menu.tsx",
+		"apps/web/src/components/project-list/restore-project-menu.test.tsx",
+		"apps/web/src/components/project-table/project-fields-table-row.tsx",
+		"apps/web/src/components/project-table/project-fields-table.test.tsx",
+		"apps/web/src/routes/_layout/_authenticated/dashboard/workspace/$workspaceId/projects.tsx",
+		"apps/web/src/routes/_layout/_authenticated/dashboard/workspace/$workspaceId/projects.test.tsx"
+	],
+	"findings": [
+		{
+			"severity": "Low",
+			"category": "code_duplication",
+			"file": "apps/web/src/components/project-list/restore-project-menu.tsx",
+			"line": 27,
+			"finding": "The try/await/toast/catch error-toast block mirrors ProjectDangerZone.handleRestore (project-danger-zone.tsx:75).",
+			"resolution": "Accepted: two call sites, ~10 lines; extracting a helper for two uses adds more surface than it removes."
+		},
+		{
+			"severity": "Low",
+			"category": "hardcoding",
+			"file": "apps/web/src/components/project-list/restore-project-menu.tsx",
+			"line": 56,
+			"finding": "Accessible name reuses the tasks namespace key `tasks:bulk.moreActions` (\"More actions\").",
+			"resolution": "Accepted: no new i18n key allowed by the phase plan (locale churn); the string is generic and already reused outside the bulk bar (task-more-menu.tsx:41)."
+		},
+		{
+			"severity": "Low",
+			"category": "react_best_practices",
+			"file": "apps/web/src/components/project-list/restore-project-menu.tsx",
+			"line": 45,
+			"finding": "A non-interactive span stops click/pointer-down for the portalled menu and dialog; it carries an eslint-disable with the reason.",
+			"resolution": "Accepted: the Overview row itself is the click target that opens the board; the wrapper is the smallest guard and is covered by a test."
+		}
+	],
+	"summary": { "critical": 0, "high": 0, "medium": 0, "low": 3 }
+}
