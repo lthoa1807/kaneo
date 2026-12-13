@@ -1,13 +1,12 @@
 name: Fork CI
 
 on:
-  # Fork CI runs on GitHub-hosted runners, so it works on PRs too.
-  push:
-    branches: [main]
+  # Runs on every PR commit only. Merging to main builds images (fork-images.yml)
+  # without re-running this check, so the PR run is the evidence for main.
+  pull_request:
     paths-ignore:
       - "docs/**"
       - "**/*.md"
-  pull_request:
   workflow_dispatch:
 
 concurrency:
