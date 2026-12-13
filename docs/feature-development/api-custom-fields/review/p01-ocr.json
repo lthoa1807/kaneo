@@ -28,7 +28,7 @@
 			"case": "A type error outside the touched files would not be caught before the phase is handed over.",
 			"verdict": "Confirmed",
 			"origin": "environment (known WSL tsc trap), not this change",
-			"disposition": "handed to CI: push the branch and read Fork CI (AGENTS.md CI-gates rule); manual openapi diff is committed evidence until then."
+			"disposition": "resolved by Fork CI run 49075962067 on 29fbafc70 (PR #39): Typecheck, openapi:check, Lint, Build, web unit tests and all 4 API integration shards succeeded; the manual openapi diff matched."
 		},
 		{
 			"id": "L1",

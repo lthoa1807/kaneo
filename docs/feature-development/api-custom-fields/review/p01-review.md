@@ -7,7 +7,7 @@ Source: `review/p01-ocr.json`
 
 | ID | Severity | Finding | Status |
 |---|---|---|---|
-| M1 | Medium | `typecheck` and `openapi:check` cannot run locally (tsc execve EBUSY); openapi regenerated manually via the export script and diffed. | Open — handed to Fork CI |
+| M1 | Medium | `typecheck` and `openapi:check` cannot run locally (tsc execve EBUSY); openapi regenerated manually via the export script and diffed. | **Resolved** — Fork CI run 49075962067 on `29fbafc70`: Typecheck, "Check the API reference against the routes" (openapi:check), Lint, Build, web unit tests and all 4 API integration shards succeeded (PR #39) |
 | L1 | Low | Unknown fieldId returns 404 (existing endpoint behavior) while plan AC2 says 400. | Accepted — note to user, plan not edited |
 | L2 | Low | Sequential per-field upserts inside the transaction (max 50). | Accepted — single connection, order matters |
 | L3 | Low | New test does not cover 404/formula/cap/duplicate branches. | Accepted — those reuse the tested validator |
