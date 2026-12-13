@@ -16,6 +16,7 @@ function definition(
   return {
     id,
     workspaceId: "workspace",
+    description: null,
     name,
     type,
     required: false,

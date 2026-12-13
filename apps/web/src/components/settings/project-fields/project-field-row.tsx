@@ -52,6 +52,10 @@ export function ProjectFieldRow({
                 ? `${t("settings:workspaceProjectFields.defaultValueLabel")}: ${field.defaultValue}`
                 : typeLabel}
         </p>
+        <p className="line-clamp-2 text-muted-foreground text-xs">
+          {field.description ??
+            t("settings:workspaceProjectFields.descriptionEmpty")}
+        </p>
       </div>
       {canManage ? (
         <div className="flex shrink-0 items-center gap-1">

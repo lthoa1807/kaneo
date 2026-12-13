@@ -51,6 +51,7 @@ function field(
   return {
     id,
     workspaceId: "workspace-1",
+    description: null,
     projectId: "project-1",
     name,
     type: "text",

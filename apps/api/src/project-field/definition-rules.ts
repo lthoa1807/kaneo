@@ -29,9 +29,11 @@ type CurrentProjectField = {
   options: unknown;
   hiddenOptions: unknown;
   formula: unknown;
+  description: string | null;
 };
 
 const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+const DESCRIPTION_MAX_LENGTH = 500;
 
 function badRequest(message: string): never {
   throw new HTTPException(400, { message });
@@ -42,6 +44,18 @@ function projectFieldType(type: string): ProjectFieldType {
     return type as ProjectFieldType;
   }
   return badRequest(`Unknown project field type "${type}"`);
+}
+
+function normalizeDescription(value: string | null | undefined) {
+  if (value == null) return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  if (trimmed.length > DESCRIPTION_MAX_LENGTH) {
+    badRequest(
+      `Description cannot be longer than ${DESCRIPTION_MAX_LENGTH} characters`,
+    );
+  }
+  return trimmed;
 }
 
 function normalizeDefaultValue(
@@ -183,6 +197,7 @@ export function normalizeProjectFieldDefinition(
 
   return {
     name,
+    description: normalizeDescription(input.description),
     type,
     required: input.required ?? false,
     defaultValue: normalizeDefaultValue(type, input.defaultValue),
@@ -232,6 +247,10 @@ export function resolveProjectFieldUpdate(
 
     return {
       name,
+      description:
+        input.description === undefined
+          ? field.description
+          : normalizeDescription(input.description),
       type: "formula",
       required: false,
       defaultValue: null,
@@ -257,6 +276,10 @@ export function resolveProjectFieldUpdate(
   const type = projectFieldType(resolved.type);
   return {
     name: resolved.name,
+    description:
+      input.description === undefined
+        ? field.description
+        : normalizeDescription(input.description),
     type,
     required: resolved.required,
     defaultValue: resolved.defaultValue,

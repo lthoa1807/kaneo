@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { ProjectFieldDefinition } from "@/components/project-fields/types";
 import {
+  emptyProjectFieldForm,
   parseProjectFieldOptions,
+  projectFieldFormFromDefinition,
   validateProjectFieldForm,
   type ProjectFieldFormValues,
 } from "./project-field-form";
@@ -12,6 +14,7 @@ function field(
   return {
     id: "field-1",
     workspaceId: "workspace-1",
+    description: null,
     name: "Customer",
     type: "text",
     required: false,
@@ -28,6 +31,7 @@ function field(
 
 const values: ProjectFieldFormValues = {
   name: "Customer",
+  description: "",
   type: "text",
   required: false,
   defaultValue: "",
@@ -89,5 +93,18 @@ describe("project field form", () => {
       "Planned",
       "Live",
     ]);
+  });
+
+  it("round-trips the description through the form", () => {
+    expect(
+      projectFieldFormFromDefinition(
+        field({ description: "Who the project is for" }),
+      ).description,
+    ).toBe("Who the project is for");
+
+    expect(
+      projectFieldFormFromDefinition(field({ description: null })).description,
+    ).toBe("");
+    expect(emptyProjectFieldForm().description).toBe("");
   });
 });

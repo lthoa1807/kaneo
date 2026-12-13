@@ -9,6 +9,7 @@ function definition(id: string, name: string): ProjectFieldDefinition {
   return {
     id,
     workspaceId: "workspace",
+    description: null,
     name,
     type: "text",
     required: false,
@@ -44,6 +45,7 @@ function dependencies(
 
 const request = {
   workspaceId: "workspace",
+  description: null,
   userId: "user",
   filters: undefined,
   sort: undefined,

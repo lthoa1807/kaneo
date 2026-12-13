@@ -2915,7 +2915,11 @@
 			"unitMonth": "months",
 			"updateError": "Could not save the field",
 			"updateSuccess": "Project field saved",
-			"usageUnavailable": "Could not check where this field is used."
+			"usageUnavailable": "Could not check where this field is used.",
+			"descriptionEmpty": "No description",
+			"descriptionHint": "Helps people and agents understand the field. Optional, up to 500 characters.",
+			"descriptionLabel": "Description",
+			"descriptionPlaceholder": "What this field records, e.g. the customer who requested the project."
 		},
 		"workspacePlugins": {
 			"builtIn": "內建",

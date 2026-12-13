@@ -6,6 +6,7 @@ import type {
 
 export type ProjectFieldFormValues = {
   name: string;
+  description: string;
   type: ProjectFieldType;
   required: boolean;
   defaultValue: string;
@@ -21,6 +22,7 @@ export type ProjectFieldFormErrors = {
 export function emptyProjectFieldForm(): ProjectFieldFormValues {
   return {
     name: "",
+    description: "",
     type: "text",
     required: false,
     defaultValue: "",
@@ -33,6 +35,7 @@ export function projectFieldFormFromDefinition(
 ): ProjectFieldFormValues {
   return {
     name: field.name,
+    description: field.description ?? "",
     type: field.type,
     required: field.required,
     defaultValue: field.defaultValue ?? "",

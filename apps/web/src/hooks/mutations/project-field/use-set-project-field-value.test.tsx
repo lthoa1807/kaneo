@@ -28,6 +28,7 @@ function values(value: string | null): ProjectFieldWithValue[] {
     {
       id: "customer",
       workspaceId: "workspace-1",
+      description: null,
       projectId: "project-1",
       name: "Customer",
       type: "text",

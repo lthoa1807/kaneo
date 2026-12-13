@@ -6,6 +6,7 @@ export const projectFieldDefinitionSchema = z
     id: z.string(),
     workspaceId: z.string(),
     name: z.string(),
+    description: z.string().nullable(),
     type: projectFieldTypeSchema,
     required: z.boolean(),
     defaultValue: z.string().nullable(),

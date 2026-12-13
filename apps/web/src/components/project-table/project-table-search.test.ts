@@ -14,6 +14,7 @@ function field(
   return {
     id,
     workspaceId: "workspace-1",
+    description: null,
     name: id,
     type,
     required: false,

@@ -1,0 +1,59 @@
+{
+	"feature": "workspace-field-metadata",
+	"profile": "standard",
+	"branch": "feat/workspace-field-metadata",
+	"user": "",
+	"approvers": [],
+	"required": ["G1", "G3", "G4"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "Description end to end",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"apps/api/src/database/**",
+				"apps/api/src/project-field/**",
+				"apps/api/drizzle/**",
+				"apps/web/src/components/project-fields/**",
+				"apps/web/src/components/settings/project-fields/**",
+				"i18n/**",
+				"tests/api-integration/project-field-definitions.test.ts",
+				"apps/docs/openapi.json",
+				"docs/feature-development/workspace-field-metadata/**"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "d3c7e12f836c2d93c0f04f2ccafd79d1d83b6c6a",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": null,
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P2",
+			"name": "Agent metadata: readOnly + revision",
+			"status": "PENDING",
+			"depends_on": ["P1"],
+			"scope": [
+				"apps/api/src/project-field/**",
+				"apps/web/src/components/project-fields/types.ts",
+				"tests/api-integration/project-field-definitions.test.ts",
+				"apps/docs/openapi.json",
+				"docs/feature-development/workspace-field-metadata/**"
+			],
+			"starts": 0,
+			"rounds": 0,
+			"blocks": 0,
+			"base_sha": null,
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": null,
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-12-13T11:33:53.661Z"
+}

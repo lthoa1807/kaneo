@@ -453,6 +453,80 @@ describe("project field definitions", () => {
     expect(storedStage?.name).toBe("Stage");
   });
 
+  it("normalizes and preserves optional descriptions", async () => {
+    const { member, app } = await fixture();
+    const workspaceId = member.workspace.id;
+
+    const customer = await createField(app, {
+      workspaceId,
+      name: "Customer",
+      type: "text",
+      description: "  Who the project is for  ",
+    });
+    expect(customer.description).toBe("Who the project is for");
+
+    const notes = await createField(app, {
+      workspaceId,
+      name: "Notes",
+      type: "long_text",
+    });
+    expect(notes.description).toBeNull();
+
+    const start = await createField(app, {
+      workspaceId,
+      name: "Start",
+      type: "date",
+    });
+
+    const renamed = await updateField(app, customer.id, {
+      name: "Account",
+    });
+    expect(renamed.status).toBe(200);
+    expect(await renamed.json()).toMatchObject({
+      name: "Account",
+      description: "Who the project is for",
+    });
+
+    const cleared = await updateField(app, customer.id, {
+      description: "   ",
+    });
+    expect((await cleared.json()).description).toBeNull();
+
+    const set = await updateField(app, customer.id, {
+      description: "Settled account",
+    });
+    expect((await set.json()).description).toBe("Settled account");
+
+    const tooLong = await updateField(app, customer.id, {
+      description: "x".repeat(501),
+    });
+    expect(tooLong.status).toBe(400);
+
+    const formula = await createField(app, {
+      workspaceId,
+      name: "End",
+      type: "formula",
+      description: "Computed from Start",
+      formula: {
+        kind: "date_add",
+        fromFieldId: start.id,
+        amount: 1,
+        unit: "month",
+      },
+    });
+    expect(formula.description).toBe("Computed from Start");
+
+    const listed = (await (
+      await app.request(`/api/project-field/workspace/${workspaceId}`)
+    ).json()) as Definition[];
+    expect(listed.map((field) => field.description)).toEqual([
+      "Settled account",
+      null,
+      null,
+      "Computed from Start",
+    ]);
+  });
+
   it("reports usage, protects formula sources, and reorders atomically", async () => {
     const { member, firstProject, app } = await fixture();
     const workspaceId = member.workspace.id;
