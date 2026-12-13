@@ -2,8 +2,8 @@
 
 Feature: restore-archived-project
 Profile: light
-Overall Status: IN_PROGRESS
-Stage: S5
+Overall Status: COMPLETED
+Stage: S7
 Branch: feat/restore-archived-project
 
 ## Gates (from approvals.md)
@@ -12,9 +12,9 @@ Branch: feat/restore-archived-project
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Restore from archived rows | REVIEW_REQUIRED | - |
+| P1 | Restore from archived rows | APPROVED | a24191438871d7935bd3f94c0ea4ccf3a71495be |
 
 ## Waiting for you (edit docs/feature-development/restore-archived-project/approvals.md)
-- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
+- (nothing)
 
-Updated: 2026-12-13T01:06:50.519Z
+Updated: 2026-12-13T01:31:34.977Z
