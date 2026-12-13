@@ -11799,6 +11799,29 @@
                   },
                   "slug": {
                     "type": "string"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "fieldId": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "fieldId",
+                        "value"
+                      ]
+                    },
+                    "maxItems": 50,
+                    "description": "Custom field values to set in the same transaction. Invalid or unknown fields reject the whole create."
                   }
                 },
                 "required": [

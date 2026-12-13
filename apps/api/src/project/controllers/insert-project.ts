@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import type db from "../../database";
 import { columnTable, projectTable } from "../../database/schema";
 import { grantProjectToRestrictedMember } from "../../project-access/grant-project-to-restricted-member";
+import setProjectFieldValue from "../../project-field/controllers/set-project-field-value";
 import { seedProjectFieldDefaults } from "../../project-field/project-field-defaults";
 import {
   assertProjectKeyAvailable,
@@ -17,6 +18,7 @@ export type NewProject = {
   icon: string;
   slug: string;
   userId: string;
+  fields?: { fieldId: string; value: string | null }[];
 };
 
 export type ProjectPlacement = {
@@ -46,7 +48,7 @@ async function seedDefaultColumns(tx: Transaction, projectId: string) {
 
 export async function insertProject(
   tx: Transaction,
-  { workspaceId, name, icon, slug, userId }: NewProject,
+  { workspaceId, name, icon, slug, userId, fields }: NewProject,
 ) {
   // Serialize ordering writes per workspace: without this, two concurrent
   // creates can read the same max(position) and land on the same slot, and a
@@ -74,6 +76,15 @@ export async function insertProject(
       workspaceId,
       projectId: createdProject.id,
     });
+    // Defaults are seeded first, so a caller value for the same field wins
+    // through the value upsert. Nothing is published mid-transaction.
+    for (const field of fields ?? []) {
+      await setProjectFieldValue(
+        { ...field, projectId: createdProject.id },
+        async () => {},
+        tx,
+      );
+    }
   }
 
   return createdProject;
