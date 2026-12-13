@@ -35,6 +35,7 @@ export type ProjectFieldDefinition = {
   id: string;
   workspaceId: string;
   name: string;
+  description: string | null;
   type: ProjectFieldType;
   required: boolean;
   defaultValue: string | null;

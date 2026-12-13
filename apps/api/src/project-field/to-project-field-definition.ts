@@ -15,5 +15,6 @@ export function toProjectFieldDefinition(
     options: field.options === null ? null : readOptions(field.options),
     hiddenOptions: readOptions(field.hiddenOptions),
     formula: parseProjectFieldFormula(field.formula),
+    readOnly: field.type === "formula",
   };
 }

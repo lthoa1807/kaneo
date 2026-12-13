@@ -1,0 +1,73 @@
+{
+	"schema_version": "1",
+	"mode": "delegation",
+	"phase": "P1",
+	"base_sha": "d3c7e12f836c2d93c0f04f2ccafd79d1d83b6c6a",
+	"reviewed_scope": [
+		"apps/api/src/database/schema.ts",
+		"apps/api/drizzle/0080_naive_lockheed.sql",
+		"apps/api/drizzle/meta/_journal.json",
+		"apps/api/drizzle/meta/0080_snapshot.json",
+		"apps/api/src/project-field/**",
+		"apps/web/src/components/project-fields/types.ts",
+		"apps/web/src/components/settings/project-fields/**",
+		"apps/web/src/components/settings/project-general/**",
+		"apps/web/src/components/project-table/**",
+		"apps/web/src/hooks/mutations/project-field/**",
+		"tests/api-integration/project-field-definitions.test.ts",
+		"apps/docs/openapi.json",
+		"i18n/*.json"
+	],
+	"groups": [
+		{
+			"group_id": 1,
+			"rule": "default",
+			"findings": [
+				{
+					"severity": "low",
+					"file": "apps/web/src/components/settings/project-fields/project-field-row.tsx",
+					"line": 62,
+					"message": "A null description renders the dashed empty-state text on every undocumented field. Intended (AC-08) and cheap; no action.",
+					"status": "accepted"
+				},
+				{
+					"severity": "low",
+					"file": "apps/api/src/project-field/response.ts",
+					"line": 8,
+					"message": "The response schema does not repeat the 500-character note that the request bodies document. Response values are already normalized (trimmed, <= 500), so the note would describe storage rather than the contract. No action.",
+					"status": "accepted"
+				},
+				{
+					"severity": "low",
+					"file": "apps/api/src/project-field/schema.ts",
+					"line": 12,
+					"message": "No zod maxLength on description, so Zod lets an over-long string through and normalizeDescription answers 400. Intentional: Zod measures the raw string, so maxLength would reject valid input whose trailing whitespace the server trims. Covered by a unit test (501 rejected) and an integration test (501 -> 400).",
+					"status": "accepted"
+				}
+			]
+		},
+		{
+			"group_id": 2,
+			"rule": "json keys spelling",
+			"findings": []
+		},
+		{
+			"group_id": 3,
+			"rule": "ts/tsx quality",
+			"findings": [
+				{
+					"severity": "low",
+					"file": "apps/web/src/components/settings/project-fields/project-field-form.test.ts",
+					"line": 26,
+					"message": "Every fixture that builds a definition must now carry description because the type requires it. All current builders were updated; future fixtures inherit the same one-line cost. Accepted trade-off from the plan (the alternative was an optional type that hides a real response field).",
+					"status": "accepted"
+				}
+			]
+		}
+	],
+	"verification_gaps": [
+		"Web typecheck (`tsc -p apps/web/tsconfig.app.json`) was not run locally: the known WSL memory/tsc-execve trap makes it unsafe here. Covered by Fork CI on the branch.",
+		"`pnpm openapi:check:fix` could not run through its wrapper (vp spawns parallel tsc and hits the WSL EBUSY trap). The same export was produced directly with tsx and copied to apps/docs/openapi.json; the diff is a clean additive change.",
+		"`pnpm --filter @kaneo/api db:generate` needed a local node_modules symlink for drizzle-kit 0.31.11 (untracked, not part of the diff)."
+	]
+}

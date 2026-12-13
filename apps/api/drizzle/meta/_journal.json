@@ -561,6 +561,13 @@
       "when": 1796277790520,
       "tag": "0079_rainy_stone_men",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1797159904663,
+      "tag": "0080_naive_lockheed",
+      "breakpoints": true
     }
   ]
 }

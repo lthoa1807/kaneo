@@ -4,7 +4,7 @@ import { HttpError } from "@/lib/http-error";
 
 async function getProjectFields(workspaceId: string) {
   const response = await client["project-field"].workspace[":workspaceId"].$get(
-    { param: { workspaceId } },
+    { param: { workspaceId }, query: {} },
   );
 
   if (!response.ok) {

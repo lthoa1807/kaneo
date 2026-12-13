@@ -79,6 +79,7 @@ export function ProjectFieldDialog({
   );
   const [errors, setErrors] = useState<ProjectFieldFormErrors>({});
   const nameId = useId();
+  const descriptionId = useId();
   const typeId = useId();
   const defaultId = useId();
   const optionsId = useId();
@@ -128,6 +129,7 @@ export function ProjectFieldDialog({
     const options = parseProjectFieldOptions(values.optionsText);
     const payload = {
       name: values.name.trim(),
+      description: values.description.trim() || null,
       type: values.type,
       required: values.type === "formula" ? false : values.required,
       defaultValue:
@@ -204,6 +206,25 @@ export function ProjectFieldDialog({
                   {t(TYPE_ERROR_KEYS[errors.name])}
                 </p>
               ) : null}
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor={descriptionId}>
+                {t("settings:workspaceProjectFields.descriptionLabel")}
+              </Label>
+              <Textarea
+                id={descriptionId}
+                rows={3}
+                maxLength={500}
+                value={values.description}
+                placeholder={t(
+                  "settings:workspaceProjectFields.descriptionPlaceholder",
+                )}
+                onChange={(event) => update("description", event.target.value)}
+              />
+              <p className="text-muted-foreground text-xs">
+                {t("settings:workspaceProjectFields.descriptionHint")}
+              </p>
             </div>
 
             <div className="space-y-1.5">

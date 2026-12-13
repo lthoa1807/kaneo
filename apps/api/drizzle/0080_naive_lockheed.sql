@@ -1,0 +1,1 @@
+ALTER TABLE "workspace_custom_field_definition" ADD COLUMN "description" text;

@@ -1092,6 +1092,12 @@
           "name": {
             "type": "string"
           },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "type": {
             "type": "string",
             "enum": [
@@ -1233,6 +1239,9 @@
               }
             ]
           },
+          "readOnly": {
+            "type": "boolean"
+          },
           "position": {
             "type": "number"
           },
@@ -1249,12 +1258,14 @@
           "id",
           "workspaceId",
           "name",
+          "description",
           "type",
           "required",
           "defaultValue",
           "options",
           "hiddenOptions",
           "formula",
+          "readOnly",
           "position",
           "createdAt",
           "updatedAt"
@@ -13207,11 +13218,29 @@
             "required": true,
             "name": "workspaceId",
             "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Revision copied from the ETag header. When it matches, the response is 304 with an empty body."
+            },
+            "required": false,
+            "description": "Revision copied from the ETag header. When it matches, the response is 304 with an empty body.",
+            "name": "revision",
+            "in": "query"
           }
         ],
         "responses": {
           "200": {
             "description": "Ordered project field definitions",
+            "headers": {
+              "ETag": {
+                "description": "Workspace revision, quoted: \"<workspaceId>:<newestUpdatedAtMs>-<count>\".",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -13219,6 +13248,17 @@
                   "items": {
                     "$ref": "#/components/schemas/ProjectFieldDefinition"
                   }
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified: the supplied revision matches the workspace revision. The body is empty.",
+            "headers": {
+              "ETag": {
+                "description": "Workspace revision, quoted: \"<workspaceId>:<newestUpdatedAtMs>-<count>\".",
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -13280,6 +13320,13 @@
                   },
                   "name": {
                     "type": "string"
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Trimmed before saving; at most 500 characters after trimming."
                   },
                   "type": {
                     "type": "string",
@@ -13699,6 +13746,13 @@
                 "properties": {
                   "name": {
                     "type": "string"
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Trimmed before saving; at most 500 characters after trimming. Null or empty clears it."
                   },
                   "type": {
                     "type": "string",

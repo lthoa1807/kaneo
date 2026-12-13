@@ -1843,6 +1843,7 @@ export const workspaceCustomFieldDefinitionTable = pgTable(
         onUpdate: "cascade",
       }),
     name: text("name").notNull(),
+    description: text("description"),
     type: text("type").notNull(),
     required: boolean("required").default(false).notNull(),
     defaultValue: text("default_value"),

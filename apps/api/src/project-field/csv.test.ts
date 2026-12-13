@@ -16,6 +16,7 @@ function definition(
   return {
     id,
     workspaceId: "workspace",
+    description: null,
     name,
     type,
     required: false,
@@ -23,6 +24,7 @@ function definition(
     options: type === "dropdown" ? ["Core", "Reports"] : null,
     hiddenOptions: [],
     formula,
+    readOnly: false,
     position: 0,
     createdAt: new Date("2026-01-01T00:00:00.000Z"),
     updatedAt: new Date("2026-01-01T00:00:00.000Z"),
