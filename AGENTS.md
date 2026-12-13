@@ -73,6 +73,9 @@ guest portal is `/dashboard/workspace/$ws/project/$project/requests`, staff
 intake is `/intake` on the same path. Check `free -m` before starting, and stop
 the two dev processes when the check is done.
 
+UAT/browser checks against a built image use the Docker stack on :5174
+(`DEV_RUNBOOK.md` → UAT from the published image), not this dev setup.
+
 After changing `docs/dashboard/prototype/overview.html`, run `plannotator annotate` on it and wait for the owner's feedback before reporting the change as done. The owner asked for this on 2026-11-26 and should not have to ask again.
 
 Every review the owner asks for (prototype, spec, plan, diff) goes through the

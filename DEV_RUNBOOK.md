@@ -184,6 +184,9 @@ docker stop kaneo-dev-pg
 Runs the image GitHub Actions built, next to the dev environment, on port 5174
 with its own database and `.env.uat` (copy `.env.uat.sample` once).
 
+Use this stack, not the host dev servers, when a UI/UAT check must exercise a
+built image (`agent-browser` against `http://localhost:5174`).
+
 ```sh
 ./scripts/stack/up.sh uat ghcr.io/lthoa1807/kaneo-fork:sha-<12>
 ```
@@ -203,6 +206,19 @@ with its own database and `.env.uat` (copy `.env.uat.sample` once).
 
 ```sh
 ./scripts/stack/seed-uat.sh 'some-demo-password'
+```
+
+- Re-running the seed does **not** change an existing user's password: the
+  inserts use `on conflict (id) do nothing`. To reset one, write a bcrypt hash
+  (cost 10) into `account.password` for `provider_id='credential'`.
+- `up.sh` starts with `--pull always`, so a Docker Hub 429 on `postgres:16-alpine`
+  aborts even when the image is already local. Retry, or pre-pull the Kaneo
+  image and start with `--pull missing`:
+
+```sh
+docker pull ghcr.io/lthoa1807/kaneo-fork:sha-<12>
+KANEO_IMAGE=ghcr.io/lthoa1807/kaneo-fork:sha-<12> docker compose -p kaneo-uat \
+  --env-file .env.uat -f compose.yml -f compose.uat.yml up -d --pull missing
 ```
 
 - Tear down, keeping data:

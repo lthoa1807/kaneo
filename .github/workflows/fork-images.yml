@@ -1,9 +1,14 @@
 name: Fork Images
 
 # Publishes an image on every push to main, plus manual runs.
+# Docs-only merges cannot change the image, so they skip the build; dispatch
+# this workflow (or uat-image.yml) if that sha still needs a tag.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
   workflow_dispatch:
     inputs:
       tag:
