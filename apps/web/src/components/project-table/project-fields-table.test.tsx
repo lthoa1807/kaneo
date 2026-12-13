@@ -86,6 +86,11 @@ vi.mock("@/hooks/mutations/project-field/use-set-project-field-value", () => ({
 vi.mock("@/components/project-table/project-table-toolbar", () => ({
   ProjectTableToolbar: () => null,
 }));
+vi.mock("@/components/project-list/restore-project-menu", () => ({
+  RestoreProjectMenu: ({ projectId }: { projectId: string }) => (
+    <button type="button">restore {projectId}</button>
+  ),
+}));
 vi.mock("@/components/project-table/project-field-cell", () => ({
   ProjectFieldCell: ({
     field,
@@ -182,6 +187,44 @@ describe("ProjectFieldsTable", () => {
       },
       expect.objectContaining({ onError: expect.any(Function) }),
     );
+  });
+
+  it("offers restore on archived rows only", () => {
+    m.definitions = [definition({ id: "field", name: "Budget", type: "text" })];
+    m.projects = [
+      {
+        id: "active",
+        name: "Alpha",
+        icon: "Layout",
+        archivedAt: null,
+        values: {},
+        computedValues: {},
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+      {
+        id: "archived",
+        name: "Beta",
+        icon: "Layout",
+        archivedAt: "2026-12-01T00:00:00.000Z",
+        values: {},
+        computedValues: {},
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+    ];
+    m.total = 2;
+    renderTable();
+    expect(screen.getByText("restore archived")).toBeTruthy();
+    expect(screen.queryByText("restore active")).toBeNull();
   });
 
   it("retries when definitions fail to load", () => {

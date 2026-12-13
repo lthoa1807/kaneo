@@ -28,6 +28,7 @@ const m = vi.hoisted(() => ({
     };
   }[],
   canCreate: true,
+  canUpdate: true,
 }));
 
 vi.mock("react-i18next", () => ({
@@ -66,6 +67,12 @@ vi.mock("@dnd-kit/sortable", () => ({
 }));
 vi.mock("@/components/project-list/sortable-project-row", () => ({
   SortableProjectRow: m.sortableRow,
+}));
+// The menu owns its mutation, dialog and toast; it is tested separately.
+vi.mock("@/components/project-list/restore-project-menu", () => ({
+  RestoreProjectMenu: ({ projectId }: { projectId: string }) => (
+    <button type="button">restore {projectId}</button>
+  ),
 }));
 vi.mock("@/components/project-table/project-fields-table", () => ({
   ProjectFieldsTable: () => <div>fields table</div>,
@@ -114,7 +121,7 @@ vi.mock("@/hooks/queries/project-field/use-project-fields", () => ({
 vi.mock("@/hooks/use-workspace-permission", () => ({
   useWorkspacePermission: () => ({
     canCreateProjects: () => m.canCreate,
-    canUpdateProjects: () => true,
+    canUpdateProjects: () => m.canUpdate,
   }),
 }));
 vi.mock("@/hooks/use-can-import", () => ({
@@ -131,6 +138,7 @@ const RouteComponent = (
 beforeEach(() => {
   m.search = {};
   m.canCreate = true;
+  m.canUpdate = true;
   m.projects = [];
   m.useGetProjects.mockImplementation(() => ({
     data: m.projects,
@@ -246,6 +254,57 @@ describe("projects route views", () => {
     render(<RouteComponent />);
     expect(screen.getByText("Alpha")).toBeTruthy();
     expect(screen.getByText("workspace:projects.table.archived")).toBeTruthy();
+  });
+
+  it("offers restore on archived rows only", () => {
+    m.projects = [
+      {
+        id: "active",
+        name: "Alpha",
+        icon: "Layout",
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+      {
+        id: "archived",
+        name: "Beta",
+        icon: "Layout",
+        archivedAt: "2026-12-01T00:00:00.000Z",
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+    ];
+    render(<RouteComponent />);
+    expect(screen.getByText("restore archived")).toBeTruthy();
+    expect(screen.queryByText("restore active")).toBeNull();
+  });
+
+  it("hides restore without project update permission", () => {
+    m.canUpdate = false;
+    m.projects = [
+      {
+        id: "archived",
+        name: "Beta",
+        icon: "Layout",
+        archivedAt: "2026-12-01T00:00:00.000Z",
+        statistics: {
+          totalTasks: 1,
+          completedTasks: 1,
+          completionPercentage: 100,
+          dueDate: null,
+        },
+      },
+    ];
+    render(<RouteComponent />);
+    expect(screen.queryByText("restore archived")).toBeNull();
   });
 
   it("disables reordering while archived rows are shown", () => {
