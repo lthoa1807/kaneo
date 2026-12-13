@@ -50,10 +50,10 @@
 			"base_sha": "2b51a41f22e72a8f900373f6d5cea8e506d302b0",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "d68dd72dd37d1894bcc50e60c2d0c030713f7eb0",
 			"blocked_reason": null,
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-13T12:15:26.862Z"
+	"updated_at": "2026-12-13T21:54:15.304Z"
 }

@@ -18,7 +18,7 @@ Review: implementation-plan.md (review sheet: review/gate-G3.md)
 
 ## G4 · Final acceptance
 Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
-- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+- [x] **APPROVE G4** | by: lthoa1807 | date: 2026-12-13 | via: plannotator | quote: "Approved via Plannotator gate (decision: approved, 0 annotations)" <!-- gate:G4 -->
 
 ## P1 · Description end to end · authorization (attempt 1)
 Scope: apps/api/src/database/**, apps/api/src/project-field/**, apps/api/drizzle/**, apps/web/src/components/project-fields/**, apps/web/src/components/settings/project-fields/**, i18n/**, tests/api-integration/project-field-definitions.test.ts, apps/docs/openapi.json, docs/feature-development/workspace-field-metadata/**
