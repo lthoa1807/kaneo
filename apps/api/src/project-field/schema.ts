@@ -29,6 +29,13 @@ export const projectFieldFormulaSchema = z.discriminatedUnion("kind", [
 export const workspaceIdParam = z.object({ workspaceId: z.string().min(1) });
 export const projectFieldIdParam = z.object({ id: z.string().min(1) });
 
+export const listProjectFieldsQuery = z.object({
+  revision: z.string().optional().openapi({
+    description:
+      "Revision copied from the ETag header. When it matches, the response is 304 with an empty body.",
+  }),
+});
+
 export const projectIdParam = z.object({ projectId: z.string().min(1) });
 
 export const setProjectFieldValueBody = z.object({

@@ -1,0 +1,62 @@
+{
+	"schema_version": "1",
+	"mode": "delegation",
+	"phase": "P2",
+	"base_sha": "2b51a41f22e72a8f900373f6d5cea8e506d302b0",
+	"reviewed_scope": [
+		"apps/api/src/project-field/revision.ts",
+		"apps/api/src/project-field/revision.test.ts",
+		"apps/api/src/project-field/types.ts",
+		"apps/api/src/project-field/response.ts",
+		"apps/api/src/project-field/to-project-field-definition.ts",
+		"apps/api/src/project-field/schema.ts",
+		"apps/api/src/project-field/index.ts",
+		"apps/api/src/project-field/csv.test.ts",
+		"apps/api/src/project-field/controllers/export-project-field-table.test.ts",
+		"tests/api-integration/project-field-definitions.test.ts",
+		"apps/docs/openapi.json"
+	],
+	"groups": [
+		{
+			"group_id": 1,
+			"rule": "default",
+			"findings": [
+				{
+					"severity": "low",
+					"file": "apps/api/src/project-field/index.ts",
+					"line": 41,
+					"message": "The ETag header schema is the plain OpenAPI object `{ type: \"string\" }` instead of a Zod string: @hono/zod-openapi rejects ZodString for header schemas (format may be null) and the route type collapses when it does. The emitted document is identical; keep the object form unless the library accepts Zod headers.",
+					"status": "accepted"
+				},
+				{
+					"severity": "low",
+					"file": "apps/api/src/project-field/revision.ts",
+					"line": 23,
+					"message": "`matchesProjectFieldRevision` strips every quote character, so a malformed multi-value If-None-Match (\"a\", \"b\") never matches and falls back to 200. BR-07 explicitly allows that; no action.",
+					"status": "accepted"
+				},
+				{
+					"severity": "low",
+					"file": "tests/api-integration/project-field-definitions.test.ts",
+					"line": 500,
+					"message": "The update-revision assertion sleeps 5 ms so the new updatedAt is strictly newer. BR-06 accepts a 1 ms collision, so the sleep is test-only determinism, not a production guarantee.",
+					"status": "accepted"
+				}
+			]
+		},
+		{
+			"group_id": 2,
+			"rule": "json keys spelling",
+			"findings": []
+		},
+		{
+			"group_id": 3,
+			"rule": "ts/tsx quality",
+			"findings": []
+		}
+	],
+	"verification_gaps": [
+		"Web typecheck (`tsc -p apps/web/tsconfig.app.json`) not run locally; the added 304 response may widen the Hono client return type. Fork CI covers it.",
+		"`pnpm openapi:check:fix` wrapper still hits the WSL tsc execve EBUSY trap; the export was produced with `tsx scripts/export-openapi.ts` and copied."
+	]
+}

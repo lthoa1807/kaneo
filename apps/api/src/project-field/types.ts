@@ -42,6 +42,7 @@ export type ProjectFieldDefinition = {
   options: string[] | null;
   hiddenOptions: string[];
   formula: ProjectFieldFormula | null;
+  readOnly: boolean;
   position: number;
   createdAt: Date;
   updatedAt: Date;

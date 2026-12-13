@@ -17,6 +17,7 @@ import getProjectFieldTable from "./controllers/get-project-field-table";
 import reorderProjectFields from "./controllers/reorder-project-fields";
 import setProjectFieldValue from "./controllers/set-project-field-value";
 import updateProjectField from "./controllers/update-project-field";
+import { matchesProjectFieldRevision, projectFieldRevision } from "./revision";
 import {
   projectFieldDefinitionListSchema,
   projectFieldDefinitionSchema,
@@ -27,6 +28,7 @@ import {
 } from "./response";
 import {
   createProjectFieldBody,
+  listProjectFieldsQuery,
   projectFieldIdParam,
   projectFieldExportQuery,
   projectFieldTableQuery,
@@ -36,6 +38,14 @@ import {
   updateProjectFieldBody,
   workspaceIdParam,
 } from "./schema";
+
+const projectFieldRevisionHeaders = {
+  ETag: {
+    description:
+      'Workspace revision, quoted: "<workspaceId>:<newestUpdatedAtMs>-<count>".',
+    schema: { type: "string" as const },
+  },
+};
 
 const listProjectFieldsRoute = createRoute({
   method: "get",
@@ -48,12 +58,20 @@ const listProjectFieldsRoute = createRoute({
     workspaceAccess.fromParam("workspaceId"),
     requireWorkspacePermission({ workspace: ["read"] }),
   ] as const,
-  request: { params: workspaceIdParam },
+  request: { params: workspaceIdParam, query: listProjectFieldsQuery },
   responses: {
-    200: jsonResponse(
-      "Ordered project field definitions",
-      projectFieldDefinitionListSchema,
-    ),
+    200: {
+      ...jsonResponse(
+        "Ordered project field definitions",
+        projectFieldDefinitionListSchema,
+      ),
+      headers: projectFieldRevisionHeaders,
+    },
+    304: {
+      description:
+        "Not modified: the supplied revision matches the workspace revision. The body is empty.",
+      headers: projectFieldRevisionHeaders,
+    },
     403: errorResponse("Missing workspace:read permission"),
     404: errorResponse("Workspace not found"),
   },
@@ -337,12 +355,18 @@ const projectField = apiRouter()
       "Content-Disposition": `attachment; filename="${safeFilename}"`,
     });
   })
-  .openapi(listProjectFieldsRoute, async (c) =>
-    c.json(
-      await getProjectFieldsByWorkspace(c.req.valid("param").workspaceId),
-      200,
-    ),
-  )
+  .openapi(listProjectFieldsRoute, async (c) => {
+    const { workspaceId } = c.req.valid("param");
+    const fields = await getProjectFieldsByWorkspace(workspaceId);
+    const revision = projectFieldRevision(workspaceId, fields);
+    const etag = `"${revision}"`;
+    const requested =
+      c.req.valid("query").revision ?? c.req.header("if-none-match");
+    if (matchesProjectFieldRevision(requested, revision)) {
+      return c.body(null, 304, { ETag: etag });
+    }
+    return c.json(fields, 200, { ETag: etag });
+  })
   .openapi(createProjectFieldRoute, async (c) =>
     c.json(await createProjectField(c.req.valid("json")), 200),
   )

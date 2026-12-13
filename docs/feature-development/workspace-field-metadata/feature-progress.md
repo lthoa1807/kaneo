@@ -14,10 +14,10 @@ Branch: feat/workspace-field-metadata
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Description end to end | REVIEW_REQUIRED | - |
-| P2 | Agent metadata: readOnly + revision | PENDING | - |
+| P1 | Description end to end | APPROVED | 2b51a41f22e72a8f900373f6d5cea8e506d302b0 |
+| P2 | Agent metadata: readOnly + revision | REVIEW_REQUIRED | - |
 
 ## Waiting for you (edit docs/feature-development/workspace-field-metadata/approvals.md)
-- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
+- P2 review: tick "P2.review.1.approve" or "P2.review.1.changes" (diff: review/p02-diff.md)
 
-Updated: 2026-12-13T11:33:53.661Z
+Updated: 2026-12-13T12:15:26.862Z

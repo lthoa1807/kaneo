@@ -527,6 +527,123 @@ describe("project field definitions", () => {
     ]);
   });
 
+  it("marks formula fields as read only", async () => {
+    const { member, app } = await fixture();
+    const workspaceId = member.workspace.id;
+    const start = await createField(app, {
+      workspaceId,
+      name: "Start",
+      type: "date",
+    });
+    const end = await createField(app, {
+      workspaceId,
+      name: "End",
+      type: "formula",
+      formula: {
+        kind: "date_add",
+        fromFieldId: start.id,
+        amount: 1,
+        unit: "month",
+      },
+    });
+
+    expect(start.readOnly).toBe(false);
+    expect(end.readOnly).toBe(true);
+
+    const listed = (await (
+      await app.request(`/api/project-field/workspace/${workspaceId}`)
+    ).json()) as Array<{ readOnly: boolean }>;
+    expect(listed.map((field) => field.readOnly)).toEqual([false, true]);
+  });
+
+  it("caches the list by workspace revision", async () => {
+    const { member, app } = await fixture();
+    const workspaceId = member.workspace.id;
+    const listUrl = `/api/project-field/workspace/${workspaceId}`;
+
+    const empty = await app.request(listUrl);
+    expect(empty.status).toBe(200);
+    expect(empty.headers.get("etag")).toBe(`"${workspaceId}:0-0"`);
+    expect(await empty.json()).toEqual([]);
+
+    const first = await createField(app, {
+      workspaceId,
+      name: "Customer",
+      type: "text",
+    });
+
+    const listed = await app.request(listUrl);
+    const revision = (listed.headers.get("etag") ?? "").replaceAll('"', "");
+    expect(revision).toMatch(new RegExp(`^${workspaceId}:\\d+-1$`));
+
+    const byQuery = await app.request(`${listUrl}?revision=${revision}`);
+    expect(byQuery.status).toBe(304);
+    expect(byQuery.headers.get("etag")).toBe(`"${revision}"`);
+    expect(await byQuery.text()).toBe("");
+
+    const byHeader = await app.request(listUrl, {
+      headers: { "if-none-match": `W/"${revision}"` },
+    });
+    expect(byHeader.status).toBe(304);
+    expect(await byHeader.text()).toBe("");
+
+    const queryWins = await app.request(`${listUrl}?revision=${revision}`, {
+      headers: { "if-none-match": '"stale"' },
+    });
+    expect(queryWins.status).toBe(304);
+
+    const staleQuery = await app.request(`${listUrl}?revision=stale`, {
+      headers: { "if-none-match": `"${revision}"` },
+    });
+    expect(staleQuery.status).toBe(200);
+    expect(staleQuery.headers.get("etag")).toBe(`"${revision}"`);
+
+    expect((await app.request(`${listUrl}?revision=`)).status).toBe(200);
+    expect((await app.request(`${listUrl}?revision=*`)).status).toBe(200);
+
+    await createField(app, { workspaceId, name: "Notes", type: "text" });
+    const afterCreate = await app.request(`${listUrl}?revision=${revision}`);
+    expect(afterCreate.status).toBe(200);
+    expect((await afterCreate.json()) as unknown[]).toHaveLength(2);
+    const createdRevision = (afterCreate.headers.get("etag") ?? "").replaceAll(
+      '"',
+      "",
+    );
+    expect(createdRevision).toMatch(new RegExp(`^${workspaceId}:\\d+-2$`));
+
+    // Wait so the update's updatedAt is strictly newer than the create.
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect((await updateField(app, first.id, { name: "Account" })).status).toBe(
+      200,
+    );
+    const afterUpdate = await app.request(
+      `${listUrl}?revision=${createdRevision}`,
+    );
+    expect(afterUpdate.status).toBe(200);
+    const updatedRevision = (afterUpdate.headers.get("etag") ?? "").replaceAll(
+      '"',
+      "",
+    );
+    expect(updatedRevision).not.toBe(createdRevision);
+    expect(updatedRevision).toMatch(new RegExp(`^${workspaceId}:\\d+-2$`));
+
+    expect(
+      (
+        await app.request(`/api/project-field/${first.id}`, {
+          method: "DELETE",
+        })
+      ).status,
+    ).toBe(200);
+    const afterDelete = await app.request(
+      `${listUrl}?revision=${updatedRevision}`,
+    );
+    expect(afterDelete.status).toBe(200);
+    expect((await afterDelete.json()) as unknown[]).toHaveLength(1);
+    expect((afterDelete.headers.get("etag") ?? "").replaceAll('"', "")).toMatch(
+      new RegExp(`^${workspaceId}:\\d+-1$`),
+    );
+  });
+
   it("reports usage, protects formula sources, and reorders atomically", async () => {
     const { member, firstProject, app } = await fixture();
     const workspaceId = member.workspace.id;

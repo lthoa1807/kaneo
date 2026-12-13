@@ -13,6 +13,7 @@ export const projectFieldDefinitionSchema = z
     options: z.array(z.string()).nullable(),
     hiddenOptions: z.array(z.string()),
     formula: projectFieldFormulaSchema.nullable(),
+    readOnly: z.boolean(),
     position: z.number(),
     createdAt: responseTimestamp,
     updatedAt: responseTimestamp,
