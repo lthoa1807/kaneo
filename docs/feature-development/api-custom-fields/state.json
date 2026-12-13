@@ -1,0 +1,36 @@
+{
+	"feature": "api-custom-fields",
+	"profile": "light",
+	"branch": "feat/project-create-custom-fields-api",
+	"user": "",
+	"approvers": [],
+	"required": ["G3"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "Create project with custom field values",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"apps/api/src/project/**",
+				"apps/api/src/project-field/controllers/set-project-field-value.ts",
+				"tests/api-integration/project-field-lifecycle.test.ts",
+				"apps/docs/openapi.json",
+				"docs/feature-development/api-custom-fields/**"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "22135332002c762c9f0d89f4198cea86aeacf199",
+			"baseline_dirty": ["AGENTS.md", "DEV_RUNBOOK.md"],
+			"baseline_hashes": {
+				"AGENTS.md": "a0279dc264b53b764a992d48ed0c06a2ff2b45d5",
+				"DEV_RUNBOOK.md": "da0e1436da0a73c59f780158f9f8a649b019bd0d"
+			},
+			"commit": "29fbafc709ca4735f578cac020c0405affe9b013",
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-12-13T06:16:23.248Z"
+}

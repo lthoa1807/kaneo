@@ -1,5 +1,5 @@
 import db from "../../database";
-import { insertProject } from "./insert-project";
+import { insertProject, type NewProject } from "./insert-project";
 
 async function createProject(
   workspaceId: string,
@@ -7,9 +7,10 @@ async function createProject(
   icon: string,
   slug: string,
   userId: string,
+  fields?: NewProject["fields"],
 ) {
   return db.transaction((tx) =>
-    insertProject(tx, { workspaceId, name, icon, slug, userId }),
+    insertProject(tx, { workspaceId, name, icon, slug, userId, fields }),
   );
 }
 

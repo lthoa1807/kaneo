@@ -55,7 +55,11 @@ async function valuesFor(app: App, projectId: string) {
   }>;
 }
 
-async function createProject(app: App, workspaceId: string) {
+async function createProject(
+  app: App,
+  workspaceId: string,
+  extra: { fields?: { fieldId: string; value: string | null }[] } = {},
+) {
   const response = await app.request("/api/project", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -64,6 +68,7 @@ async function createProject(app: App, workspaceId: string) {
       name: "Created through the API",
       icon: "Folder",
       slug: `KAN-${randomUUID().slice(0, 6).toUpperCase()}`,
+      ...extra,
     }),
   });
   const text = await response.text();
@@ -125,6 +130,56 @@ describe("project field lifecycle", () => {
     expect(await valuesFor(app, imported.id)).toContainEqual(
       expect.objectContaining({ id: defaulted.id, value: "Internal" }),
     );
+  });
+
+  it("creates a project with custom field values in the same transaction", async () => {
+    const { app, workspaceId } = await fixture();
+    const owner = await createField(app, workspaceId, {
+      name: "Owner",
+      type: "text",
+      defaultValue: "Unassigned",
+    });
+    const visibility = await createField(app, workspaceId, {
+      name: "Visibility",
+      type: "dropdown",
+      options: ["Internal", "Public"],
+      defaultValue: "Internal",
+    });
+
+    const created = await createProject(app, workspaceId, {
+      fields: [
+        { fieldId: owner.id, value: "Acme" },
+        { fieldId: visibility.id, value: "Public" },
+      ],
+    });
+    expect(await valuesFor(app, created.id)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: owner.id, value: "Acme" }),
+        expect.objectContaining({ id: visibility.id, value: "Public" }),
+      ]),
+    );
+
+    const countProjects = async () =>
+      (
+        await db
+          .select({ id: schema.projectTable.id })
+          .from(schema.projectTable)
+          .where(eq(schema.projectTable.workspaceId, workspaceId))
+      ).length;
+    const before = await countProjects();
+    const rejected = await app.request("/api/project", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        workspaceId,
+        name: "Rolled back",
+        icon: "Folder",
+        slug: `BAD-${randomUUID().slice(0, 6).toUpperCase()}`,
+        fields: [{ fieldId: visibility.id, value: "Nope" }],
+      }),
+    });
+    expect(rejected.status).toBe(400);
+    expect(await countProjects()).toBe(before);
   });
 
   it("turning a field required fills empty values without overwriting entries", async () => {

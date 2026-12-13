@@ -16,6 +16,14 @@ export const createProjectBody = z.object({
   workspaceId: z.string(),
   icon: z.string(),
   slug: z.string(),
+  fields: z
+    .array(z.object({ fieldId: z.string(), value: z.string().nullable() }))
+    .max(50)
+    .optional()
+    .openapi({
+      description:
+        "Custom field values to set in the same transaction. Invalid or unknown fields reject the whole create.",
+    }),
 });
 
 export const updateProjectBody = z.object({
