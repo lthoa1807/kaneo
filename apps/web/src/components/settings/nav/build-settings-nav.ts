@@ -202,6 +202,12 @@ export function buildSettingsNav({
           icon: Tag,
         },
         {
+          id: "workspace-project-fields",
+          label: t("settings:workspaceProjectFields.title"),
+          to: "/dashboard/settings/workspace/project-fields",
+          icon: SlidersHorizontal,
+        },
+        {
           id: "workspace-plugins",
           label: t("settings:workspacePlugins.title"),
           to: "/dashboard/settings/workspace/plugins",
