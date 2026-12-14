@@ -26,7 +26,7 @@ export function ProjectGeneralPage() {
   const isArchived = Boolean(projectDetail?.archivedAt);
   const isCurrentProject = project?.id === projectId;
   const { canUpdateProjects, canDeleteProjects } = useWorkspacePermission();
-  const canEdit = canUpdateProjects();
+  const canEdit = isCurrentProject && canUpdateProjects();
   const canDelete = canDeleteProjects();
   const { form, flushPendingSave } = useProjectAutosave({
     project,

@@ -157,7 +157,8 @@ export function useProjectAutosave({
             form.setValue(key, currentValues[key], { shouldDirty: true });
           }
 
-          await Promise.all([
+          // Refetches must not delay flushing the queued edit below.
+          void Promise.all([
             queryClient.invalidateQueries({ queryKey: ["tasks", project.id] }),
             queryClient.invalidateQueries({ queryKey: ["projects"] }),
             queryClient.invalidateQueries({

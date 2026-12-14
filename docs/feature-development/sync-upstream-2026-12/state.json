@@ -72,20 +72,20 @@
 			"base_sha": "297a426e6fd037285747d280201d5198852ef31a",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "87c792ad057819943896fb5fd9450af0416dcc23",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P4",
 			"name": "Web surface",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P2"],
 			"scope": ["apps/web/**"],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "87c792ad057819943896fb5fd9450af0416dcc23",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -140,5 +140,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-14T20:17:52.157Z"
+	"updated_at": "2026-12-14T21:05:03.407Z"
 }

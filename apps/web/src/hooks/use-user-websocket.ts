@@ -208,6 +208,21 @@ export function useUserWebSocket() {
               queryKey: ["assigned-tasks", workspaceId],
             });
           }
+          if (
+            message.type === "WORKSPACE_LABELS_UPDATED" &&
+            typeof message.workspaceId === "string" &&
+            message.workspaceId
+          ) {
+            const queryKey = ["labels", message.workspaceId];
+            // Calendar pickers share the workspace prefix. Invalidation alone
+            // would reuse initial requests started before the label changed.
+            void queryClient.resetQueries({
+              queryKey,
+              predicate: ({ state }) =>
+                state.fetchStatus === "fetching" && state.data === undefined,
+            });
+            void queryClient.invalidateQueries({ queryKey });
+          }
           if (message.type === "NOTIFICATION_CREATED") {
             queryClient.invalidateQueries({ queryKey: ["notifications"] });
           }
