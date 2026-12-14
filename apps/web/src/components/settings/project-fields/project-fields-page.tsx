@@ -20,6 +20,7 @@ export function ProjectFieldsPage() {
   const { t } = useTranslation();
   const { workspace, canManageSettings } = useWorkspacePermission();
   const workspaceId = workspace?.id ?? "";
+  const workspaceName = workspace?.name ?? "";
   const fieldsQuery = useProjectFields(workspaceId);
   const reorderFields = useReorderProjectFields(workspaceId);
   const canManage = canManageSettings();
@@ -114,7 +115,11 @@ export function ProjectFieldsPage() {
     <>
       <SettingsPage
         title={t("settings:workspaceProjectFields.title")}
-        description={t("settings:workspaceProjectFields.subtitle")}
+        description={
+          workspaceName
+            ? `${workspaceName} · ${t("settings:workspaceProjectFields.subtitle")}`
+            : t("settings:workspaceProjectFields.subtitle")
+        }
         actions={newFieldButton}
       >
         <SettingsSection>
