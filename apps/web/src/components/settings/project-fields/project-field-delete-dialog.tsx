@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import useDeleteProjectField from "@/hooks/mutations/project-field/use-delete-project-field";
 import useProjectFieldUsage from "@/hooks/queries/project-field/use-project-field-usage";
+import { fieldDisplayName } from "@/lib/field-display-name";
 import { toast } from "@/lib/toast";
 
 type ProjectFieldDeleteDialogProps = {
@@ -88,7 +89,7 @@ export function ProjectFieldDeleteDialog({
                   </p>
                   <ul className="mt-1 list-disc pl-5 text-muted-foreground">
                     {usage.data.dependentFormulas.map((formula) => (
-                      <li key={formula.id}>{formula.name}</li>
+                      <li key={formula.id}>{fieldDisplayName(formula)}</li>
                     ))}
                   </ul>
                 </div>

@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import type { ProjectFieldDefinition } from "@/components/project-fields/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { fieldDisplayName } from "@/lib/field-display-name";
 
 type ProjectFieldRowProps = {
   field: ProjectFieldDefinition;
@@ -35,7 +36,14 @@ export function ProjectFieldRow({
     <div className="flex items-center gap-3 px-4 py-3.5">
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="truncate font-medium text-sm">{field.name}</span>
+          <span className="truncate font-medium text-sm">
+            {fieldDisplayName(field)}
+          </span>
+          {field.label ? (
+            <span className="truncate font-mono text-muted-foreground text-xs">
+              {field.name}
+            </span>
+          ) : null}
           <Badge variant="secondary">{typeLabel}</Badge>
           {field.required ? (
             <Badge variant="outline">

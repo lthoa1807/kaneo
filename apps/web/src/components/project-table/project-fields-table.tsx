@@ -12,6 +12,7 @@ import { toast } from "@/lib/toast";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
+import { fieldDisplayName } from "@/lib/field-display-name";
 import {
   PROJECT_TABLE_FIXED_COLUMNS,
   ProjectFieldsTableRow,
@@ -271,7 +272,7 @@ export function ProjectFieldsTable({
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-0.5 bg-primary/60"
                 />
-                <span className="truncate">{field.name}</span>
+                <span className="truncate">{fieldDisplayName(field)}</span>
                 {field.required ? (
                   <span className="text-destructive" aria-hidden>
                     *
@@ -282,7 +283,7 @@ export function ProjectFieldsTable({
                 ) : null}
                 <ResizeHandle
                   label={t("workspace:projects.table.resizeColumn", {
-                    field: field.name,
+                    field: fieldDisplayName(field),
                   })}
                   width={
                     preferences?.widths[field.id] ?? defaultFieldWidth(field)

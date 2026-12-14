@@ -1,6 +1,7 @@
 import { Columns3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ProjectFieldDefinition } from "@/components/project-fields/types";
+import { fieldDisplayName } from "@/lib/field-display-name";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -43,7 +44,7 @@ export function ProjectTableColumnMenu({
                   onToggle(field.id, checked !== true)
                 }
               />
-              <span className="truncate">{field.name}</span>
+              <span className="truncate">{fieldDisplayName(field)}</span>
             </label>
           ))}
           {definitions.length === 0 ? (

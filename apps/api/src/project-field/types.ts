@@ -35,6 +35,7 @@ export type ProjectFieldDefinition = {
   id: string;
   workspaceId: string;
   name: string;
+  label: string | null;
   description: string | null;
   type: ProjectFieldType;
   required: boolean;
@@ -64,6 +65,7 @@ export type ProjectFieldValueInput = {
 export type ProjectFieldDefinitionInput = {
   workspaceId: string;
   name: string;
+  label?: string | null;
   type: ProjectFieldType;
   description?: string | null;
   required: boolean;
@@ -75,6 +77,7 @@ export type ProjectFieldDefinitionInput = {
 
 export type NormalizedProjectFieldDefinition = {
   name: string;
+  label: string | null;
   description: string | null;
   type: ProjectFieldType;
   required: boolean;
@@ -86,6 +89,7 @@ export type NormalizedProjectFieldDefinition = {
 
 export type ProjectFieldUpdateInput = {
   name?: string;
+  label?: string | null;
   type?: ProjectFieldType;
   description?: string | null;
   required?: boolean;

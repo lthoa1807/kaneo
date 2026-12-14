@@ -24,6 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { fieldDisplayName } from "@/lib/field-display-name";
 import { filterOperatorsFor, operatorNeedsValue } from "./project-table-search";
 
 const OPERATOR_KEYS: Record<ProjectFieldFilterOperator, string> = {
@@ -86,6 +87,8 @@ export function ProjectTableFilterDialog({
 
   if (!field) return null;
 
+  const fieldLabel = fieldDisplayName(field);
+
   const operators = filterOperatorsFor(field);
   const choices = field.options ?? [];
   const needsValue = operatorNeedsValue(operator);
@@ -97,7 +100,7 @@ export function ProjectTableFilterDialog({
       value={value || "true"}
       onValueChange={(next) => setValue(next ?? "true")}
     >
-      <SelectTrigger aria-label={field.name} className="w-full">
+      <SelectTrigger aria-label={fieldLabel} className="w-full">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -135,8 +138,8 @@ export function ProjectTableFilterDialog({
     </div>
   ) : field.type === "dropdown" ? (
     <Select value={value} onValueChange={(next) => setValue(next ?? "")}>
-      <SelectTrigger aria-label={field.name} className="w-full">
-        <SelectValue placeholder={field.name} />
+      <SelectTrigger aria-label={fieldLabel} className="w-full">
+        <SelectValue placeholder={fieldLabel} />
       </SelectTrigger>
       <SelectContent>
         {choices.map((choice) => (
@@ -155,7 +158,7 @@ export function ProjectTableFilterDialog({
             ? "date"
             : "text"
       }
-      aria-label={field.name}
+      aria-label={fieldLabel}
       value={value}
       onChange={(event) => setValue(event.target.value)}
     />
@@ -198,12 +201,12 @@ export function ProjectTableFilterDialog({
                 aria-label={t("workspace:projects.table.field")}
                 className="w-full"
               >
-                <SelectValue>{field.name}</SelectValue>
+                <SelectValue>{fieldLabel}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {filterable.map((item) => (
                   <SelectItem key={item.id} value={item.id}>
-                    {item.name}
+                    {fieldDisplayName(item)}
                   </SelectItem>
                 ))}
               </SelectContent>

@@ -1092,6 +1092,12 @@
           "name": {
             "type": "string"
           },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "description": {
             "type": [
               "string",
@@ -1258,6 +1264,7 @@
           "id",
           "workspaceId",
           "name",
+          "label",
           "description",
           "type",
           "required",
@@ -1425,11 +1432,18 @@
                 },
                 "name": {
                   "type": "string"
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
                 "id",
-                "name"
+                "name",
+                "label"
               ]
             }
           }
@@ -13321,6 +13335,13 @@
                   "name": {
                     "type": "string"
                   },
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Human display name. Trimmed before saving; at most 80 characters after trimming. Not required and not unique; the UI falls back to the name."
+                  },
                   "description": {
                     "type": [
                       "string",
@@ -13746,6 +13767,13 @@
                 "properties": {
                   "name": {
                     "type": "string"
+                  },
+                  "label": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Human display name. Trimmed before saving; at most 80 characters after trimming. Null or empty clears it; omitting it keeps the stored value."
                   },
                   "description": {
                     "type": [

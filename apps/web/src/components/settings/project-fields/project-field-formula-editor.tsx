@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { fieldDisplayName } from "@/lib/field-display-name";
 
 type ProjectFieldFormulaEditorProps = {
   fields: ProjectFieldDefinition[];
@@ -62,30 +63,33 @@ export function ProjectFieldFormulaEditor({
     selected: string,
     candidates: ProjectFieldDefinition[],
     onSelect: (id: string) => void,
-  ) => (
-    <div className="space-y-1.5">
-      <Label>{label}</Label>
-      <Select
-        value={selected}
-        onValueChange={(next) => {
-          if (typeof next === "string" && next) onSelect(next);
-        }}
-      >
-        <SelectTrigger aria-label={label} className="w-full">
-          <SelectValue placeholder={label}>
-            {candidates.find((field) => field.id === selected)?.name}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          {candidates.map((field) => (
-            <SelectItem key={field.id} value={field.id}>
-              {field.name}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
+  ) => {
+    const current = candidates.find((field) => field.id === selected);
+    return (
+      <div className="space-y-1.5">
+        <Label>{label}</Label>
+        <Select
+          value={selected}
+          onValueChange={(next) => {
+            if (typeof next === "string" && next) onSelect(next);
+          }}
+        >
+          <SelectTrigger aria-label={label} className="w-full">
+            <SelectValue placeholder={label}>
+              {current ? fieldDisplayName(current) : null}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            {candidates.map((field) => (
+              <SelectItem key={field.id} value={field.id}>
+                {fieldDisplayName(field)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-3">

@@ -6,6 +6,7 @@ export const projectFieldDefinitionSchema = z
     id: z.string(),
     workspaceId: z.string(),
     name: z.string(),
+    label: z.string().nullable(),
     description: z.string().nullable(),
     type: projectFieldTypeSchema,
     required: z.boolean(),
@@ -48,6 +49,7 @@ export const projectFieldValueSchema = z
 export const dependentProjectFormulaSchema = z.object({
   id: z.string(),
   name: z.string(),
+  label: z.string().nullable(),
 });
 
 export const projectFieldUsageSchema = z

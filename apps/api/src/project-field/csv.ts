@@ -75,9 +75,19 @@ export function serializeProjectFieldCsvHeader(
   columnIds: string[],
 ) {
   const columns = selectedDefinitions(definitions, columnIds);
+  const headers = columns.map((definition) => {
+    if (!definition.label) return definition.name;
+    // Two fields may share a display name; the key keeps the header unique.
+    const shared = columns.some(
+      (other) => other.id !== definition.id && other.label === definition.label,
+    );
+    return shared
+      ? `${definition.label} (${definition.name})`
+      : definition.label;
+  });
   return `${BOM}${[
     csvCell("Project"),
-    ...columns.map((definition) => csvCell(guardCell(definition.name, false))),
+    ...headers.map((header) => csvCell(guardCell(header, false))),
   ].join(",")}\r\n`;
 }
 

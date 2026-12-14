@@ -16,6 +16,7 @@ function field(
     workspaceId: "workspace-1",
     description: null,
     name: "Customer",
+    label: null,
     type: "text",
     required: false,
     defaultValue: null,
@@ -30,7 +31,8 @@ function field(
 }
 
 const values: ProjectFieldFormValues = {
-  name: "Customer",
+  label: "Customer",
+  name: "CUSTOMER",
   description: "",
   type: "text",
   required: false,
@@ -39,6 +41,39 @@ const values: ProjectFieldFormValues = {
 };
 
 describe("project field form", () => {
+  it("requires a display name on create but allows editing without one", () => {
+    expect(
+      validateProjectFieldForm(
+        { ...values, label: " " },
+        { existing: [], formula: null },
+      ).label,
+    ).toBe("requiredLabel");
+
+    expect(
+      validateProjectFieldForm(
+        { ...values, label: "" },
+        { editingId: "field-1", existing: [], formula: null },
+      ).label,
+    ).toBeUndefined();
+
+    expect(
+      validateProjectFieldForm(
+        { ...values, label: "x".repeat(81) },
+        { editingId: "field-1", existing: [], formula: null },
+      ).label,
+    ).toBe("labelTooLong");
+  });
+
+  it("round-trips the label through the form", () => {
+    expect(
+      projectFieldFormFromDefinition(field({ label: "Số hợp đồng" })).label,
+    ).toBe("Số hợp đồng");
+    expect(projectFieldFormFromDefinition(field({ label: null })).label).toBe(
+      "",
+    );
+    expect(emptyProjectFieldForm().label).toBe("");
+  });
+
   it("requires a name and rejects a duplicate name case-insensitively", () => {
     expect(
       validateProjectFieldForm(

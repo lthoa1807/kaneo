@@ -1,0 +1,41 @@
+{
+	"mode": "delegation",
+	"rule_source": "ocr delegate rule --format json (group 1: **/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts}; group 2: **/*.sql)",
+	"files": [
+		"apps/api/src/project-field/csv.ts",
+		"apps/api/src/project-field/csv.test.ts",
+		"apps/web/src/components/project-table/project-field-cell.tsx",
+		"apps/web/src/components/project-table/project-field-cell.test.tsx",
+		"apps/web/src/components/project-table/project-fields-table.tsx",
+		"apps/web/src/components/project-table/project-fields-table.test.tsx",
+		"apps/web/src/components/project-table/project-table-column-menu.tsx",
+		"apps/web/src/components/project-table/project-table-filter-dialog.tsx",
+		"apps/web/src/components/project-table/project-table-sort-control.tsx",
+		"apps/web/src/components/project-table/project-table-toolbar.tsx",
+		"apps/web/src/components/settings/project-fields/project-field-formula-editor.tsx",
+		"apps/web/src/components/settings/project-general/project-field-value-row.tsx"
+	],
+	"findings": [
+		{
+			"severity": "Low",
+			"file": "apps/web/src/components/project-table/project-table-toolbar.tsx",
+			"line": 47,
+			"summary": "The filter-chip remove button still announced the machine key instead of the display name.",
+			"detail": "The chip text went through fieldDisplayName, but the removeFilter aria-label was built from a name-only helper, so a screen reader read \"Remove filter CONTRACT_NUMBER\" next to \"Số hợp đồng contains x\".",
+			"resolved": true,
+			"fix": "Replaced the name-only helper with fieldLabel(fieldId) = fieldDisplayName(field) ?? fieldId."
+		}
+	],
+	"checked": [
+		"Obvious Typos or Spelling Errors",
+		"Dead Code (unreachable branches, unused variables, commented-out blocks)",
+		"Code Quality (duplicate code, comments, hardcoding, var, ==/!=, any, null checks, nested ternaries)",
+		"React Best Practices (hooks, state placement, effect dependencies, memoization, render side effects, inline styles, inner components)",
+		"Async Handling (error handling, async/await)",
+		"Code Security (XSS, innerHTML, eval/Function, document.write, secrets, prototypes)",
+		"Correctness: label is display-only, identity stays keyed by field.id",
+		"Correctness: CSV escaping, guard and single BOM still apply to label-derived headers",
+		"Correctness: label = null still renders the key in UI and CSV"
+	],
+	"verdict": "approve after fix"
+}

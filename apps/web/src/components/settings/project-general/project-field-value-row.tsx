@@ -6,6 +6,7 @@ import { ProjectFieldBooleanEditor } from "@/components/project-fields/project-f
 import type { ProjectFieldWithValue } from "@/components/project-fields/types";
 import { SettingsRow } from "@/components/settings/settings-row";
 import { Button } from "@/components/ui/button";
+import { fieldDisplayName } from "@/lib/field-display-name";
 
 type ProjectFieldValueRowProps = {
   field: ProjectFieldWithValue;
@@ -18,7 +19,7 @@ function toEditableField(
   field: ProjectFieldWithValue,
 ): EditableFieldDefinition {
   return {
-    name: field.name,
+    name: fieldDisplayName(field),
     type: field.type as EditableFieldDefinition["type"],
     required: field.required,
     defaultValue: field.defaultValue,
@@ -34,6 +35,7 @@ export function ProjectFieldValueRow({
   onSave,
 }: ProjectFieldValueRowProps) {
   const { t } = useTranslation();
+  const fieldLabel = fieldDisplayName(field);
   const definedInWorkspace = t(
     "settings:projectGeneral.projectFields.definedInWorkspace",
   );
@@ -41,7 +43,7 @@ export function ProjectFieldValueRow({
   if (field.type === "formula") {
     return (
       <SettingsRow
-        title={field.name}
+        title={fieldLabel}
         description={definedInWorkspace}
         badge={
           field.required ? (
@@ -60,9 +62,9 @@ export function ProjectFieldValueRow({
 
   if (field.type === "boolean") {
     return (
-      <SettingsRow title={field.name} description={definedInWorkspace}>
+      <SettingsRow title={fieldLabel} description={definedInWorkspace}>
         <ProjectFieldBooleanEditor
-          name={field.name}
+          name={fieldLabel}
           value={field.value}
           required={field.required}
           disabled={!canEdit || saving}
@@ -92,14 +94,14 @@ export function ProjectFieldValueRow({
       size="sm"
       className="max-w-56 justify-start truncate font-normal"
       disabled={!canEdit || saving}
-      aria-label={field.name}
+      aria-label={fieldLabel}
     >
       {field.value ? field.value : t("tasks:customFields.empty")}
     </Button>
   );
 
   return (
-    <SettingsRow title={field.name} description={definedInWorkspace}>
+    <SettingsRow title={fieldLabel} description={definedInWorkspace}>
       {canEdit ? (
         <CustomFieldPopover
           field={toEditableField(field)}
@@ -130,6 +132,7 @@ function LongTextRow({
   onSave: (value: string | null) => void;
 }) {
   const { t } = useTranslation();
+  const fieldLabel = fieldDisplayName(field);
   const [draft, setDraft] = useState(field.value ?? "");
 
   useEffect(() => {
@@ -138,7 +141,7 @@ function LongTextRow({
 
   if (!canEdit) {
     return (
-      <SettingsRow title={field.name} stack>
+      <SettingsRow title={fieldLabel} stack>
         <p className="whitespace-pre-wrap text-muted-foreground text-sm">
           {field.value || "—"}
         </p>
@@ -148,14 +151,14 @@ function LongTextRow({
 
   return (
     <SettingsRow
-      title={field.name}
+      title={fieldLabel}
       description={t(
         "settings:projectGeneral.projectFields.definedInWorkspace",
       )}
       stack
     >
       <textarea
-        aria-label={field.name}
+        aria-label={fieldLabel}
         value={draft}
         disabled={saving}
         rows={3}

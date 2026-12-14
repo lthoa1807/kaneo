@@ -10,6 +10,7 @@ function baseField(
 ) {
   return {
     name: "Customer",
+    label: null,
     type: "text",
     required: false,
     defaultValue: null,
@@ -20,6 +21,95 @@ function baseField(
     ...overrides,
   };
 }
+
+describe("project field label", () => {
+  it("trims the label on create and stores null for empty", () => {
+    expect(
+      normalizeProjectFieldDefinition({
+        workspaceId: "workspace-1",
+        name: "CONTRACT_NUMBER",
+        type: "text",
+        required: false,
+        label: "  Số hợp đồng  ",
+      }).label,
+    ).toBe("Số hợp đồng");
+
+    expect(
+      normalizeProjectFieldDefinition({
+        workspaceId: "workspace-1",
+        name: "CONTRACT_NUMBER",
+        type: "text",
+        required: false,
+        label: "   ",
+      }).label,
+    ).toBeNull();
+
+    expect(
+      normalizeProjectFieldDefinition({
+        workspaceId: "workspace-1",
+        name: "CONTRACT_NUMBER",
+        type: "text",
+        required: false,
+      }).label,
+    ).toBeNull();
+  });
+
+  it("accepts exactly 80 characters and rejects 81", () => {
+    const atLimit = "x".repeat(80);
+    expect(
+      normalizeProjectFieldDefinition({
+        workspaceId: "workspace-1",
+        name: "CONTRACT_NUMBER",
+        type: "text",
+        required: false,
+        label: atLimit,
+      }).label,
+    ).toBe(atLimit);
+
+    expect(() =>
+      normalizeProjectFieldDefinition({
+        workspaceId: "workspace-1",
+        name: "CONTRACT_NUMBER",
+        type: "text",
+        required: false,
+        label: "x".repeat(81),
+      }),
+    ).toThrow(HTTPException);
+  });
+
+  it("keeps the stored label when an update omits it", () => {
+    const resolved = resolveProjectFieldUpdate(
+      baseField({ label: "Số hợp đồng" }),
+      { name: "Renamed" },
+    );
+
+    expect(resolved.label).toBe("Số hợp đồng");
+  });
+
+  it("clears the label with an empty value and keeps it for a formula update", () => {
+    expect(
+      resolveProjectFieldUpdate(baseField({ label: "old" }), {
+        label: "   ",
+      }).label,
+    ).toBeNull();
+
+    expect(
+      resolveProjectFieldUpdate(
+        baseField({
+          type: "formula",
+          label: "Computed target date",
+          formula: {
+            kind: "date_add",
+            fromFieldId: "date-1",
+            amount: 5,
+            unit: "day",
+          },
+        }),
+        { label: "New label" },
+      ).label,
+    ).toBe("New label");
+  });
+});
 
 describe("project field description", () => {
   it("trims the description on create", () => {

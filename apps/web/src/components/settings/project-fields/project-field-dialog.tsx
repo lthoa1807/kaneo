@@ -23,6 +23,7 @@ import useCreateProjectField from "@/hooks/mutations/project-field/use-create-pr
 import useUpdateProjectField from "@/hooks/mutations/project-field/use-update-project-field";
 import { toast } from "@/lib/toast";
 import { Button } from "@/components/ui/button";
+import { deriveFieldKey } from "./field-key";
 import {
   Dialog,
   DialogDescription,
@@ -55,6 +56,8 @@ const TYPE_ERROR_KEYS: Record<
   NonNullable<ProjectFieldFormErrors[keyof ProjectFieldFormErrors]>,
   string
 > = {
+  requiredLabel: "settings:workspaceProjectFields.labelRequired",
+  labelTooLong: "settings:workspaceProjectFields.labelTooLong",
   requiredName: "settings:workspaceProjectFields.nameRequired",
   duplicateName: "settings:workspaceProjectFields.duplicateName",
   requiredOptions: "settings:workspaceProjectFields.optionsRequired",
@@ -78,6 +81,9 @@ export function ProjectFieldDialog({
     field?.formula ?? null,
   );
   const [errors, setErrors] = useState<ProjectFieldFormErrors>({});
+  // An existing field keeps its key; the display name never rewrites it.
+  const [keyTouched, setKeyTouched] = useState(field !== null);
+  const labelId = useId();
   const nameId = useId();
   const descriptionId = useId();
   const typeId = useId();
@@ -96,6 +102,20 @@ export function ProjectFieldDialog({
   ) => {
     setValues((current) => ({ ...current, [key]: value }));
     setErrors({});
+  };
+
+  const changeLabel = (label: string) => {
+    setValues((current) => ({
+      ...current,
+      label,
+      name: keyTouched ? current.name : deriveFieldKey(label),
+    }));
+    setErrors({});
+  };
+
+  const changeName = (name: string) => {
+    setKeyTouched(true);
+    update("name", name);
   };
 
   const changeType = (type: ProjectFieldType) => {
@@ -129,6 +149,7 @@ export function ProjectFieldDialog({
     const options = parseProjectFieldOptions(values.optionsText);
     const payload = {
       name: values.name.trim(),
+      label: values.label.trim() || null,
       description: values.description.trim() || null,
       type: values.type,
       required: values.type === "formula" ? false : values.required,
@@ -189,18 +210,46 @@ export function ProjectFieldDialog({
           </DialogHeader>
           <DialogPanel className="max-h-[65vh] space-y-4 overflow-y-auto">
             <div className="space-y-1.5">
+              <Label htmlFor={labelId}>
+                {t("settings:workspaceProjectFields.labelLabel")}
+              </Label>
+              <Input
+                id={labelId}
+                value={values.label}
+                maxLength={80}
+                placeholder={t(
+                  "settings:workspaceProjectFields.namePlaceholder",
+                )}
+                aria-invalid={errors.label ? true : undefined}
+                onChange={(event) => changeLabel(event.target.value)}
+              />
+              <p className="text-muted-foreground text-xs">
+                {t("settings:workspaceProjectFields.labelHint")}
+              </p>
+              {errors.label ? (
+                <p className="text-destructive-foreground text-xs">
+                  {t(TYPE_ERROR_KEYS[errors.label])}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="space-y-1.5">
               <Label htmlFor={nameId}>
                 {t("settings:workspaceProjectFields.nameLabel")}
               </Label>
               <Input
                 id={nameId}
+                className="font-mono"
                 value={values.name}
                 placeholder={t(
                   "settings:workspaceProjectFields.namePlaceholder",
                 )}
                 aria-invalid={errors.name ? true : undefined}
-                onChange={(event) => update("name", event.target.value)}
+                onChange={(event) => changeName(event.target.value)}
               />
+              <p className="text-muted-foreground text-xs">
+                {t("settings:workspaceProjectFields.keyHint")}
+              </p>
               {errors.name ? (
                 <p className="text-destructive-foreground text-xs">
                   {t(TYPE_ERROR_KEYS[errors.name])}

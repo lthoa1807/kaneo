@@ -677,7 +677,7 @@ describe("project field definitions", () => {
       projectCount: 2,
       valueCount: 1,
       dependentFormulaCount: 1,
-      dependentFormulas: [{ id: formula.id, name: "End" }],
+      dependentFormulas: [{ id: formula.id, name: "End", label: null }],
     });
 
     const blockedDelete = await app.request(`/api/project-field/${source.id}`, {

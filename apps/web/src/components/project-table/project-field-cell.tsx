@@ -8,12 +8,13 @@ import type {
   ProjectFieldTableProject,
 } from "@/components/project-fields/types";
 import { Button } from "@/components/ui/button";
+import { fieldDisplayName } from "@/lib/field-display-name";
 
 function toEditableField(
   field: ProjectFieldDefinition,
 ): EditableFieldDefinition {
   return {
-    name: field.name,
+    name: fieldDisplayName(field),
     type: field.type as EditableFieldDefinition["type"],
     required: field.required,
     defaultValue: field.defaultValue,
@@ -34,6 +35,7 @@ export function ProjectFieldCell({
   onSave: (value: string | null) => void;
 }) {
   const { t } = useTranslation();
+  const fieldLabel = fieldDisplayName(field);
   const value =
     field.type === "formula"
       ? (project.formulas[field.id] ?? null)
@@ -59,7 +61,7 @@ export function ProjectFieldCell({
             params={{ projectId: project.id }}
           />
         }
-        aria-label={`${field.name}: ${project.name}`}
+        aria-label={`${fieldLabel}: ${project.name}`}
       >
         {value ?? "—"}
       </Button>
@@ -69,7 +71,7 @@ export function ProjectFieldCell({
   if (field.type === "boolean") {
     return (
       <ProjectFieldBooleanEditor
-        name={`${field.name}: ${project.name}`}
+        name={`${fieldLabel}: ${project.name}`}
         value={value}
         required={field.required}
         disabled={!canEdit}
@@ -85,7 +87,7 @@ export function ProjectFieldCell({
       size="sm"
       className="h-auto max-w-full justify-start truncate px-1 font-normal"
       disabled={!canEdit}
-      aria-label={`${field.name}: ${project.name}`}
+      aria-label={`${fieldLabel}: ${project.name}`}
     >
       {value ?? (
         <span className="text-muted-foreground/70">
