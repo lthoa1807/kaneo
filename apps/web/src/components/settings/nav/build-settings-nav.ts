@@ -3,6 +3,7 @@ import {
   Bell,
   Building2,
   Code,
+  Columns3,
   CreditCard,
   Import,
   KeyRound,
@@ -205,7 +206,7 @@ export function buildSettingsNav({
           id: "workspace-project-fields",
           label: t("settings:workspaceProjectFields.title"),
           to: "/dashboard/settings/workspace/project-fields",
-          icon: SlidersHorizontal,
+          icon: Columns3,
         },
         {
           id: "workspace-plugins",
