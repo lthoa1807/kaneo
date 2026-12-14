@@ -30,3 +30,7 @@ Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-
 - [x] **APPROVE P1** | by: hoalt | date: 2026-12-14 | via: chat | quote: "approve" <!-- gate:P1.review.1.approve -->
 - [ ] **REQUEST CHANGES on P1** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P1.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P1** (optional: leave unticked to commit yourself) | by: hoalt | date: 2026-12-14 | via: chat | quote: "thực hiện commit" <!-- gate:P1.review.1.commit -->
+
+## P2 · Display name in task/table readers and CSV · authorization (attempt 1)
+Scope: apps/web/src/components/task/**, apps/web/src/components/custom-fields/**, apps/web/src/components/project-table/**, apps/web/src/components/project/**, apps/web/src/components/settings/project-fields/project-field-formula-editor.tsx, apps/web/src/components/settings/project-general/**, apps/api/src/project-field/csv.ts, apps/api/src/project-field/csv.test.ts, apps/api/src/project-field/controllers/export-project-field-table.test.ts
+- [ ] **AUTHORIZE the agent to start P2** | by: ________ | date: ____-__-__ <!-- gate:P2.authorize.1 -->
