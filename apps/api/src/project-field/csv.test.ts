@@ -12,13 +12,14 @@ function definition(
   name: string,
   type: ProjectFieldType,
   formula: ProjectFieldDefinition["formula"] = null,
+  label: string | null = null,
 ): ProjectFieldDefinition {
   return {
     id,
     workspaceId: "workspace",
     description: null,
     name,
-    label: null,
+    label,
     type,
     required: false,
     defaultValue: null,
@@ -144,6 +145,51 @@ describe("serializeProjectFieldCsv", () => {
     });
     expect(csv).toContain(`"'  =Acme"`);
     expect(csv).toContain(`"'\t=cmd"`);
+  });
+
+  it("uses the display name and keeps the key when there is none", () => {
+    const labelled = definition(
+      "contract",
+      "CONTRACT_NUMBER",
+      "text",
+      null,
+      "Số hợp đồng",
+    );
+    expect(
+      serializeProjectFieldCsvHeader(
+        [labelled, customer],
+        ["contract", "customer"],
+      ),
+    ).toBe(`\uFEFF"Project","Số hợp đồng","Customer"\r\n`);
+  });
+
+  it("disambiguates two fields that share a display name", () => {
+    const first = definition(
+      "first",
+      "CONTRACT_A",
+      "text",
+      null,
+      "Số hợp đồng",
+    );
+    const second = definition(
+      "second",
+      "CONTRACT_B",
+      "text",
+      null,
+      "Số hợp đồng",
+    );
+    expect(
+      serializeProjectFieldCsvHeader([first, second], ["first", "second"]),
+    ).toBe(
+      `\uFEFF"Project","Số hợp đồng (CONTRACT_A)","Số hợp đồng (CONTRACT_B)"\r\n`,
+    );
+  });
+
+  it("still guards a header that a spreadsheet would evaluate", () => {
+    const risky = definition("risky", "=CMD", "text", null, "=1+1");
+    expect(serializeProjectFieldCsvHeader([risky], ["risky"])).toBe(
+      `\uFEFF"Project","'=1+1"\r\n`,
+    );
   });
 
   it("keeps the primitives composable without a duplicate BOM", () => {

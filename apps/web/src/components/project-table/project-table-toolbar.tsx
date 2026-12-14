@@ -10,6 +10,7 @@ import type {
 import exportProjectFieldTable from "@/fetchers/project-field/export-project-field-table";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { fieldDisplayName } from "@/lib/field-display-name";
 import { toast } from "@/lib/toast";
 import { ProjectTableColumnMenu } from "./project-table-column-menu";
 import { ProjectTableFilterDialog } from "./project-table-filter-dialog";
@@ -43,8 +44,10 @@ export function ProjectTableToolbar({
   );
   const [exporting, setExporting] = useState(false);
 
-  const fieldName = (fieldId: string) =>
-    definitions.find((field) => field.id === fieldId)?.name ?? fieldId;
+  const fieldLabel = (fieldId: string) => {
+    const field = definitions.find((item) => item.id === fieldId);
+    return field ? fieldDisplayName(field) : fieldId;
+  };
 
   const describe = (filter: ProjectFieldFilter) => {
     const field = definitions.find((item) => item.id === filter.fieldId);
@@ -78,7 +81,7 @@ export function ProjectTableToolbar({
     const value = Array.isArray(filter.value)
       ? filter.value.join(", ")
       : filter.value;
-    return `${field.name} ${operator}${value ? ` ${value}` : ""}`;
+    return `${fieldDisplayName(field)} ${operator}${value ? ` ${value}` : ""}`;
   };
 
   const handleExport = async () => {
@@ -187,7 +190,7 @@ export function ProjectTableToolbar({
                 variant="ghost"
                 size="icon-xs"
                 aria-label={t("workspace:projects.table.removeFilter", {
-                  field: fieldName(filter.fieldId),
+                  field: fieldLabel(filter.fieldId),
                 })}
                 onClick={() =>
                   setFilters(

@@ -33,4 +33,10 @@ Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-
 
 ## P2 · Display name in task/table readers and CSV · authorization (attempt 1)
 Scope: apps/web/src/components/task/**, apps/web/src/components/custom-fields/**, apps/web/src/components/project-table/**, apps/web/src/components/project/**, apps/web/src/components/settings/project-fields/project-field-formula-editor.tsx, apps/web/src/components/settings/project-general/**, apps/api/src/project-field/csv.ts, apps/api/src/project-field/csv.test.ts, apps/api/src/project-field/controllers/export-project-field-table.test.ts
-- [ ] **AUTHORIZE the agent to start P2** | by: ________ | date: ____-__-__ <!-- gate:P2.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P2** | by: hoalt | date: 2026-12-14 | via: chat | quote: "P2.authorize.1" <!-- gate:P2.authorize.1 -->
+
+## P2 · Display name in task/table readers and CSV · review round 1
+Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-review.md
+- [x] **APPROVE P2** | by: hoalt | date: 2026-12-14 | via: chat | quote: "Approve P2" <!-- gate:P2.review.1.approve -->
+- [ ] **REQUEST CHANGES on P2** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P2.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: hoalt | date: 2026-12-14 | via: chat | quote: "P2.review.1.commit" <!-- gate:P2.review.1.commit -->

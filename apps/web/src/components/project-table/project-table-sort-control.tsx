@@ -5,6 +5,7 @@ import type {
   ProjectFieldSort,
 } from "@/components/project-fields/types";
 import { Button } from "@/components/ui/button";
+import { fieldDisplayName } from "@/lib/field-display-name";
 import {
   Popover,
   PopoverContent,
@@ -38,7 +39,7 @@ export function ProjectTableSortControl({
     })),
     ...definitions
       .filter((field) => field.type !== "formula")
-      .map((field) => ({ key: field.id, label: field.name })),
+      .map((field) => ({ key: field.id, label: fieldDisplayName(field) })),
   ];
   const used = new Set(sort.map((item) => item.key));
 

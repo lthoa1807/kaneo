@@ -155,6 +155,23 @@ describe("ProjectFieldsTable", () => {
     ).toBeTruthy();
   });
 
+  it("labels the column header with the display name", () => {
+    m.definitions = [
+      definition({
+        id: "contract",
+        name: "CONTRACT_NUMBER",
+        label: "Số hợp đồng",
+        type: "text",
+      }),
+      definition({ id: "notes", name: "NOTES", type: "text" }),
+    ];
+    renderTable();
+    expect(
+      screen.getByRole("columnheader", { name: /Số hợp đồng/ }),
+    ).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: /NOTES/ })).toBeTruthy();
+  });
+
   it("renders projects and saves an edited cell", () => {
     m.definitions = [definition({ id: "field", name: "Budget", type: "text" })];
     m.projects = [
