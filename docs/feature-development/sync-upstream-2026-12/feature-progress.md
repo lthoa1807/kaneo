@@ -3,7 +3,7 @@
 Feature: sync-upstream-2026-12
 Profile: standard
 Overall Status: IN_PROGRESS
-Stage: S5
+Stage: S6
 Branch: main
 
 ## Gates (from approvals.md)
@@ -19,9 +19,9 @@ Branch: main
 | P3 | API surface + OpenAPI | APPROVED | 87c792ad057819943896fb5fd9450af0416dcc23 |
 | P4 | Web surface | APPROVED | e2344af9526718e72b71617b9ac663575e0cc53e |
 | P5 | Semantic integration + regression tests | APPROVED | 6e15a869049cbc0ec64032063fbe66a99adc0554 |
-| P6 | CI fixes | REVIEW_REQUIRED | - |
+| P6 | CI fixes | APPROVED | 43eb4f940f2575daebdb2e9b546e3adbaeeeafd4 |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-12/approvals.md)
-- P6 review: tick "P6.review.1.approve" or "P6.review.1.changes" (diff: review/p06-diff.md)
+- (nothing)
 
-Updated: 2026-12-14T22:04:13.324Z
+Updated: 2026-12-14T22:20:40.902Z
