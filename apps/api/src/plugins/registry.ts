@@ -40,6 +40,7 @@ export function initializeEventSubscriptions(): void {
   subscribeToEvent<{
     taskId: string;
     userId: string;
+    currentUserId?: string | null;
     title: string;
     description: string;
     priority: string;
@@ -51,6 +52,7 @@ export function initializeEventSubscriptions(): void {
       taskId: data.taskId,
       projectId: data.projectId,
       userId: data.userId,
+      currentUserId: data.currentUserId,
       title: data.title,
       description: data.description,
       priority: data.priority,
@@ -269,7 +271,9 @@ export function initializeEventSubscriptions(): void {
   subscribeToEvent<{ taskId: string; toProjectId: string }>(
     "task.moved",
     async (data) => {
-      await reconcileTaskSync(data.toProjectId, data.taskId);
+      await reconcileTaskSync(data.toProjectId, data.taskId, undefined, {
+        includeLegacyGithub: true,
+      });
     },
   );
   subscribeToEvent<{ projectId: string; integrationId: string }>(

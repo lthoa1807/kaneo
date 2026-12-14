@@ -1,0 +1,69 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review (delegate mode)",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json 'apps/web/src/**' 'apps/web/*.conf'"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p4-ocr-preview.json",
+		"rules": "/tmp/opencode/p4-ocr-rules.json",
+		"rule_groups": 1
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "87c792ad057819943896fb5fd9450af0416dcc23",
+	"scope": ["apps/web/**"],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"findings": [
+		{
+			"id": "P04-1",
+			"severity": "Medium",
+			"file": "apps/web/src/components/settings/project-general/use-project-autosave.ts",
+			"line": 174,
+			"problem": "The autosave awaited the post-save query invalidations before flushing the edit queued while the save was in flight. The fork's page also queries the project detail (archived badge), so invalidating [\"projects\", workspaceId, id] added a refetch; the flush resolved after the user left, and project A's last edit was never sent — a silent loss of the user's typed change.",
+			"why": "Upstream's new project-general-page.test.tsx caught it once the fork's page kept its extra useGetProject query (2 updateProject calls instead of 3). The queued edit itself was correct: the route remounts per projectId, so each hook instance only ever queues its own project.",
+			"fix": "One line: `void Promise.all([...])` instead of `await`, so refetches no longer delay the queued flush. The queue keeps upstream's single slot (a per-project Map was tried first and removed as unnecessary because of remountDeps). Verified: page test 2/2, autosave suite 8/8, 60 changed files / 658 tests pass.",
+			"resolved": true,
+			"source": "upstream test failure + instrumentation"
+		},
+		{
+			"id": "P04-2",
+			"severity": "Medium",
+			"file": "apps/web/**",
+			"line": 0,
+			"problem": "Only the 60 test files that P4 touches were executed, not the full 478-file web suite.",
+			"why": "Full jsdom suite is the heaviest local job on this WSL box; the CI check job runs `pnpm --filter @kaneo/web test` before anything else.",
+			"fix": "Ran the 60 changed files: 60 files / 658 tests pass, including use-user-websocket-lifecycle (both branches), project-general-page, use-project-autosave, task-description. Remainder to CI.",
+			"resolved": false,
+			"source": "direct run"
+		},
+		{
+			"id": "P04-3",
+			"severity": "Low",
+			"file": "packages/editor/dist",
+			"line": 0,
+			"problem": "packages/editor/dist was built before P2 synced packages/editor/src, so the local task-description mention test read the old KaneoMention and failed (label parsed as empty).",
+			"why": "dist is gitignored; a plain `vp test` bypasses the workspace build pipeline, so a stale artifact looks like a code bug.",
+			"fix": "Rebuilt packages/editor (tsc -p tsconfig.json); the test then passed 10/10. No tracked file changes. CI runs the pipeline build, so it is not affected.",
+			"resolved": true,
+			"source": "dist/src comparison"
+		},
+		{
+			"id": "P04-4",
+			"severity": "Low",
+			"file": "apps/web/src/{index.css,hooks/use-user-websocket.ts,hooks/use-workspace-permission.ts,components/notification/notification-text.ts,...}",
+			"line": 0,
+			"problem": "Ten files were changed by both sides; a clean 3-way merge can still drop one side's intent.",
+			"why": "The merge is textual; only reading each delta proves the fork's palette, guest invitations, intake copy and archived badge survived.",
+			"fix": "Read every fork-vs-upstream delta: the OKLCH `[data-palette=modern]` block, guest invite modal copy, intake notification branches, workspace-membership permission hook, project-fields nav entry and the archived badge are all present, together with upstream's `color-scheme`, label invalidation and `isCurrentProject` guard. The single conflict (`WORKSPACE_PROJECTS_CHANGED` vs `WORKSPACE_LABELS_UPDATED`) was resolved by keeping both independent branches.",
+			"resolved": true,
+			"source": "git diff upstream/main per file"
+		}
+	],
+	"rule_groups_applied": [
+		"system default: correctness, security, performance, maintainability",
+		"project Lens: fork UI must survive the sync; no manual routeTree.gen.ts edits"
+	],
+	"conclusion": "No open finding blocks the P4 gate. P04-1 was a real data-loss bug, fixed with one line and proven by upstream's test; P04-2 and P04-3 are local-environment limits, P04-4 confirms the fork features survived. An earlier note about losing an edit when leaving with no save in flight was disproven (the unmount flush saves it) and dropped."
+}

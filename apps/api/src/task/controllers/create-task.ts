@@ -1,4 +1,5 @@
 import { extractAssetIds } from "../../storage/cleanup-assets";
+import { notifyDescriptionMentions } from "../notify-description-mentions";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import db from "../../database";
@@ -10,6 +11,7 @@ import {
   taskTable,
   userTable,
 } from "../../database/schema";
+import createActivities from "../../activity/controllers/create-activities";
 import {
   findNewHiddenPicks,
   isChoiceType,
@@ -236,6 +238,21 @@ async function createTask({
       );
     }
 
+    if (task && currentUserId) {
+      await createActivities(
+        [
+          {
+            taskId: task.id,
+            type: "created",
+            userId: currentUserId,
+            content: null,
+            eventData: {},
+          },
+        ],
+        tx,
+      );
+    }
+
     if (task && withinTransaction) {
       await withinTransaction(tx, task);
     }
@@ -257,6 +274,13 @@ async function createTask({
     currentUserId: currentUserId,
     type: "created",
     content: null,
+  });
+
+  await notifyDescriptionMentions({
+    task: createdTask,
+    previousDescription: null,
+    description: createdTask.description,
+    mentionerId: currentUserId,
   });
 
   return {

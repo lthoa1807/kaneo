@@ -1,4 +1,5 @@
 import azAZ from "../../../../i18n/az-AZ.json";
+import daDK from "../../../../i18n/da-DK.json";
 import deDE from "../../../../i18n/de-DE.json";
 import elGR from "../../../../i18n/el-GR.json";
 import enUS from "../../../../i18n/en-US.json";
@@ -30,12 +31,13 @@ type Bundle = {
     events: Record<string, Record<string, string>>;
     reminderLeadTime: Record<string, string>;
   };
-  intake: { status: Record<string, string> };
   tasks: { status: Record<string, string> };
+  intake: { status: Record<string, string> };
 };
 
 const bundles: Record<SupportedLocale, Bundle> = {
   "az-AZ": azAZ,
+  "da-DK": daDK,
   "de-DE": deDE,
   "el-GR": elGR,
   "en-US": enUS,
@@ -103,16 +105,21 @@ function intakeStatusLabel(bundle: Bundle, status: unknown) {
     : toDisplayCase(value);
 }
 
-function leadTime(bundle: Bundle, eventData: Vars, locale: SupportedLocale) {
-  const forms = bundle.notifications.reminderLeadTime;
-  const minutes = Number(eventData.leadTimeMinutes ?? 1440);
-  if (minutes % 1440 === 0) {
-    return plural(forms, "days", minutes / 1440, locale);
-  }
-  if (minutes % 60 === 0) {
-    return plural(forms, "hours", minutes / 60, locale);
-  }
-  return plural(forms, "minutes", minutes, locale);
+export function formatReminderLeadTime(
+  minutes: number | null,
+  locale: SupportedLocale = "en-US",
+) {
+  if (minutes === null || !Number.isSafeInteger(minutes) || minutes < 0)
+    return "";
+  const forms = bundles[locale].notifications.reminderLeadTime;
+  const days = Math.floor(minutes / 1440);
+  const hours = Math.floor((minutes % 1440) / 60);
+  const parts: string[] = [];
+  if (days) parts.push(plural(forms, "days", days, locale));
+  if (hours) parts.push(plural(forms, "hours", hours, locale));
+  if (minutes % 60 || !parts.length)
+    parts.push(plural(forms, "minutes", minutes % 60, locale));
+  return new Intl.ListFormat(locale, { type: "unit" }).format(parts);
 }
 
 // Uses the same i18n keys as apps/web/src/components/notification/notification-text.ts
@@ -148,7 +155,15 @@ export function getLocalizedDeliveryContent(
       newStatus: statusLabel(bundle, eventData.newStatus),
     };
   } else if (type === "due_date_reminder") {
-    vars = { ...eventData, leadTime: leadTime(bundle, eventData, resolved) };
+    const minutes = Number(eventData.leadTimeMinutes ?? 1440);
+    if (minutes === 0) {
+      content = copy.contentSoon;
+    } else {
+      vars = {
+        ...eventData,
+        leadTime: formatReminderLeadTime(minutes, resolved),
+      };
+    }
   } else if (
     type === "intake_request_status_changed" ||
     type === "intake_request_guest_reply"

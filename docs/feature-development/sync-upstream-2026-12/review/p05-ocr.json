@@ -1,0 +1,58 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review (delegate mode)",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json 'tests/api-integration/**'"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p5-ocr-preview.json",
+		"rules": "/tmp/opencode/p5-ocr-rules.json",
+		"rule_groups": 1
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "e2344af9526718e72b71617b9ac663575e0cc53e",
+	"scope": ["tests/api-integration/**"],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"findings": [
+		{
+			"id": "P05-1",
+			"severity": "Low",
+			"file": "tests/api-integration/activity-single-source.test.ts",
+			"line": 30,
+			"problem": "The assertion compares the multiset of activity types per task, not the order or the actor of each row.",
+			"why": "The four mutations produce four distinct types (created, status_changed, moved, comment), so a duplicate or a missing row changes the multiset. Order and attribution are already covered by workspace-activity and comment tests.",
+			"fix": "None. Asserting order would depend on createdAt ties; one row per type is the behavior AC-16 asks for.",
+			"resolved": true,
+			"source": "own reading"
+		},
+		{
+			"id": "P05-2",
+			"severity": "Medium",
+			"file": "tests/api-integration/activity-single-source.test.ts",
+			"line": 30,
+			"problem": "The first version read the activity table right after each response. The removed subscribers wrote through `trackEventWork`, which `publishEvent` does not await, so a duplicate row could land after the assertion and the test would pass on the buggy code.",
+			"why": "The regression test exists to fail when a subscriber comes back; a timing-dependent read would make the gate green for the wrong reason.",
+			"fix": "Call `await drainEventWork()` inside the helper before each read. Negative control: re-adding the 7 old subscribers to activity/index.ts makes the test fail with `expected ['created','created'] to deeply equal ['created']`; source file restored (0 subscribeToEvent).",
+			"resolved": true,
+			"source": "own reading of events/pending.ts + negative control"
+		},
+		{
+			"id": "P05-3",
+			"severity": "Low",
+			"file": "tests/api-integration/**",
+			"line": 0,
+			"problem": "Only the new test and comment.test.ts were run, not all 263 integration files.",
+			"why": "The suite needs Postgres and is split into 4 CI shards; the local box runs one file at a time.",
+			"fix": "New test passes locally; the Fork CI integration shards run the rest.",
+			"resolved": false,
+			"source": "direct run"
+		}
+	],
+	"rule_groups_applied": [
+		"system default: correctness, security, performance, maintainability",
+		"project Lens: exact row count, not `>= 1`; no subscriber double-write"
+	],
+	"conclusion": "No open finding blocks the P5 gate. The test fails on a duplicate activity row (proven by re-adding the 7 old subscribers) and on a missing write, which is the regression #2346 left behind."
+}

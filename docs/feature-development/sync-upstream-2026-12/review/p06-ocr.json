@@ -1,0 +1,47 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review (delegate mode)",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json 'tests/**'"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p6-ocr-preview.json",
+		"rules": "/tmp/opencode/p6-ocr-rules.json",
+		"rule_groups": 1
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "6e15a869049cbc0ec64032063fbe66a99adc0554",
+	"scope": ["tests/api-integration/project-field-table-security.test.ts"],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"findings": [
+		{
+			"id": "P06-1",
+			"severity": "Low",
+			"file": "tests/api-integration/project-field-table-security.test.ts",
+			"line": 100,
+			"problem": "The allow stage now updates the role row instead of inserting a second one, so it no longer proves that a duplicate role row is rejected by the database.",
+			"why": "The unique index from 0079 is already the authority for that invariant, and drizzle migration tests do not belong in this file. The test's purpose is the project:read gate.",
+			"fix": "None. The duplicate-insert rejection is covered by the unique index itself, not by an API test.",
+			"resolved": true,
+			"source": "own reading"
+		},
+		{
+			"id": "P06-2",
+			"severity": "Low",
+			"file": "tests/api-integration/**",
+			"line": 0,
+			"problem": "Only the 4 directly related integration files ran locally; the other 30 files that insert workspace_role rows ran only in CI.",
+			"why": "The fork CI integration shards are the gate and the local box runs one shard at a time.",
+			"fix": "Manual scan of the 7 files with two or more inserts found no other same-(workspace, role) double insert in one test; the new CI round covers the rest.",
+			"resolved": false,
+			"source": "direct run + manual scan"
+		}
+	],
+	"rule_groups_applied": [
+		"system default: correctness, security, performance, maintainability",
+		"project Lens: a merge-introduced failure is fixed at its root, not by loosening the assertion"
+	],
+	"conclusion": "No open finding blocks the P6 round 1 gate. The fix restores the test's intent (403 -> 200) under the new unique index without changing what it asserts."
+}
