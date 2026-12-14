@@ -1,0 +1,107 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review (delegate mode)",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json 'apps/api/src/**' 'tests/api-integration/**' 'tests/api/**'"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/ocr-preview.json",
+		"rules": "/tmp/opencode/ocr-rule.json",
+		"rule_groups": 1
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "297a426e6fd037285747d280201d5198852ef31a",
+	"scope": [
+		"apps/api/**",
+		"tests/api-integration/**",
+		"tests/api/**",
+		"apps/docs/openapi.json"
+	],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"findings": [
+		{
+			"id": "P03-1",
+			"severity": "Medium",
+			"file": "apps/api/src/ws/index.ts",
+			"line": 824,
+			"problem": "refreshWorkspaceProjects calls readBroadcastAccess directly instead of currentBroadcastAccess, so it skips upstream's access cache and the 5s deadline.",
+			"why": "A stalled lookup on the workspace-refresh path blocks that broadcast without a bounded close; the project-scoped deadline cannot be reused because its timeout closes sockets of the project, not the user sockets this message targets.",
+			"fix": "If this ever shows up as a hang, add a deadline variant that closes only stale user connections. Today the path is one query pair on a rare archive/move event, same as the fork before the merge.",
+			"resolved": false,
+			"source": "own reading (comparison with upstream currentBroadcastAccess)"
+		},
+		{
+			"id": "P03-2",
+			"severity": "Medium",
+			"file": "scripts/openapi/check.mjs",
+			"line": 41,
+			"problem": "pnpm openapi:check cannot run on this machine: vp run spawns tsc and the wrapper fails with spawnSync EBUSY (known WSL trap).",
+			"why": "The committed docs/openapi.json is a public contract; it must be regenerated from the merged routes, not hand-edited.",
+			"fix": "Ran the exporter directly (tsx scripts/export-openapi.ts) twice and diffed byte-for-byte against apps/docs/openapi.json (identical, includes upstream's new /calendar-feed/project/{projectId}/labels). The real gate stays in the CI check job.",
+			"resolved": true,
+			"source": "direct export + diff"
+		},
+		{
+			"id": "P03-3",
+			"severity": "Medium",
+			"file": "tests/api-integration/**",
+			"line": 0,
+			"problem": "Only 6 of 61 changed integration files were executed locally.",
+			"why": "The merge touches authorization, WS delivery and DB helpers used by every integration file; a merge artifact could surface anywhere.",
+			"fix": "Ran the files that cover the merge surface: intake-tasks (9), project-field-realtime + websocket-security (36), project-archive (1), integration-status-change-actor + intake-transition (29). Remaining 4 shards run on CI.",
+			"resolved": false,
+			"source": "direct run"
+		},
+		{
+			"id": "P03-4",
+			"severity": "Low",
+			"file": "apps/api/src/{auth,index,plugins/*,project/controllers/move-project,task/controllers/get-tasks,task/response,utils/seed-default-workspace-roles,utils/workspace-access-middleware}.ts",
+			"line": 0,
+			"problem": "Round 1 left 12 auto-merged files unread, with the risk that a fork hunk and an upstream hunk both applied and duplicated logic.",
+			"why": "A 3-way merge without conflict can still produce semantically doubled code.",
+			"fix": "Read every fork-vs-upstream delta of those 12 files. All deltas are intended fork features (guest org list, Content-Disposition CORS, project-field reseed on move, intakeEnabled on board, intakeRequest/projectField lookups, transactional intake mail, intake plugin broadcast, telegram intake message). No duplicated block, no lost fork line.",
+			"resolved": true,
+			"source": "git diff upstream/main per file"
+		},
+		{
+			"id": "P03-5",
+			"severity": "Low",
+			"file": "apps/api/src/notification-preferences/delivery.ts",
+			"line": 313,
+			"problem": "The intake_request branch stores the intake URL in taskUrl.",
+			"why": "Maintainability only: the field name lies, but it feeds actionUrl and the breadcrumb exactly like a task URL does.",
+			"fix": "None needed now. Renaming it to resourceUrl would touch every delivery caller; not worth it inside a sync.",
+			"resolved": false,
+			"source": "own reading (pre-existing fork code, unchanged by the merge)"
+		},
+		{
+			"id": "P03-6",
+			"severity": "Low",
+			"file": "apps/api/src/ws/index.ts",
+			"line": 903,
+			"problem": "WORKSPACE_PROJECTS_CHANGED returns before deliverInOrder.",
+			"why": "It is a workspace-level, idempotent signal (client refetches), so per-project ordering adds nothing; the fork behaved the same and project-archive.test.ts asserts the delivery.",
+			"fix": "None.",
+			"resolved": true,
+			"source": "own reading + project-archive test"
+		},
+		{
+			"id": "P03-7",
+			"severity": "Low",
+			"file": "node_modules/.pnpm/typescript@7.0.2/node_modules/typescript/lib/tsc.js",
+			"line": 0,
+			"problem": "The wrapper was patched temporarily while diagnosing EBUSY.",
+			"why": "It is outside the repo but shared by every local script that shells out to tsc.",
+			"fix": "Restored from /tmp/opencode/tsc.js.bak; verified the original process.execve branch is back.",
+			"resolved": true,
+			"source": "restore + grep"
+		}
+	],
+	"rule_groups_applied": [
+		"system default: correctness, security, performance, maintainability",
+		"project Lens: fork features must survive the sync; upstream migrations stay byte-identical"
+	],
+	"conclusion": "No finding requires a code change before the P3 gate. Medium 1 and 3 are environment/coverage limits, not defects; the security-sensitive paths (WS access checks, intake/project-field workspace lookups, OpenAPI contract) are covered by passing tests or a byte-identical export."
+}

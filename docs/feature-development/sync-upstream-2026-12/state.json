@@ -56,20 +56,20 @@
 			"base_sha": "743634ad64cce24edae17328f864c9a41f298350",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "297a426e6fd037285747d280201d5198852ef31a",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P3",
 			"name": "API surface + OpenAPI",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P2"],
 			"scope": ["apps/api/**", "apps/docs/openapi.json"],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "297a426e6fd037285747d280201d5198852ef31a",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -140,5 +140,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-14T14:31:42.047Z"
+	"updated_at": "2026-12-14T20:17:52.157Z"
 }

@@ -91,6 +91,14 @@ describe("intake task attachment", () => {
           ),
         );
       expect(activity?.eventData).toEqual({ taskId: body.id });
+
+      // The task's own history and the intake link are written in one request:
+      // the upstream activity insert and the fork's intake hook must not double up.
+      const taskActivities = await db
+        .select()
+        .from(schema.activityTable)
+        .where(eq(schema.activityTable.taskId, body.id));
+      expect(taskActivities.map((row) => row.type)).toEqual(["created"]);
     },
   );
 

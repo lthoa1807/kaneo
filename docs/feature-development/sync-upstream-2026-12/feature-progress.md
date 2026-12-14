@@ -15,13 +15,13 @@ Branch: main
 | Phase | Name | Status | Commit |
 |---|---|---|---|
 | P1 | Artifacts: drizzle dossier + locale union + runbook | APPROVED | 743634ad64cce24edae17328f864c9a41f298350 |
-| P2 | Packages, plugins, infra, mobile, tests | REVIEW_REQUIRED | - |
-| P3 | API surface + OpenAPI | PENDING | - |
+| P2 | Packages, plugins, infra, mobile, tests | APPROVED | 297a426e6fd037285747d280201d5198852ef31a |
+| P3 | API surface + OpenAPI | REVIEW_REQUIRED | - |
 | P4 | Web surface | PENDING | - |
 | P5 | Semantic integration + regression tests | PENDING | - |
 | P6 | CI fixes | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-12/approvals.md)
-- P2 review: tick "P2.review.1.approve" or "P2.review.1.changes" (diff: review/p02-diff.md)
+- P3 review: tick "P3.review.1.approve" or "P3.review.1.changes" (diff: review/p03-diff.md)
 
-Updated: 2026-12-14T14:31:42.047Z
+Updated: 2026-12-14T20:17:52.157Z

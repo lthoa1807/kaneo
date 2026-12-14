@@ -49,3 +49,17 @@ Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-
 - [x] **APPROVE P2** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P2" <!-- gate:P2.review.1.approve -->
 - [ ] **REQUEST CHANGES on P2** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P2.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "Commit P2 ngay" <!-- gate:P2.review.1.commit -->
+
+## P3 · API surface + OpenAPI · authorization (attempt 1)
+Scope: apps/api/**, apps/docs/openapi.json
+- [x] **AUTHORIZE the agent to start P3** | by: HOALT | date: 2026-12-14 | via: chat | quote: "Start P3 now" <!-- gate:P3.authorize.1 -->
+
+## P4 · Web surface · authorization (attempt 1)
+Scope: apps/web/**
+- [ ] **AUTHORIZE the agent to start P4** | by: ________ | date: ____-__-__ <!-- gate:P4.authorize.1 -->
+
+## P3 · API surface + OpenAPI · review round 1
+Report: execution/p03.md · diff: review/p03-diff.md · code review: review/p03-review.md
+- [x] **APPROVE P3** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P3" <!-- gate:P3.review.1.approve -->
+- [ ] **REQUEST CHANGES on P3** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P3.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P3** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "Commit P3 ngay (Recommended)" <!-- gate:P3.review.1.commit -->
