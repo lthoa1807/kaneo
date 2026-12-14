@@ -19,7 +19,7 @@ Review: implementation-plan.md (review sheet: review/gate-G3.md)
 
 ## G4 · Final acceptance
 Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
-- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+- [x] **APPROVE G4** | by: hoalt | date: 2026-12-14 | via: chat | quote: "approve G4" <!-- gate:G4 -->
 
 ## P1 · Label column, API contract and settings UI · authorization (attempt 1)
 Scope: apps/api/drizzle/**, apps/api/src/database/schema.ts, apps/api/src/project-field/**, apps/docs/openapi.json, apps/web/src/components/settings/project-fields/**, apps/web/src/lib/field-display-name.ts, apps/web/src/lib/field-display-name.test.ts, i18n/en-US.json
