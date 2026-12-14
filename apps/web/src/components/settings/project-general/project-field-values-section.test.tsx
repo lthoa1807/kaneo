@@ -54,6 +54,7 @@ function field(
     description: null,
     projectId: "project-1",
     name,
+    label: null,
     type: "text",
     required: false,
     defaultValue: null,

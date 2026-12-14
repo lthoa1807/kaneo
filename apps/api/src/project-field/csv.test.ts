@@ -18,6 +18,7 @@ function definition(
     workspaceId: "workspace",
     description: null,
     name,
+    label: null,
     type,
     required: false,
     defaultValue: null,

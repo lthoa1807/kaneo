@@ -1,0 +1,63 @@
+{
+	"feature": "field-display-label",
+	"profile": "standard",
+	"branch": "main",
+	"user": "hoalt",
+	"approvers": [],
+	"required": ["G1", "G3", "G4"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "Label column, API contract and settings UI",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"apps/api/drizzle/**",
+				"apps/api/src/database/schema.ts",
+				"apps/api/src/project-field/**",
+				"apps/docs/openapi.json",
+				"apps/web/src/components/settings/project-fields/**",
+				"apps/web/src/lib/field-display-name.ts",
+				"apps/web/src/lib/field-display-name.test.ts",
+				"i18n/**",
+				"apps/web/src/components/project-fields/types.ts"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "b363478ac253e586043fd1ac74ef5b08e94e0ea0",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": null,
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P2",
+			"name": "Display name in task/table readers and CSV",
+			"status": "PENDING",
+			"depends_on": ["P1"],
+			"scope": [
+				"apps/web/src/components/task/**",
+				"apps/web/src/components/custom-fields/**",
+				"apps/web/src/components/project-table/**",
+				"apps/web/src/components/project/**",
+				"apps/web/src/components/settings/project-fields/project-field-formula-editor.tsx",
+				"apps/web/src/components/settings/project-general/**",
+				"apps/api/src/project-field/csv.ts",
+				"apps/api/src/project-field/csv.test.ts",
+				"apps/api/src/project-field/controllers/export-project-field-table.test.ts"
+			],
+			"starts": 0,
+			"rounds": 0,
+			"blocks": 0,
+			"base_sha": null,
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": null,
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-12-14T04:24:01.580Z"
+}

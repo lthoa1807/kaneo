@@ -31,6 +31,7 @@ function values(value: string | null): ProjectFieldWithValue[] {
       description: null,
       projectId: "project-1",
       name: "Customer",
+      label: null,
       type: "text",
       required: false,
       defaultValue: null,

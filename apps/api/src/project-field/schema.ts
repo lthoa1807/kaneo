@@ -46,6 +46,10 @@ export const setProjectFieldValueBody = z.object({
 export const createProjectFieldBody = z.object({
   workspaceId: z.string().min(1),
   name: z.string(),
+  label: z.string().nullable().optional().openapi({
+    description:
+      "Human display name. Trimmed before saving; at most 80 characters after trimming. Not required and not unique; the UI falls back to the name.",
+  }),
   description: z.string().nullable().optional().openapi({
     description:
       "Trimmed before saving; at most 500 characters after trimming.",
@@ -59,6 +63,10 @@ export const createProjectFieldBody = z.object({
 
 export const updateProjectFieldBody = z.object({
   name: z.string().optional(),
+  label: z.string().nullable().optional().openapi({
+    description:
+      "Human display name. Trimmed before saving; at most 80 characters after trimming. Null or empty clears it; omitting it keeps the stored value.",
+  }),
   description: z.string().nullable().optional().openapi({
     description:
       "Trimmed before saving; at most 500 characters after trimming. Null or empty clears it.",

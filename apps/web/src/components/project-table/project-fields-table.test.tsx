@@ -112,6 +112,7 @@ const definition = (
   ({
     workspaceId: "workspace",
     description: null,
+    label: null,
     required: false,
     defaultValue: null,
     formula: null,

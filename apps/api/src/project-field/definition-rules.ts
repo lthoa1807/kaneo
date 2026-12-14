@@ -23,6 +23,7 @@ type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 type CurrentProjectField = {
   name: string;
+  label: string | null;
   type: string;
   required: boolean;
   defaultValue: string | null;
@@ -34,6 +35,7 @@ type CurrentProjectField = {
 
 const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const DESCRIPTION_MAX_LENGTH = 500;
+const LABEL_MAX_LENGTH = 80;
 
 function badRequest(message: string): never {
   throw new HTTPException(400, { message });
@@ -54,6 +56,16 @@ function normalizeDescription(value: string | null | undefined) {
     badRequest(
       `Description cannot be longer than ${DESCRIPTION_MAX_LENGTH} characters`,
     );
+  }
+  return trimmed;
+}
+
+function normalizeLabel(value: string | null | undefined) {
+  if (value == null) return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  if (trimmed.length > LABEL_MAX_LENGTH) {
+    badRequest(`Label cannot be longer than ${LABEL_MAX_LENGTH} characters`);
   }
   return trimmed;
 }
@@ -165,6 +177,7 @@ export async function findDependentProjectFields(
     .select({
       id: workspaceCustomFieldDefinitionTable.id,
       name: workspaceCustomFieldDefinitionTable.name,
+      label: workspaceCustomFieldDefinitionTable.label,
       formula: workspaceCustomFieldDefinitionTable.formula,
     })
     .from(workspaceCustomFieldDefinitionTable)
@@ -178,7 +191,7 @@ export async function findDependentProjectFields(
   return rows.flatMap((row) => {
     const formula = parseProjectFieldFormula(row.formula);
     return formula && projectFieldFormulaReferences(formula, fieldId)
-      ? [{ id: row.id, name: row.name }]
+      ? [{ id: row.id, name: row.name, label: row.label }]
       : [];
   });
 }
@@ -197,6 +210,7 @@ export function normalizeProjectFieldDefinition(
 
   return {
     name,
+    label: normalizeLabel(input.label),
     description: normalizeDescription(input.description),
     type,
     required: input.required ?? false,
@@ -247,6 +261,8 @@ export function resolveProjectFieldUpdate(
 
     return {
       name,
+      label:
+        input.label === undefined ? field.label : normalizeLabel(input.label),
       description:
         input.description === undefined
           ? field.description
@@ -276,6 +292,8 @@ export function resolveProjectFieldUpdate(
   const type = projectFieldType(resolved.type);
   return {
     name: resolved.name,
+    label:
+      input.label === undefined ? field.label : normalizeLabel(input.label),
     description:
       input.description === undefined
         ? field.description

@@ -2968,7 +2968,12 @@
 			"descriptionEmpty": "No description",
 			"descriptionHint": "Helps people and agents understand the field. Optional, up to 500 characters.",
 			"descriptionLabel": "Description",
-			"descriptionPlaceholder": "What this field records, e.g. the customer who requested the project."
+			"descriptionPlaceholder": "What this field records, e.g. the customer who requested the project.",
+			"keyHint": "Read by agents and formulas. Keep it stable.",
+			"labelHint": "Shown in the app instead of the key. Up to 80 characters.",
+			"labelLabel": "Display name",
+			"labelRequired": "Give the field a display name.",
+			"labelTooLong": "Display name cannot be longer than 80 characters."
 		},
 		"workspacePlugins": {
 			"empty": {

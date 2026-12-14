@@ -35,6 +35,7 @@ export type ProjectFieldDefinition = {
   id: string;
   workspaceId: string;
   name: string;
+  label: string | null;
   description: string | null;
   type: ProjectFieldType;
   required: boolean;
@@ -64,7 +65,7 @@ export type ProjectFieldUsage = {
   projectCount: number;
   valueCount: number;
   dependentFormulaCount: number;
-  dependentFormulas: Array<{ id: string; name: string }>;
+  dependentFormulas: Array<{ id: string; name: string; label: string | null }>;
 };
 
 export type ProjectFieldTableStatistics = {

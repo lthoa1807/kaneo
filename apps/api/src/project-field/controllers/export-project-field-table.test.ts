@@ -11,6 +11,7 @@ function definition(id: string, name: string): ProjectFieldDefinition {
     workspaceId: "workspace",
     description: null,
     name,
+    label: null,
     type: "text",
     required: false,
     defaultValue: null,

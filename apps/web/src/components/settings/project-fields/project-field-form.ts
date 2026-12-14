@@ -5,6 +5,7 @@ import type {
 } from "@/components/project-fields/types";
 
 export type ProjectFieldFormValues = {
+  label: string;
   name: string;
   description: string;
   type: ProjectFieldType;
@@ -14,6 +15,7 @@ export type ProjectFieldFormValues = {
 };
 
 export type ProjectFieldFormErrors = {
+  label?: "requiredLabel" | "labelTooLong";
   name?: "requiredName" | "duplicateName";
   options?: "requiredOptions";
   formula?: "requiredFormula";
@@ -21,6 +23,7 @@ export type ProjectFieldFormErrors = {
 
 export function emptyProjectFieldForm(): ProjectFieldFormValues {
   return {
+    label: "",
     name: "",
     description: "",
     type: "text",
@@ -34,6 +37,7 @@ export function projectFieldFormFromDefinition(
   field: ProjectFieldDefinition,
 ): ProjectFieldFormValues {
   return {
+    label: field.label ?? "",
     name: field.name,
     description: field.description ?? "",
     type: field.type,
@@ -68,6 +72,13 @@ export function validateProjectFieldForm(
 ): ProjectFieldFormErrors {
   const errors: ProjectFieldFormErrors = {};
   const name = values.name.trim();
+  const label = values.label.trim();
+
+  if (!editingId && !label) {
+    errors.label = "requiredLabel";
+  } else if (label.length > 80) {
+    errors.label = "labelTooLong";
+  }
 
   if (!name) {
     errors.name = "requiredName";
