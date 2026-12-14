@@ -3,7 +3,7 @@
 Feature: field-display-label
 Profile: standard
 Overall Status: IN_PROGRESS
-Stage: S5
+Stage: S4
 Branch: main
 
 ## Gates (from approvals.md)
@@ -14,10 +14,10 @@ Branch: main
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Label column, API contract and settings UI | REVIEW_REQUIRED | - |
+| P1 | Label column, API contract and settings UI | APPROVED | 4f412fe5193d0773af00de287d19227fd941a1a3 |
 | P2 | Display name in task/table readers and CSV | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/field-display-label/approvals.md)
-- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
+- P2 start: tick "P2.authorize.1" when you want the agent to start it
 
-Updated: 2026-12-14T04:24:01.580Z
+Updated: 2026-12-14T05:04:16.055Z
