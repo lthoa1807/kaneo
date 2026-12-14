@@ -112,14 +112,14 @@
 			"base_sha": "e2344af9526718e72b71617b9ac663575e0cc53e",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "6e15a869049cbc0ec64032063fbe66a99adc0554",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P6",
 			"name": "CI fixes",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P5"],
 			"scope": [
 				"apps/**",
@@ -129,10 +129,10 @@
 				".github/**",
 				"scripts/**"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "6e15a869049cbc0ec64032063fbe66a99adc0554",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -140,5 +140,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-14T21:31:53.516Z"
+	"updated_at": "2026-12-14T22:04:13.324Z"
 }

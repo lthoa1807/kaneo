@@ -1,3 +1,4 @@
+import { and, eq } from "drizzle-orm";
 import { createHash, randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
@@ -93,11 +94,19 @@ describe("project field table security", () => {
     expect(denied.status).toBe(403);
     expect((await denied.json()).code).toBe("MISSING_PERMISSION");
 
-    await db.insert(schema.workspaceRoleTable).values({
-      workspaceId: member.workspace.id,
-      role: "limited",
-      permission: JSON.stringify({ workspace: ["read"], project: ["read"] }),
-    });
+    // workspace_role is unique per (workspace_id, role) since upstream 0079;
+    // the same role row is updated instead of inserted twice.
+    await db
+      .update(schema.workspaceRoleTable)
+      .set({
+        permission: JSON.stringify({ workspace: ["read"], project: ["read"] }),
+      })
+      .where(
+        and(
+          eq(schema.workspaceRoleTable.workspaceId, member.workspace.id),
+          eq(schema.workspaceRoleTable.role, "limited"),
+        ),
+      );
     const allowed = await app.request(
       `/api/project-field/table/${member.workspace.id}`,
     );

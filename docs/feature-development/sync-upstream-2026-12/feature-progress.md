@@ -18,10 +18,10 @@ Branch: main
 | P2 | Packages, plugins, infra, mobile, tests | APPROVED | 297a426e6fd037285747d280201d5198852ef31a |
 | P3 | API surface + OpenAPI | APPROVED | 87c792ad057819943896fb5fd9450af0416dcc23 |
 | P4 | Web surface | APPROVED | e2344af9526718e72b71617b9ac663575e0cc53e |
-| P5 | Semantic integration + regression tests | REVIEW_REQUIRED | - |
-| P6 | CI fixes | PENDING | - |
+| P5 | Semantic integration + regression tests | APPROVED | 6e15a869049cbc0ec64032063fbe66a99adc0554 |
+| P6 | CI fixes | REVIEW_REQUIRED | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-12/approvals.md)
-- P5 review: tick "P5.review.1.approve" or "P5.review.1.changes" (diff: review/p05-diff.md)
+- P6 review: tick "P6.review.1.approve" or "P6.review.1.changes" (diff: review/p06-diff.md)
 
-Updated: 2026-12-14T21:31:53.516Z
+Updated: 2026-12-14T22:04:13.324Z

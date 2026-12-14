@@ -79,3 +79,13 @@ Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-
 - [x] **APPROVE P5** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P5" <!-- gate:P5.review.1.approve -->
 - [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "commit P5" <!-- gate:P5.review.1.commit -->
+
+## P6 · CI fixes · authorization (attempt 1)
+Scope: apps/**, packages/**, tests/**, i18n/**, .github/**, scripts/**
+- [x] **AUTHORIZE the agent to start P6** | by: HOALT | date: 2026-12-14 | via: chat | quote: "start P6" <!-- gate:P6.authorize.1 -->
+
+## P6 · CI fixes · review round 1
+Report: execution/p06.md · diff: review/p06-diff.md · code review: review/p06-review.md
+- [x] **APPROVE P6** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P6 và commit P6" <!-- gate:P6.review.1.approve -->
+- [ ] **REQUEST CHANGES on P6** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P6.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P6** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P6 và commit P6" <!-- gate:P6.review.1.commit -->
