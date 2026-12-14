@@ -18,14 +18,14 @@
 			"base_sha": "a1e91cd78e4a4919d746796d64785c960a388bfb",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "743634ad64cce24edae17328f864c9a41f298350",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P2",
 			"name": "Packages, plugins, infra, mobile, tests",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P1"],
 			"scope": [
 				"packages/**",
@@ -50,10 +50,10 @@
 				"renovate.json",
 				"tests/**"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "743634ad64cce24edae17328f864c9a41f298350",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -140,5 +140,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-14T14:06:02.245Z"
+	"updated_at": "2026-12-14T14:31:42.047Z"
 }

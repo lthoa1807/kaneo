@@ -39,3 +39,13 @@ Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-
 - [x] **APPROVE P1** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P1" <!-- gate:P1.review.2.approve -->
 - [ ] **REQUEST CHANGES on P1** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P1.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P1** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "Commit P1 ngay" <!-- gate:P1.review.2.commit -->
+
+## P2 · Packages, plugins, infra, mobile, tests · authorization (attempt 1)
+Scope: packages/**, plugins/**, examples/**, catalog/**, charts/**, scripts/**, .github/**, apps/mobile/**, apps/site/**, apps/docs/**, apps/api/package.json, apps/web/package.json, package.json, pnpm-lock.yaml, pnpm-workspace.yaml, .dockerignore, .gitignore, CONTRIBUTING.md, ENVIRONMENT_SETUP.md, renovate.json, tests/**
+- [x] **AUTHORIZE the agent to start P2** | by: HOALT | date: 2026-12-14 | via: chat | quote: "Start P2 now" <!-- gate:P2.authorize.1 -->
+
+## P2 · Packages, plugins, infra, mobile, tests · review round 1
+Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-review.md
+- [x] **APPROVE P2** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P2" <!-- gate:P2.review.1.approve -->
+- [ ] **REQUEST CHANGES on P2** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P2.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "Commit P2 ngay" <!-- gate:P2.review.1.commit -->
