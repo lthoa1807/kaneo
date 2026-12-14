@@ -69,3 +69,13 @@ Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-
 - [x] **APPROVE P4** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P4" <!-- gate:P4.review.1.approve -->
 - [ ] **REQUEST CHANGES on P4** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P4.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P4** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "P4.review.1.commit" <!-- gate:P4.review.1.commit -->
+
+## P5 · Semantic integration + regression tests · authorization (attempt 1)
+Scope: apps/api/src/activity/**, apps/api/src/task/controllers/create-task.ts, apps/api/src/ws/**, apps/api/src/notification-preferences/**, apps/web/src/hooks/**, tests/api-integration/**, tests/api/**
+- [x] **AUTHORIZE the agent to start P5** | by: HOALT | date: 2026-12-14 | via: chat | quote: "start P5" <!-- gate:P5.authorize.1 -->
+
+## P5 · Semantic integration + regression tests · review round 1
+Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-review.md
+- [x] **APPROVE P5** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P5" <!-- gate:P5.review.1.approve -->
+- [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "commit P5" <!-- gate:P5.review.1.commit -->
