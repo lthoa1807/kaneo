@@ -7548,6 +7548,54 @@
 						"dangerZone": {
 							"type": "string"
 						},
+						"archiveProject": {
+							"type": "string"
+						},
+						"archiveProjectDescription": {
+							"type": "string"
+						},
+						"archiveModalTitle": {
+							"type": "string"
+						},
+						"archiveModalDescription": {
+							"type": "string"
+						},
+						"archiveModalConfirm": {
+							"type": "string"
+						},
+						"archiving": {
+							"type": "string"
+						},
+						"toastArchived": {
+							"type": "string"
+						},
+						"toastArchiveError": {
+							"type": "string"
+						},
+						"restoreProject": {
+							"type": "string"
+						},
+						"restoreProjectDescription": {
+							"type": "string"
+						},
+						"restoreModalTitle": {
+							"type": "string"
+						},
+						"restoreModalDescription": {
+							"type": "string"
+						},
+						"restoreModalConfirm": {
+							"type": "string"
+						},
+						"restoring": {
+							"type": "string"
+						},
+						"toastRestored": {
+							"type": "string"
+						},
+						"toastRestoreError": {
+							"type": "string"
+						},
 						"deleteProject": {
 							"type": "string"
 						},
@@ -7724,6 +7772,22 @@
 						"backgroundRemoveSuccess",
 						"backgroundRemoveError",
 						"dangerZone",
+						"archiveProject",
+						"archiveProjectDescription",
+						"archiveModalTitle",
+						"archiveModalDescription",
+						"archiveModalConfirm",
+						"archiving",
+						"toastArchived",
+						"toastArchiveError",
+						"restoreProject",
+						"restoreProjectDescription",
+						"restoreModalTitle",
+						"restoreModalDescription",
+						"restoreModalConfirm",
+						"restoring",
+						"toastRestored",
+						"toastRestoreError",
 						"deleteProject",
 						"deleteProjectDescription",
 						"deleteModalTitle",
@@ -9932,6 +9996,9 @@
 						},
 						"emptyDescription": {
 							"type": "string"
+						},
+						"projectLabel": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -9968,7 +10035,8 @@
 						"revokeConfirm",
 						"revoking",
 						"emptyTitle",
-						"emptyDescription"
+						"emptyDescription",
+						"projectLabel"
 					]
 				},
 				"invitationEmailFailed": {
@@ -11789,6 +11857,18 @@
 						"defaultValueLabel": {
 							"type": "string"
 						},
+						"descriptionEmpty": {
+							"type": "string"
+						},
+						"descriptionHint": {
+							"type": "string"
+						},
+						"descriptionLabel": {
+							"type": "string"
+						},
+						"descriptionPlaceholder": {
+							"type": "string"
+						},
 						"deleteBlocked": {
 							"type": "string"
 						},
@@ -11853,6 +11933,21 @@
 							"type": "string"
 						},
 						"formulaUnit": {
+							"type": "string"
+						},
+						"keyHint": {
+							"type": "string"
+						},
+						"labelHint": {
+							"type": "string"
+						},
+						"labelLabel": {
+							"type": "string"
+						},
+						"labelRequired": {
+							"type": "string"
+						},
+						"labelTooLong": {
 							"type": "string"
 						},
 						"loadError": {
@@ -11995,6 +12090,10 @@
 						"createSuccess",
 						"defaultValueHint",
 						"defaultValueLabel",
+						"descriptionEmpty",
+						"descriptionHint",
+						"descriptionLabel",
+						"descriptionPlaceholder",
 						"deleteBlocked",
 						"deleteConfirm",
 						"deleteDescription",
@@ -12017,6 +12116,11 @@
 						"formulaSource",
 						"formulaTarget",
 						"formulaUnit",
+						"keyHint",
+						"labelHint",
+						"labelLabel",
+						"labelRequired",
+						"labelTooLong",
 						"loadError",
 						"moveDown",
 						"moveUp",
@@ -13420,9 +13524,12 @@
 								},
 								"content": {
 									"type": "string"
+								},
+								"contentSoon": {
+									"type": "string"
 								}
 							},
-							"required": ["title", "content"]
+							"required": ["title", "content", "contentSoon"]
 						},
 						"task_overdue": {
 							"type": "object",
@@ -15325,6 +15432,57 @@
 								}
 							},
 							"required": ["dueThisWeek", "dueNextWeek", "noDueDate"]
+						},
+						"moveAllToColumnConfirm": {
+							"type": "string"
+						},
+						"moveAllToColumnConfirm_zero": {
+							"type": "string"
+						},
+						"moveAllToColumnConfirm_one": {
+							"type": "string"
+						},
+						"moveAllToColumnConfirm_two": {
+							"type": "string"
+						},
+						"moveAllToColumnConfirm_few": {
+							"type": "string"
+						},
+						"moveAllToColumnConfirm_many": {
+							"type": "string"
+						},
+						"moveAllToColumnConfirm_other": {
+							"type": "string"
+						},
+						"moveAllToColumnSuccess": {
+							"type": "string"
+						},
+						"moveAllToColumnSuccess_zero": {
+							"type": "string"
+						},
+						"moveAllToColumnSuccess_one": {
+							"type": "string"
+						},
+						"moveAllToColumnSuccess_two": {
+							"type": "string"
+						},
+						"moveAllToColumnSuccess_few": {
+							"type": "string"
+						},
+						"moveAllToColumnSuccess_many": {
+							"type": "string"
+						},
+						"moveAllToColumnSuccess_other": {
+							"type": "string"
+						},
+						"moveAllToBoardTooltip": {
+							"type": "string"
+						},
+						"noOpenColumn": {
+							"type": "string"
+						},
+						"moveAllChanged": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -15336,7 +15494,10 @@
 						"addTask",
 						"sections",
 						"noTasksInSection",
-						"filters"
+						"filters",
+						"moveAllToBoardTooltip",
+						"noOpenColumn",
+						"moveAllChanged"
 					]
 				},
 				"sort": {
@@ -20024,6 +20185,12 @@
 						},
 						"uploadFailed": {
 							"type": "string"
+						},
+						"httpsRequired": {
+							"type": "string"
+						},
+						"unsupportedImage": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -20041,7 +20208,9 @@
 						"deviceFailed",
 						"apiKeyRejected",
 						"signInRejected",
-						"uploadFailed"
+						"uploadFailed",
+						"httpsRequired",
+						"unsupportedImage"
 					]
 				},
 				"signIn": {

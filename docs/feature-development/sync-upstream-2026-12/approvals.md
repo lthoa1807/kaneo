@@ -1,0 +1,41 @@
+# Approvals: sync-upstream-2026-12
+
+> Decisions of the human (the user) are recorded here. Two ways to record one:
+> 1. The user ticks the box in an editor: change `[ ]` to `[x]`, write your name after `by:` and the date after `date:`.
+> 2. The user approves in chat (or by clicking Approve in Plannotator) and the agent records it with
+>    `wf record <ID> --by "<user name>" --via chat --quote "<the user's own words>"`.
+> The agent may record a decision ONLY after the user has explicitly said it in this conversation. The agent must never decide for the user.
+> New items are added at the bottom. Run `wf status` to see what is waiting.
+
+
+## G1 · Requirements approval
+Review: requirement-spec.md (review sheet: review/gate-G1.md)
+- [x] **APPROVE G1** | by: HOALT | date: 2026-12-14 | via: chat | quote: "Duyệt g1" <!-- gate:G1 -->
+
+## G3 · Implementation plan approval
+Review: implementation-plan.md (review sheet: review/gate-G3.md)
+- [x] **APPROVE G3** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt G3 / Áp 1 7" <!-- gate:G3 -->
+
+## G4 · Final acceptance
+Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
+- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+
+## P1 · Artifacts: drizzle dossier + locale union + runbook · authorization (attempt 1)
+Scope: apps/api/drizzle/**, apps/api/src/database/**, i18n/**
+- [x] **AUTHORIZE the agent to start P1** | by: HOALT | date: 2026-12-14 | via: chat | quote: "Start p1" <!-- gate:P1.authorize.1 -->
+
+## P1 · Artifacts: drizzle dossier + locale union + runbook · review round 1
+Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-review.md
+- [ ] **APPROVE P1** | by: ________ | date: ____-__-__ <!-- gate:P1.review.1.approve -->
+- [x] **REQUEST CHANGES on P1** (write what to change in notes) | by: HOALT | date: 2026-12-14 | via: chat | quote: "record P1.review.1.changes" | notes: Thêm dòng verify trigger task_archive_completion_trigger vào runbook-production-deploy.md <!-- gate:P1.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P1** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P1.review.1.commit -->
+
+## P1 · Artifacts: drizzle dossier + locale union + runbook · authorization (attempt 2)
+Scope: apps/api/drizzle/**, apps/api/src/database/**, i18n/**
+- [x] **AUTHORIZE the agent to start P1** | by: HOALT | date: 2026-12-14 | via: chat | quote: "Cho phép rework" <!-- gate:P1.authorize.2 -->
+
+## P1 · Artifacts: drizzle dossier + locale union + runbook · review round 2
+Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-review.md
+- [x] **APPROVE P1** | by: HOALT | date: 2026-12-14 | via: chat | quote: "duyệt P1" <!-- gate:P1.review.2.approve -->
+- [ ] **REQUEST CHANGES on P1** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P1.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P1** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-14 | via: chat | quote: "Commit P1 ngay" <!-- gate:P1.review.2.commit -->
