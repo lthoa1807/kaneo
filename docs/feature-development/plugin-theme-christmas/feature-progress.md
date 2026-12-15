@@ -3,7 +3,7 @@
 Feature: plugin-theme-christmas
 Profile: full
 Overall Status: IN_PROGRESS
-Stage: S5
+Stage: S6
 Branch: main
 
 ## Gates (from approvals.md)
@@ -17,11 +17,11 @@ Branch: main
 |---|---|---|---|
 | P1 | SDK effects contribution and runtime selection | APPROVED | 040928dd51fbd5e55bafd2e92be9fe9d01eecc2b |
 | P2 | Preferences effects, data-effects and seasonal banner | APPROVED | 004d95e170563844019c898d77a284b5718d35d2 |
-| P3 | Christmas effect pack and shipping | REVIEW_REQUIRED | - |
+| P3 | Christmas effect pack and shipping | APPROVED | 50cf7f42900af2b3f0591c88aa87e4ccab0b745f |
 | P4 | Effects on every signed-in surface | APPROVED | d6e190f53c481b2281c25156b0f153fa6150956b |
 | P5 | Built-in default-off enablement | APPROVED | 7595832fcb951a7ea006d35d99da71c75a1b25f7 |
 
 ## Waiting for you (edit docs/feature-development/plugin-theme-christmas/approvals.md)
-- P3 review: tick "P3.review.2.approve" or "P3.review.2.changes" (diff: review/p03-diff.md)
+- (nothing)
 
-Updated: 2026-12-15T21:34:30.088Z
+Updated: 2026-12-15T21:54:04.103Z

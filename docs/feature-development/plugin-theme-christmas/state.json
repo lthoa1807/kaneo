@@ -81,7 +81,7 @@
 			"base_sha": "7595832fcb951a7ea006d35d99da71c75a1b25f7",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "50cf7f42900af2b3f0591c88aa87e4ccab0b745f",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
@@ -128,5 +128,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-15T21:34:30.088Z"
+	"updated_at": "2026-12-15T21:54:04.103Z"
 }
