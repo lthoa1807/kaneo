@@ -4,9 +4,12 @@ import type { PluginLoadState } from "@/store/plugin-runtime";
 import type { InstalledPlugin } from "@/types/plugin";
 import { normalizeWebDefinition } from "./normalize-web-definition";
 import {
+  effectAttribute,
   findContribution,
   isActivePlugin,
+  resolveEffect,
   selectContributions,
+  selectEffectPacks,
   toRuntimePlugins,
 } from "./select-contributions";
 
@@ -49,6 +52,45 @@ const reports = definition({
   projectViews: [{ id: "chart", title: "Chart", component: View }],
 });
 
+const effectPreview = {
+  light: {
+    background: "#fff",
+    card: "#fff",
+    text: "#222",
+    accent: "#eee",
+    primary: "#c33",
+  },
+  dark: {
+    background: "#111",
+    card: "#181818",
+    text: "#fafafa",
+    accent: "#222",
+    primary: "#ef5350",
+  },
+};
+
+const seasonal = definition({
+  effects: [
+    {
+      id: "christmas",
+      title: "christmas.title",
+      preview: effectPreview,
+      banner: {
+        title: "Merry Christmas",
+        body: "Enjoy the snow.",
+        changeLabel: "Change effects",
+        dismissLabel: "Dismiss",
+      },
+    },
+  ],
+});
+
+const newYear = definition({
+  effects: [
+    { id: "new-year", title: "new-year.title", preview: effectPreview },
+  ],
+});
+
 describe("isActivePlugin", () => {
   it("requires a web entry and enablement in the workspace", () => {
     expect(isActivePlugin(installed("a"))).toBe(true);
@@ -80,6 +122,62 @@ describe("toRuntimePlugins", () => {
       settings: { mode: "fast" },
     });
     expect(runtime[0]?.state).toEqual({ status: "loading" });
+  });
+});
+
+describe("selectEffectPacks", () => {
+  const plugins = toRuntimePlugins(
+    [
+      installed("seasonal"),
+      installed("new-year"),
+      installed("loading-effect"),
+      installed("failing-effect"),
+      installed("disabled", {
+        workspace: { enabled: false, settings: {}, configuredSecrets: [] },
+      }),
+    ],
+    "ws-1",
+    {
+      "seasonal@1.0.0": { status: "loaded", definition: seasonal },
+      "new-year@1.0.0": { status: "loaded", definition: newYear },
+      "failing-effect@1.0.0": {
+        status: "failed",
+        error: new Error("boom"),
+      },
+      "disabled@1.0.0": { status: "loaded", definition: seasonal },
+    },
+  );
+
+  it("collects packs only from loaded, enabled plugins", () => {
+    expect(
+      selectEffectPacks(plugins).map(
+        ({ scope, item }) => `${scope.id}:${item.id}`,
+      ),
+    ).toEqual(["seasonal:christmas", "new-year:new-year"]);
+  });
+
+  it("keeps the first pack when several plugins declare one", () => {
+    expect(resolveEffect(selectEffectPacks(plugins), "on")?.attribute).toBe(
+      "plugin:seasonal:christmas",
+    );
+  });
+
+  it("resolves one namespaced pack when the preference is not off", () => {
+    const packs = selectEffectPacks(plugins);
+
+    expect(effectAttribute("seasonal", "christmas")).toBe(
+      "plugin:seasonal:christmas",
+    );
+    expect(resolveEffect(packs, "auto")?.attribute).toBe(
+      "plugin:seasonal:christmas",
+    );
+    expect(resolveEffect(packs, "on")?.attribute).toBe(
+      "plugin:seasonal:christmas",
+    );
+    expect(resolveEffect(packs, "auto")?.effect.title).toBe("christmas.title");
+    expect(resolveEffect(packs, "off")).toBeNull();
+    expect(resolveEffect([], "auto")).toBeNull();
+    expect(resolveEffect([], "on")).toBeNull();
   });
 });
 

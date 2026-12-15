@@ -61,11 +61,35 @@ export type PluginCommand = {
 
 export type Translations = Record<string, Record<string, unknown>>;
 
+export type EffectPreview = {
+  background: string;
+  card: string;
+  text: string;
+  accent: string;
+  primary: string;
+};
+
+export type EffectBanner = {
+  title: string;
+  body: string;
+  changeLabel: string;
+  dismissLabel: string;
+};
+
+export type PluginEffect = {
+  id: string;
+  title: string;
+  description?: string;
+  preview: { light: EffectPreview; dark: EffectPreview };
+  banner?: EffectBanner;
+};
+
 export type WebPluginConfig = {
   projectViews?: ProjectView[];
   taskPanels?: TaskPanel[];
   pages?: WorkspacePage[];
   commands?: PluginCommand[];
+  effects?: PluginEffect[];
   settingsPanel?: ComponentType<SettingsPanelProps>;
   translations?: Translations;
 };
