@@ -55,7 +55,7 @@
 			"base_sha": "040928dd51fbd5e55bafd2e92be9fe9d01eecc2b",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "004d95e170563844019c898d77a284b5718d35d2",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
@@ -85,7 +85,7 @@
 		{
 			"id": "P4",
 			"name": "Effects on every signed-in surface",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P2"],
 			"scope": [
 				"apps/web/src/routes/_layout.tsx",
@@ -93,10 +93,10 @@
 				"apps/web/src/components/settings/settings-shell.tsx",
 				"apps/web/src/components/settings/settings-header.tsx"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 2,
+			"rounds": 2,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "004d95e170563844019c898d77a284b5718d35d2",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -125,5 +125,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-15T13:31:24.427Z"
+	"updated_at": "2026-12-15T16:10:11.874Z"
 }

@@ -1,0 +1,78 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review v1.14.4",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' <P4 paths>"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p04-ocr-preview.json",
+		"rules": "/tmp/opencode/p04-ocr-rules.json",
+		"rule_groups": 1
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "004d95e170563844019c898d77a284b5718d35d2",
+	"scope": [
+		"apps/web/src/routes/_layout.tsx",
+		"apps/web/src/components/effects/**",
+		"apps/web/src/components/settings/settings-shell.tsx",
+		"apps/web/src/components/settings/settings-header.tsx"
+	],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"findings": [
+		{
+			"id": "P04-1",
+			"severity": "Low",
+			"file": "apps/web/src/components/effects/effects-attribute.test.tsx",
+			"line": 94,
+			"problem": "The off, disabled-plugin and failed-plugin cases assert await waitFor(() => expect(attribute()).toBeUndefined()). Because the expected value is already true on the first tick, those three tests pass even if EffectsAttribute never renders or never runs its effect; only the positive case, the flip-to-off case and the unmount case actually prove the effect ran.",
+			"why": "A regression that writes the attribute late (after the plugin runtime reports loaded) would keep these negative tests green while the marker appears on the page. The component is small, but this is the one behaviour the phase exists for.",
+			"fix": "Make each negative case prove the mount happened, e.g. render a sibling probe with the same provider and await it, or await a macrotask (await new Promise((resolve) => setTimeout(resolve, 0))) before asserting, and keep the existing flip-to-off test as the real removal proof.",
+			"source": "own reading (test can pass vacuously)"
+		},
+		{
+			"id": "P04-2",
+			"severity": "Low",
+			"file": "apps/web/src/components/effects/effects-attribute.test.tsx",
+			"line": 9,
+			"problem": "This is the third copy of the effect preview fixture and the installed() helper (seasonal-banner.test.tsx, effects-row.test.tsx, effects-attribute.test.tsx). P3 adds the Christmas pack, which will want the same fixture again.",
+			"why": "A change to the effects contribution shape or InstalledPlugin now needs three identical edits; one drifted copy keeps its own tests green. Test-only, no runtime impact.",
+			"fix": "Move preview and installed into one fixture module (e.g. src/lib/plugins/runtime/test-fixtures.ts) and import it from the three tests; do it with the P3 test so the fourth copy never appears.",
+			"source": "own reading (duplicate code, same as P02-4)"
+		},
+		{
+			"id": "P04-3",
+			"severity": "Low",
+			"file": "apps/web/src/components/settings/settings-shell.tsx",
+			"line": 41,
+			"problem": "The slot name is a bare string literal in four components (layout.tsx header/content, workspace-switcher.tsx workspace, settings-shell.tsx content, settings-header.tsx header). P3's CSS will match these strings from a fifth file.",
+			"why": "A typo on either side of that pairing produces no error anywhere: the decoration simply never appears, and only a visual check in S4 would catch it. The plan deliberately avoided a shared module for one attribute per component, so this is a trade-off, not a defect.",
+			"fix": "If P3's CSS or visual check misses a slot, introduce one exported EffectsSlot union next to the runtime selector and use it in both the JSX and the CSS generator.",
+			"source": "own reading (string contract split across files)"
+		},
+		{
+			"id": "P04-4",
+			"severity": "Info",
+			"file": "apps/web/src/components/settings/settings-shell.tsx",
+			"line": 40,
+			"problem": "The content slot sits on the scroll container in Settings (min-h-0 flex-1 overflow-y-auto) but on the non-scrolling LayoutContent wrapper in the main app. P3's frame must read correctly in both geometries.",
+			"why": "A frame drawn as a border on the slot element would scroll away inside Settings and look correct in the main app, which is the hardest kind of bug to notice in review. The implementation plan already requires an inset/outline frame, so this is a constraint to keep, not a change.",
+			"fix": "In P3 draw the frame with outline or an inset shadow on the slot element and check Settings twice: top of the page and scrolled to the bottom.",
+			"source": "own reading (P3 constraint)"
+		}
+	],
+	"not_found": [
+		"Dead code, var, ==/!=, any, nested ternary, inner components, render side effects, dangerouslySetInnerHTML/eval, hardcoded business strings, non-dynamic inline styles.",
+		"Effect cleanup order: React runs the previous cleanup before the new effect, so switching packs or preferences never leaves a stale marker; unmount (sign-out) deletes the attribute, which keeps auth pages free of effects.",
+		"No SSR: document.documentElement is only touched inside useEffect of a Vite SPA.",
+		"No new hook file and no extra provider, as the plan required."
+	],
+	"checks": {
+		"tests_reported_by_author": "3 files / 16 tests (6 for EffectsAttribute)",
+		"not_run_by_reviewer": [
+			"apps/web typecheck and build (WSL memory limit, left to CI)",
+			"browser run (no effect pack exists until P3; the attribute is absent by design)"
+		]
+	}
+}

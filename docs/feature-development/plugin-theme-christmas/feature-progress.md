@@ -16,12 +16,12 @@ Branch: main
 | Phase | Name | Status | Commit |
 |---|---|---|---|
 | P1 | SDK effects contribution and runtime selection | APPROVED | 040928dd51fbd5e55bafd2e92be9fe9d01eecc2b |
-| P2 | Preferences effects, data-effects and seasonal banner | REVIEW_REQUIRED | - |
+| P2 | Preferences effects, data-effects and seasonal banner | APPROVED | 004d95e170563844019c898d77a284b5718d35d2 |
 | P3 | Christmas effect pack and shipping | PENDING | - |
-| P4 | Effects on every signed-in surface | PENDING | - |
+| P4 | Effects on every signed-in surface | REVIEW_REQUIRED | - |
 | P5 | Built-in default-off enablement | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/plugin-theme-christmas/approvals.md)
-- P2 review: tick "P2.review.3.approve" or "P2.review.3.changes" (diff: review/p02-diff.md)
+- P4 review: tick "P4.review.2.approve" or "P4.review.2.changes" (diff: review/p04-diff.md)
 
-Updated: 2026-12-15T13:31:24.427Z
+Updated: 2026-12-15T16:10:11.874Z
