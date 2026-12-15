@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
+import css from "./web.css?raw";
 import { translations } from "./web/translations.js";
 import definition from "./web.js";
 
@@ -12,7 +12,6 @@ function resolve(source: Record<string, unknown>, key: string): unknown {
   }, source);
 }
 
-const css = readFileSync(new URL("./web.css", import.meta.url), "utf8");
 const withoutKeyframes = css
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/@keyframes[^{]*\{(?:[^{}]*\{[^}]*\})*[^}]*\}/g, "");
