@@ -7,4 +7,6 @@ export type OfficialPlugin = {
 
 export const OFFICIAL_PLUGINS: readonly OfficialPlugin[] = [
   { id: "gantt", packageName: "@kaneo/gantt" },
+  // Seasonal decorations: off until a workspace admin turns them on.
+  { id: "christmas", packageName: "@kaneo/christmas", defaultEnabled: false },
 ];

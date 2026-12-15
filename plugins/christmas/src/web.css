@@ -1,0 +1,257 @@
+/*
+ * Christmas decorations.
+ *
+ * Every rule hangs off this pack's own data-effects value, so nothing here
+ * applies while the pack is inactive. The pack never declares or overrides
+ * Kaneo's palette tokens: decoration colours are literals that read on both
+ * light and dark backgrounds, and no rule changes size, spacing or layout.
+ */
+
+/* Full-app snow: three dot layers on body::after, above page content and
+   below dialogs, which start at z-50. The pseudo is one 1440px tile (the LCM
+   of the three background tiles) taller at both ends, and only `transform`
+   animates, so the snow composites instead of repainting the viewport. */
+html[data-effects="plugin:christmas:christmas"] body::after {
+  content: "";
+  position: fixed;
+  top: -1440px;
+  right: 0;
+  bottom: -1440px;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  contain: strict;
+  background-image:
+    radial-gradient(
+      2px 2px at 24px 40px,
+      rgba(71, 85, 105, 0.45),
+      transparent
+    ),
+    radial-gradient(
+      3px 3px at 128px 96px,
+      rgba(71, 85, 105, 0.35),
+      transparent
+    ),
+    radial-gradient(
+      4px 4px at 72px 212px,
+      rgba(71, 85, 105, 0.25),
+      transparent
+    );
+  background-size:
+    160px 240px,
+    240px 360px,
+    320px 480px;
+  animation: kaneo-christmas-snow 38s linear infinite;
+}
+
+html.dark[data-effects="plugin:christmas:christmas"] body::after {
+  background-image:
+    radial-gradient(
+      2px 2px at 24px 40px,
+      rgba(255, 255, 255, 0.72),
+      transparent
+    ),
+    radial-gradient(
+      3px 3px at 128px 96px,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    ),
+    radial-gradient(
+      4px 4px at 72px 212px,
+      rgba(255, 255, 255, 0.36),
+      transparent
+    );
+}
+
+/* The end offset is one full 1440px tile, so the loop is seamless. */
+@keyframes kaneo-christmas-snow {
+  from {
+    transform: translate3d(0, -1440px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Garland swags in the bottom corners: one arc band plus three lights a side,
+   mirrored through the tile's own coordinates. */
+html[data-effects="plugin:christmas:christmas"] body::before {
+  --kaneo-christmas-garland: #157347;
+  --kaneo-christmas-light-gold: #b45309;
+  --kaneo-christmas-light-white: #ffffff;
+  --kaneo-christmas-light-red: #b91c1c;
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  height: 160px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      circle at 0 100%,
+      transparent 0 104px,
+      var(--kaneo-christmas-garland) 104px 110px,
+      transparent 110px
+    ),
+    radial-gradient(
+      circle at 100px 123px,
+      var(--kaneo-christmas-light-gold) 0 4.5px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 76px 84px,
+      var(--kaneo-christmas-light-white) 0 4.5px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 37px 60px,
+      var(--kaneo-christmas-light-red) 0 4.5px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      transparent 0 104px,
+      var(--kaneo-christmas-garland) 104px 110px,
+      transparent 110px
+    ),
+    radial-gradient(
+      circle at 100px 123px,
+      var(--kaneo-christmas-light-gold) 0 4.5px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 124px 84px,
+      var(--kaneo-christmas-light-white) 0 4.5px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 163px 60px,
+      var(--kaneo-christmas-light-red) 0 4.5px,
+      transparent 4.5px
+    );
+  background-repeat: no-repeat;
+  background-position:
+    left bottom,
+    left bottom,
+    left bottom,
+    left bottom,
+    right bottom,
+    right bottom,
+    right bottom,
+    right bottom;
+  background-size:
+    200px 160px,
+    200px 160px,
+    200px 160px,
+    200px 160px,
+    200px 160px,
+    200px 160px,
+    200px 160px,
+    200px 160px;
+}
+
+html.dark[data-effects="plugin:christmas:christmas"] body::before {
+  --kaneo-christmas-garland: #34d399;
+  --kaneo-christmas-light-gold: #fbbf24;
+  --kaneo-christmas-light-white: #fff7f0;
+  --kaneo-christmas-light-red: #f87171;
+}
+
+/* The workspace row and the topbar hold the Santa icon and the sleigh. Both
+   are absolutely positioned so no row grows and no tab order changes; the
+   slots are not sticky, so making them the containing block is safe. */
+html[data-effects="plugin:christmas:christmas"] [data-effects-slot="workspace"],
+html[data-effects="plugin:christmas:christmas"] [data-effects-slot="header"] {
+  position: relative;
+}
+
+html[data-effects="plugin:christmas:christmas"]
+  [data-effects-slot="workspace"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='11.6' r='5.4' fill='%23f2c6a0'/%3E%3Cpath d='M2.4 8.6a6.6 6.6 0 0 1 13.2 0z' fill='%23b91c1c'/%3E%3Ccircle cx='13.9' cy='6.9' r='1.9' fill='%23fff7f0'/%3E%3Ccircle cx='7.2' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Ccircle cx='10.8' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Crect x='6.1' y='12.9' width='5.8' height='1.7' rx='0.85' fill='%23fff7f0'/%3E%3C/svg%3E")
+    center / 18px 18px no-repeat;
+}
+
+html[data-effects="plugin:christmas:christmas"]
+  [data-effects-slot="workspace"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 42px;
+  height: 26px;
+  margin-top: -13px;
+  pointer-events: none;
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 26'%3E%3Cpath d='M18 8h2v9h-2z' fill='%23b91c1c'/%3E%3Cpath d='M20 12h13a4 4 0 0 1 4 4v3h-2.5v-2.5a1.5 1.5 0 0 0-1.5-1.5H20z' fill='%23b91c1c'/%3E%3Cpath d='M6 10c1.5-3 5-4.5 8.5-3.5L14 9.5c-2-.7-3.8-.3-4.7 1.2l4.2 1.3v4h-2.8l-.9 3H8l.9-3H6z' fill='%2378350f'/%3E%3Cpath d='M7 9l-2.5-2 .6 2.8z' fill='%2378350f'/%3E%3Ccircle cx='21' cy='19' r='1.5' fill='%23fbbf24'/%3E%3C/svg%3E")
+    center / 42px 26px no-repeat;
+  animation: kaneo-christmas-sleigh 14s linear infinite;
+}
+
+@keyframes kaneo-christmas-sleigh {
+  0% {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(250px);
+    opacity: 0;
+  }
+}
+
+html[data-effects="plugin:christmas:christmas"]
+  [data-effects-slot="header"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='11.6' r='5.4' fill='%23f2c6a0'/%3E%3Cpath d='M2.4 8.6a6.6 6.6 0 0 1 13.2 0z' fill='%23b91c1c'/%3E%3Ccircle cx='13.9' cy='6.9' r='1.9' fill='%23fff7f0'/%3E%3Ccircle cx='7.2' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Ccircle cx='10.8' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Crect x='6.1' y='12.9' width='5.8' height='1.7' rx='0.85' fill='%23fff7f0'/%3E%3C/svg%3E")
+    center / 18px 18px no-repeat;
+}
+
+/* Thin frame around the content area: outline paints above scrolled children
+   and the inset shadows add the other two colours without any layout box. */
+html[data-effects="plugin:christmas:christmas"]
+  [data-effects-slot="content"] {
+  outline: 1px solid rgba(165, 28, 28, 0.45);
+  outline-offset: -1px;
+  box-shadow:
+    inset 0 0 0 1px rgba(21, 115, 71, 0.35),
+    inset 0 0 0 2px rgba(180, 83, 9, 0.2);
+}
+
+html.dark[data-effects="plugin:christmas:christmas"]
+  [data-effects-slot="content"] {
+  outline-color: rgba(242, 85, 90, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(52, 211, 153, 0.3),
+    inset 0 0 0 2px rgba(251, 191, 36, 0.16);
+}
+
+/* Decoration stays; only the moving parts stop. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-effects="plugin:christmas:christmas"] body::after,
+  html[data-effects="plugin:christmas:christmas"]
+    [data-effects-slot="workspace"]::after {
+    display: none;
+  }
+}

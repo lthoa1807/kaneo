@@ -62,20 +62,23 @@
 		{
 			"id": "P3",
 			"name": "Christmas effect pack and shipping",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P2"],
 			"scope": [
 				"plugins/christmas/**",
 				"packages/plugin-loader/src/official/**",
+				"packages/plugin-loader/src/config/**",
 				"apps/api/package.json",
 				"Dockerfile.kaneo",
 				"apps/docs/core/plugins/reference.mdx",
-				"pnpm-lock.yaml"
+				"pnpm-lock.yaml",
+				"tests/api/**",
+				"tests/api-integration/plugin-task-guard.test.ts"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 2,
+			"rounds": 2,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "7595832fcb951a7ea006d35d99da71c75a1b25f7",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -120,10 +123,10 @@
 			"base_sha": "d6e190f53c481b2281c25156b0f153fa6150956b",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "7595832fcb951a7ea006d35d99da71c75a1b25f7",
 			"blocked_reason": null,
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-15T17:16:59.701Z"
+	"updated_at": "2026-12-15T21:34:30.088Z"
 }

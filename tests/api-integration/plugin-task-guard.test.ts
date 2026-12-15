@@ -26,6 +26,7 @@ it("only reads and stores task progress under the task's own project", async () 
     version: "1.0.0",
     description: null,
     official: false,
+    defaultEnabled: false,
     options: { autoComplete: false },
     settings: taskProgress.settings,
     web: null,

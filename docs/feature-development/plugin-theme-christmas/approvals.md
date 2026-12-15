@@ -66,7 +66,7 @@ Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-
 
 ## P3 · Christmas effect pack and shipping · authorization (attempt 1)
 Scope: plugins/christmas/**, packages/plugin-loader/src/official/**, apps/api/package.json, Dockerfile.kaneo, apps/docs/core/plugins/reference.mdx, pnpm-lock.yaml
-- [ ] **AUTHORIZE the agent to start P3** | by: ________ | date: ____-__-__ <!-- gate:P3.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P3** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Thực hiện p3" <!-- gate:P3.authorize.1 -->
 
 ## P4 · Effects on every signed-in surface · authorization (attempt 1)
 Scope: apps/web/src/routes/_layout.tsx, apps/web/src/components/effects/**, apps/web/src/components/settings/settings-shell.tsx, apps/web/src/components/settings/settings-header.tsx
@@ -107,3 +107,19 @@ Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-
 - [x] **APPROVE P5** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Sửa fix rồi approve p5" <!-- gate:P5.review.2.approve -->
 - [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Approve p5, commit P5" <!-- gate:P5.review.2.commit -->
+
+## P3 · Christmas effect pack and shipping · review round 1
+Report: execution/p03.md · diff: review/p03-diff.md · code review: review/p03-review.md
+- [ ] **APPROVE P3** | by: ________ | date: ____-__-__ <!-- gate:P3.review.1.approve -->
+- [x] **REQUEST CHANGES on P3** (write what to change in notes) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Sửa P3-1 + P3-2 ngay" | notes: OCR/ponytail round 1: snow animates background-position not transform (full-viewport repaint, no parallax); no test resolves the declared i18n keys. P3-3 (header Santa overlap) stays open for S4. <!-- gate:P3.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P3** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P3.review.1.commit -->
+
+## P3 · Christmas effect pack and shipping · authorization (attempt 2)
+Scope: plugins/christmas/**, packages/plugin-loader/src/official/**, apps/api/package.json, Dockerfile.kaneo, apps/docs/core/plugins/reference.mdx, pnpm-lock.yaml
+- [x] **AUTHORIZE the agent to start P3** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Sửa P3-1 + P3-2 ngay" <!-- gate:P3.authorize.2 -->
+
+## P3 · Christmas effect pack and shipping · review round 2
+Report: execution/p03.md · diff: review/p03-diff.md · code review: review/p03-review.md
+- [x] **APPROVE P3** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "approve P3" <!-- gate:P3.review.2.approve -->
+- [ ] **REQUEST CHANGES on P3** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P3.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P3** (optional: leave unticked to commit yourself) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "cho commit P3" <!-- gate:P3.review.2.commit -->
