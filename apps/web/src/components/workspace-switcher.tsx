@@ -128,6 +128,7 @@ export function WorkspaceSwitcher() {
                   >
                     {workspace.name}
                   </span>
+                  <span aria-hidden="true" data-effects-icon="workspace" />
                 </div>
                 {isSwitching ? (
                   <Spinner className="ml-1 size-3.5 text-foreground/70" />
