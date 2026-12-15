@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toWorkspacePluginWrite } from "./workspace-plugin-write";
 
-const official = { official: true };
-const thirdParty = { official: false };
+const official = { defaultEnabled: true };
+const thirdParty = { defaultEnabled: false };
 
 describe("toWorkspacePluginWrite", () => {
   it("updates only the enabled state when a request toggles the plugin", () => {
@@ -26,6 +26,13 @@ describe("toWorkspacePluginWrite", () => {
       toWorkspacePluginWrite(official, { settings: { label: "Roadmap" } })
         .insert,
     ).toEqual({ enabled: true, settings: { label: "Roadmap" } });
+  });
+
+  it("inserts a default-off plugin as off when only settings are saved", () => {
+    expect(
+      toWorkspacePluginWrite(thirdParty, { settings: { label: "Christmas" } })
+        .insert,
+    ).toEqual({ enabled: false, settings: { label: "Christmas" } });
   });
 
   it("updates both fields when a request supplies both", () => {

@@ -65,12 +65,20 @@ describe("loadConfiguredPlugins", () => {
 
     const loaded = await loadConfiguredPlugins({ officialBaseDir });
     expect(
-      loaded.map(({ id, packageName, official }) => ({
+      loaded.map(({ id, packageName, official, defaultEnabled }) => ({
         id,
         packageName,
         official,
+        defaultEnabled,
       })),
-    ).toEqual([{ id: "gantt", packageName: "@kaneo/gantt", official: true }]);
+    ).toEqual([
+      {
+        id: "gantt",
+        packageName: "@kaneo/gantt",
+        official: true,
+        defaultEnabled: true,
+      },
+    ]);
   });
 
   it("loads nothing when plugins are disabled", async () => {

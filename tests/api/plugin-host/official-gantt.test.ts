@@ -20,6 +20,7 @@ describe("@kaneo/gantt", () => {
       id: "gantt",
       packageName: "@kaneo/gantt",
       official: true,
+      defaultEnabled: true,
       web: { entry: expect.any(String) },
     });
   });

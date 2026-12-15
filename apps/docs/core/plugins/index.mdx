@@ -11,11 +11,13 @@ Instances without plugins need nothing: no config file, no extra variables, and 
 
 ## Built-in plugins
 
-Some of Kaneo's own features are plugins built on the same contract as everyone else's. They ship inside the Kaneo image and are on in every workspace by default.
+Some of Kaneo's own features are plugins built on the same contract as everyone else's. They ship inside the Kaneo image and are on in every workspace unless their registry entry opts out.
 
 | Plugin | What it adds |
 | --- | --- |
 | `gantt` | The Gantt view in every project |
+
+A built-in can also ship disabled by default, for features most instances do not want on: its entry in Kaneo's registry declares `defaultEnabled: false`, so each workspace starts with it off and an admin turns it on in **Settings → Workspace → Plugins**. Once a workspace makes a choice, that choice is kept.
 
 Workspace admins can turn a built-in plugin off in **Settings → Workspace → Plugins**. To remove one from the whole instance, turn it off in your Kaneo config:
 

@@ -99,14 +99,14 @@
 			"base_sha": "004d95e170563844019c898d77a284b5718d35d2",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "d6e190f53c481b2281c25156b0f153fa6150956b",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P5",
 			"name": "Built-in default-off enablement",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P2"],
 			"scope": [
 				"packages/plugin-loader/src/official/official-plugins.ts",
@@ -114,10 +114,10 @@
 				"tests/api/plugin-host/**",
 				"apps/docs/core/plugins/index.mdx"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 2,
+			"rounds": 2,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "d6e190f53c481b2281c25156b0f153fa6150956b",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -125,5 +125,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-15T16:10:11.874Z"
+	"updated_at": "2026-12-15T17:16:59.701Z"
 }

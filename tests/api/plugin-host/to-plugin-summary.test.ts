@@ -17,6 +17,7 @@ const plugin: LoadedPlugin = {
   version: "1.2.0+build.1",
   description: "Track progress",
   official: false,
+  defaultEnabled: false,
   settings,
   options: { secret: "operator-only" },
   server: null,
@@ -51,11 +52,19 @@ describe("toWorkspaceState", () => {
   });
 
   it("defaults official plugins to enabled until a workspace turns them off", () => {
-    const official = { ...plugin, official: true };
+    const official = { ...plugin, defaultEnabled: true };
     expect(toWorkspaceState(official, undefined).enabled).toBe(true);
     expect(
       toWorkspaceState(official, { enabled: false, settings: {} }).enabled,
     ).toBe(false);
+  });
+
+  it("defaults a built-in that ships disabled off until a workspace turns it on", () => {
+    const builtIn = { ...plugin, defaultEnabled: false };
+    expect(toWorkspaceState(builtIn, undefined).enabled).toBe(false);
+    expect(
+      toWorkspaceState(builtIn, { enabled: true, settings: {} }).enabled,
+    ).toBe(true);
   });
 });
 

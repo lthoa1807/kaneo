@@ -1,12 +1,12 @@
 import type { LoadedPlugin } from "../types";
 
-export type EnablementPlugin = Pick<LoadedPlugin, "id" | "official">;
+export type EnablementPlugin = Pick<LoadedPlugin, "id" | "defaultEnabled">;
 
 export function resolvePluginEnabled(
-  plugin: Pick<LoadedPlugin, "official">,
+  plugin: Pick<LoadedPlugin, "defaultEnabled">,
   stored: boolean | null | undefined,
 ): boolean {
-  return stored ?? plugin.official;
+  return stored ?? plugin.defaultEnabled;
 }
 
 export function enabledPluginIds(
@@ -34,7 +34,7 @@ export function enabledInAnyWorkspace(
 }
 
 export function enabledWorkspaceIds(
-  plugin: Pick<LoadedPlugin, "official">,
+  plugin: Pick<LoadedPlugin, "defaultEnabled">,
   workspaces: readonly { workspaceId: string; enabled: boolean | null }[],
 ): string[] {
   return workspaces

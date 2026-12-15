@@ -12,7 +12,7 @@ export type WorkspacePluginWrite = {
 };
 
 export function toWorkspacePluginWrite(
-  plugin: Pick<LoadedPlugin, "official">,
+  plugin: Pick<LoadedPlugin, "defaultEnabled">,
   changes: WorkspacePluginChanges,
 ): WorkspacePluginWrite {
   const update: WorkspacePluginChanges = {};

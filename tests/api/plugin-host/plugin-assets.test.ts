@@ -92,6 +92,7 @@ describe("servePluginAsset", () => {
       version: "1.2.0",
       description: null,
       official: false,
+      defaultEnabled: false,
       settings: {},
       options: undefined,
       server: null,

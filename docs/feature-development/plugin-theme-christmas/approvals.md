@@ -74,7 +74,7 @@ Scope: apps/web/src/routes/_layout.tsx, apps/web/src/components/effects/**, apps
 
 ## P5 · Built-in default-off enablement · authorization (attempt 1)
 Scope: packages/plugin-loader/src/official/official-plugins.ts, apps/api/src/plugin-host/**, tests/api/plugin-host/**, apps/docs/core/plugins/index.mdx
-- [ ] **AUTHORIZE the agent to start P5** | by: ________ | date: ____-__-__ <!-- gate:P5.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P5** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "làm P5" <!-- gate:P5.authorize.1 -->
 
 ## P4 · Effects on every signed-in surface · review round 1
 Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-review.md
@@ -91,3 +91,19 @@ Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-
 - [x] **APPROVE P4** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "review xong rồi Approve P4" <!-- gate:P4.review.2.approve -->
 - [ ] **REQUEST CHANGES on P4** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P4.review.2.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P4** (optional: leave unticked to commit yourself) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "P4.review.2.commit" <!-- gate:P4.review.2.commit -->
+
+## P5 · Built-in default-off enablement · review round 1
+Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-review.md
+- [ ] **APPROVE P5** | by: ________ | date: ____-__-__ <!-- gate:P5.review.1.approve -->
+- [x] **REQUEST CHANGES on P5** (write what to change in notes) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Sửa fix rồi approve p5" | notes: Fix the 4 OCR/ponytail findings, then approve <!-- gate:P5.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P5.review.1.commit -->
+
+## P5 · Built-in default-off enablement · authorization (attempt 2)
+Scope: packages/plugin-loader/src/official/official-plugins.ts, apps/api/src/plugin-host/**, tests/api/plugin-host/**, apps/docs/core/plugins/index.mdx
+- [x] **AUTHORIZE the agent to start P5** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Setup như built in chuẩn là đc" <!-- gate:P5.authorize.2 -->
+
+## P5 · Built-in default-off enablement · review round 2
+Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-review.md
+- [x] **APPROVE P5** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Sửa fix rồi approve p5" <!-- gate:P5.review.2.approve -->
+- [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.2.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Approve p5, commit P5" <!-- gate:P5.review.2.commit -->
