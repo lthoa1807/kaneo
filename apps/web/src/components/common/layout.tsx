@@ -2,6 +2,7 @@ import type React from "react";
 import { type ReactNode, useEffect, useState } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { DemoAlert } from "@/components/demo-alert";
+import { SeasonalBanner } from "@/components/seasonal-banner/seasonal-banner";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { isDemoMode } from "@/constants/urls";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
@@ -30,6 +31,7 @@ type ContentProps = {
 function LayoutHeader({ children, className }: HeaderProps) {
   return (
     <header
+      data-effects-slot="header"
       className={cn(
         "flex h-10 shrink-0 gap-2 transition-[width,height] ease-in-out group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-8 border-b border-border bg-card p-2",
         className,
@@ -42,8 +44,12 @@ function LayoutHeader({ children, className }: HeaderProps) {
 
 function LayoutContent({ children, className }: ContentProps) {
   return (
-    <div className={cn("flex-1 min-h-0", className)}>
-      <div className="h-full">{children}</div>
+    <div
+      data-effects-slot="content"
+      className={cn("flex min-h-0 flex-1 flex-col", className)}
+    >
+      <SeasonalBanner />
+      <div className="min-h-0 flex-1">{children}</div>
     </div>
   );
 }

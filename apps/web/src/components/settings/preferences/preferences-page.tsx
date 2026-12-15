@@ -4,6 +4,7 @@ import PageTitle from "@/components/page-title";
 import { AdvancedSettingsSwitch } from "@/components/settings/advanced-settings-switch";
 import { AutosaveNote } from "@/components/settings/autosave-note";
 import { GeneralPreferencesSection } from "@/components/settings/preferences/general-preferences-section";
+import { EffectsRow } from "@/components/settings/preferences/effects-row";
 import { PaletteRow } from "@/components/settings/preferences/palette-row";
 import { TaskDetailsSection } from "@/components/settings/preferences/task-details-section";
 import { SettingsCard } from "@/components/settings/settings-card";
@@ -28,6 +29,7 @@ export function PreferencesPage() {
         <SettingsCard>
           <PaletteRow />
         </SettingsCard>
+        <EffectsRow />
       </SettingsSection>
       <GeneralPreferencesSection />
       <TaskDetailsSection />

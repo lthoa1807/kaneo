@@ -1,0 +1,65 @@
+# Approvals: plugin-theme-christmas
+
+> Decisions of the human (the user) are recorded here. Two ways to record one:
+> 1. The user ticks the box in an editor: change `[ ]` to `[x]`, write your name after `by:` and the date after `date:`.
+> 2. The user approves in chat (or by clicking Approve in Plannotator) and the agent records it with
+>    `wf record <ID> --by "<user name>" --via chat --quote "<the user's own words>"`.
+> The agent may record a decision ONLY after the user has explicitly said it in this conversation. The agent must never decide for the user.
+> New items are added at the bottom. Run `wf status` to see what is waiting.
+
+
+## G1 · Requirements approval
+Review: requirement-spec.md (review sheet: review/gate-G1.md)
+- [x] **APPROVE G1** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "approve G1" <!-- gate:G1 -->
+
+## G2 · UX/UI design approval
+Review: design/ (ux-spec.md, ui-spec.md, user-flow.md, prototype/) (review sheet: review/gate-G2.md)
+- [x] **APPROVE G2** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "approve prototype" <!-- gate:G2 -->
+
+## G3 · Implementation plan approval
+Review: implementation-plan.md (review sheet: review/gate-G3.md)
+- [x] **APPROVE G3** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Approve G3" <!-- gate:G3 -->
+
+## G4 · Final acceptance
+Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
+- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+
+## P1 · SDK effects contribution and runtime selection · authorization (attempt 1)
+Scope: packages/plugin-sdk/src/web/**, apps/web/src/lib/plugins/runtime/normalize-web-definition.ts, apps/web/src/lib/plugins/runtime/normalize-web-definition.test.ts, apps/web/src/lib/plugins/runtime/select-contributions.ts, apps/web/src/lib/plugins/runtime/select-contributions.test.ts
+- [x] **AUTHORIZE the agent to start P1** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Bắt đầu P1" <!-- gate:P1.authorize.1 -->
+
+## P1 · SDK effects contribution and runtime selection · review round 1
+Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-review.md
+- [x] **APPROVE P1** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Approve P1" <!-- gate:P1.review.1.approve -->
+- [ ] **REQUEST CHANGES on P1** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P1.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P1** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P1.review.1.commit -->
+
+## P2 · Preferences effects, data-effects and seasonal banner · authorization (attempt 1)
+Scope: apps/web/src/store/user-preferences.ts, apps/web/src/store/effects-preference.ts, apps/web/src/store/effects-preference.test.ts, apps/web/src/hooks/use-effects.ts, apps/web/src/hooks/use-user-preferences-effects.ts, apps/web/src/components/common/layout.tsx, apps/web/src/components/common/project-layout.tsx, apps/web/src/components/workspace-switcher.tsx, apps/web/src/components/settings/preferences/preferences-page.tsx, apps/web/src/components/settings/preferences/effects-row.tsx, apps/web/src/components/settings/preferences/effects-row.test.tsx, apps/web/src/components/seasonal-banner/seasonal-banner.tsx, apps/web/src/components/seasonal-banner/seasonal-banner.test.tsx, i18n/**
+- [x] **AUTHORIZE the agent to start P2** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Bắt đầu P2" <!-- gate:P2.authorize.1 -->
+
+## P2 · Preferences effects, data-effects and seasonal banner · review round 1
+Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-review.md
+- [ ] **APPROVE P2** | by: ________ | date: ____-__-__ <!-- gate:P2.review.1.approve -->
+- [x] **REQUEST CHANGES on P2** (write what to change in notes) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Ponytail review and fix" | notes: Fix Ponytail findings: test effects=off hides banner; aria-describedby on disabled banner reason; resolve pack once; banner body wraps; drop duplicated preview token list <!-- gate:P2.review.1.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P2.review.1.commit -->
+
+## P2 · Preferences effects, data-effects and seasonal banner · authorization (attempt 2)
+Scope: apps/web/src/store/user-preferences.ts, apps/web/src/store/effects-preference.ts, apps/web/src/store/effects-preference.test.ts, apps/web/src/hooks/use-effects.ts, apps/web/src/hooks/use-user-preferences-effects.ts, apps/web/src/components/common/layout.tsx, apps/web/src/components/common/project-layout.tsx, apps/web/src/components/workspace-switcher.tsx, apps/web/src/components/settings/preferences/preferences-page.tsx, apps/web/src/components/settings/preferences/effects-row.tsx, apps/web/src/components/settings/preferences/effects-row.test.tsx, apps/web/src/components/seasonal-banner/seasonal-banner.tsx, apps/web/src/components/seasonal-banner/seasonal-banner.test.tsx, i18n/**
+- [x] **AUTHORIZE the agent to start P2** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Ponytail review and fix" <!-- gate:P2.authorize.2 -->
+
+## P2 · Preferences effects, data-effects and seasonal banner · review round 2
+Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-review.md
+- [ ] **APPROVE P2** | by: ________ | date: ____-__-__ <!-- gate:P2.review.2.approve -->
+- [x] **REQUEST CHANGES on P2** (write what to change in notes) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Fix schema" | notes: OCR P02-1: regenerate i18n/schema.json before approval <!-- gate:P2.review.2.changes -->
+- [ ] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: ________ | date: ____-__-__ <!-- gate:P2.review.2.commit -->
+
+## P2 · Preferences effects, data-effects and seasonal banner · authorization (attempt 3)
+Scope: apps/web/src/store/user-preferences.ts, apps/web/src/store/effects-preference.ts, apps/web/src/store/effects-preference.test.ts, apps/web/src/hooks/use-effects.ts, apps/web/src/hooks/use-user-preferences-effects.ts, apps/web/src/components/common/layout.tsx, apps/web/src/components/common/project-layout.tsx, apps/web/src/components/workspace-switcher.tsx, apps/web/src/components/settings/preferences/preferences-page.tsx, apps/web/src/components/settings/preferences/effects-row.tsx, apps/web/src/components/settings/preferences/effects-row.test.tsx, apps/web/src/components/seasonal-banner/seasonal-banner.tsx, apps/web/src/components/seasonal-banner/seasonal-banner.test.tsx, i18n/**
+- [x] **AUTHORIZE the agent to start P2** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "Fix schema" <!-- gate:P2.authorize.3 -->
+
+## P2 · Preferences effects, data-effects and seasonal banner · review round 3
+Report: execution/p02.md · diff: review/p02-diff.md · code review: review/p02-review.md
+- [x] **APPROVE P2** | by: Hoalt | date: 2026-12-15 | via: chat | quote: "approve P2" <!-- gate:P2.review.3.approve -->
+- [ ] **REQUEST CHANGES on P2** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P2.review.3.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P2** (optional: leave unticked to commit yourself) | by: Hoalt | date: 2026-12-15 | via: chat | quote: "P2.review.3.commit" <!-- gate:P2.review.3.commit -->

@@ -107,7 +107,10 @@ export function WorkspaceSwitcher() {
 
   return (
     <>
-      <div className="flex items-center justify-between w-full gap-2">
+      <div
+        data-effects-slot="workspace"
+        className="flex items-center justify-between w-full gap-2"
+      >
         <SidebarMenu>
           <SidebarMenuItem>
             <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>

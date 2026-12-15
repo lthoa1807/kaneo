@@ -1,0 +1,83 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review v1.14.4",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md' <P2 paths>"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p02-ocr-preview.json",
+		"rules": "/tmp/opencode/p02-ocr-rules.json",
+		"rule_groups": 2
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "040928dd51fbd5e55bafd2e92be9fe9d01eecc2b",
+	"scope": [
+		"apps/web/src/store/user-preferences.ts",
+		"apps/web/src/store/effects-preference.ts",
+		"apps/web/src/store/effects-preference.test.ts",
+		"apps/web/src/hooks/use-effects.ts",
+		"apps/web/src/components/common/layout.tsx",
+		"apps/web/src/components/common/project-layout.tsx",
+		"apps/web/src/components/workspace-switcher.tsx",
+		"apps/web/src/components/settings/preferences/**",
+		"apps/web/src/components/seasonal-banner/**",
+		"i18n/**"
+	],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"findings": [
+		{
+			"id": "P02-1",
+			"severity": "Low",
+			"file": "i18n/schema.json",
+			"line": 0,
+			"problem": "New keys settings.preferencesPage.effects, effectsDescription, selectEffects, effectsFollow, effectsOn, effectsOff, effectsCurrently, effectsBanner and effectsBannerNeedsActive were added to i18n/en-US.json, but i18n/schema.json was not regenerated: it still has no properties for them. CONTRIBUTING.md step 5 lists pnpm i18n:schema before a PR, and every previous i18n commit regenerated this file (e.g. the guest-request-tracking feature).",
+			"why": "Editors and tooling that validate locale files against the schema do not see the new keys; the drift grows with each feature and has to be paid off later. CI runs only pnpm i18n:check, so nothing fails today.",
+			"fix": "Run pnpm i18n:schema and include the regenerated file in the P2 commit.",
+			"source": "own reading (i18n policy check)",
+			"resolution": "Fixed in round 3: pnpm i18n:schema (36 lines), pnpm i18n:check clean."
+		},
+		{
+			"id": "P02-2",
+			"severity": "Low",
+			"file": "apps/web/src/store/user-preferences.ts",
+			"line": 215,
+			"problem": "The rehydrate branch that repairs a corrupt persisted value is untested: no test feeds effects: \"christmas\" or bannerVisible: \"yes\" through localStorage and asserts the store falls back to auto/true. effects-preference.test.ts covers normalizeEffects in isolation only.",
+			"why": "The normalization is the only guard between a stale or hand-edited localStorage entry and the UI; if the onRehydrateStorage hook is dropped or its order changes, nothing fails until a user reports effects stuck on an unknown value. user-preferences.test.ts already exists, so the test is cheap, but the file is outside the P2 registered scope.",
+			"fix": "Extend apps/web/src/store/user-preferences.test.ts with a persisted-value case, either in P2 by widening the scope or in P4 where the store is touched again.",
+			"source": "own reading (boundary condition)"
+		},
+		{
+			"id": "P02-3",
+			"severity": "Low",
+			"file": "apps/web/src/hooks/use-effects.ts",
+			"line": 8,
+			"problem": "useAvailableEffects rebuilds the packs array on every render and useActiveEffect returns a new object each time. SeasonalBanner mounts inside LayoutContent, so this runs on every dashboard page for every render of the layout.",
+			"why": "No consumer depends on the identity today, so there is no loop and the cost is one flatMap over loaded plugins. It becomes a re-render loop the first time a consumer puts active in a useEffect or useMemo dependency, which is the natural next step when P3 adds DOM wiring.",
+			"fix": "Wrap selectEffectPacks in useMemo on plugins, or leave it and make P3's consumer depend on active.attribute (a string) instead of the object.",
+			"source": "own reading (P3 forward risk)"
+		},
+		{
+			"id": "P02-4",
+			"severity": "Low",
+			"file": "apps/web/src/components/seasonal-banner/seasonal-banner.test.tsx",
+			"line": 30,
+			"problem": "The preview fixture, the banner fixture and the installed() helper duplicate the equivalents in effects-row.test.tsx. A change to the effects contribution shape or InstalledPlugin requires the same edit in two files.",
+			"why": "Tests stay green while one of the two fixtures drifts, so a shared helper keeps them honest. Test-only code, no runtime impact.",
+			"fix": "Move preview/installed into a small test fixture next to lib/plugins/runtime and import it from both tests.",
+			"source": "own reading (duplicate code)"
+		}
+	],
+	"not_found": [
+		"Dead code, var, ==/!=, any, nested ternary, inner components, render side effects, dangerouslySetInnerHTML/eval, hardcoded business strings (only i18n keys and the typed route path, which matches repo convention), non-dynamic inline styles.",
+		"Radio hit target: clicking the label text does activate the Base UI radio (button is a labelable element), so the label wrapper in EffectsRow is correct."
+	],
+	"checks": {
+		"tests_reported_by_author": "6 files / 33 tests, 4 store files / 8 tests",
+		"not_run_by_reviewer": [
+			"apps/web typecheck and build (WSL memory limit, left to CI)",
+			"browser run (no effect pack exists until P3)"
+		]
+	}
+}
