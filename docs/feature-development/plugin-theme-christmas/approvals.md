@@ -22,7 +22,7 @@ Review: implementation-plan.md (review sheet: review/gate-G3.md)
 
 ## G4 · Final acceptance
 Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
-- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+- [x] **APPROVE G4** | by: Hoalt | date: 2026-12-16 | via: plannotator | quote: "Approved on the Plannotator gate page (final acceptance report + gate G4 sheet, 0 annotations)" <!-- gate:G4 -->
 
 ## P1 · SDK effects contribution and runtime selection · authorization (attempt 1)
 Scope: packages/plugin-sdk/src/web/**, apps/web/src/lib/plugins/runtime/normalize-web-definition.ts, apps/web/src/lib/plugins/runtime/normalize-web-definition.test.ts, apps/web/src/lib/plugins/runtime/select-contributions.ts, apps/web/src/lib/plugins/runtime/select-contributions.test.ts
