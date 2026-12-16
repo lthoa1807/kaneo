@@ -1,0 +1,132 @@
+{
+	"feature": "plugin-theme-christmas",
+	"profile": "full",
+	"branch": "main",
+	"user": "",
+	"approvers": [],
+	"required": ["G1", "G2", "G3", "G4"],
+	"phases": [
+		{
+			"id": "P1",
+			"name": "SDK effects contribution and runtime selection",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": [],
+			"scope": [
+				"packages/plugin-sdk/src/web/**",
+				"apps/web/src/lib/plugins/runtime/normalize-web-definition.ts",
+				"apps/web/src/lib/plugins/runtime/normalize-web-definition.test.ts",
+				"apps/web/src/lib/plugins/runtime/select-contributions.ts",
+				"apps/web/src/lib/plugins/runtime/select-contributions.test.ts"
+			],
+			"starts": 1,
+			"rounds": 1,
+			"blocks": 0,
+			"base_sha": "3eccbccd4209bf89ecf7cda06b0bb758ecc32beb",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "040928dd51fbd5e55bafd2e92be9fe9d01eecc2b",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P2",
+			"name": "Preferences effects, data-effects and seasonal banner",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P1"],
+			"scope": [
+				"apps/web/src/store/user-preferences.ts",
+				"apps/web/src/store/effects-preference.ts",
+				"apps/web/src/store/effects-preference.test.ts",
+				"apps/web/src/hooks/use-effects.ts",
+				"apps/web/src/hooks/use-user-preferences-effects.ts",
+				"apps/web/src/components/common/layout.tsx",
+				"apps/web/src/components/common/project-layout.tsx",
+				"apps/web/src/components/workspace-switcher.tsx",
+				"apps/web/src/components/settings/preferences/preferences-page.tsx",
+				"apps/web/src/components/settings/preferences/effects-row.tsx",
+				"apps/web/src/components/settings/preferences/effects-row.test.tsx",
+				"apps/web/src/components/seasonal-banner/seasonal-banner.tsx",
+				"apps/web/src/components/seasonal-banner/seasonal-banner.test.tsx",
+				"i18n/**"
+			],
+			"starts": 3,
+			"rounds": 3,
+			"blocks": 0,
+			"base_sha": "040928dd51fbd5e55bafd2e92be9fe9d01eecc2b",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "004d95e170563844019c898d77a284b5718d35d2",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P3",
+			"name": "Christmas effect pack and shipping",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P2"],
+			"scope": [
+				"plugins/christmas/**",
+				"packages/plugin-loader/src/official/**",
+				"packages/plugin-loader/src/config/**",
+				"apps/api/package.json",
+				"Dockerfile.kaneo",
+				"apps/docs/core/plugins/reference.mdx",
+				"pnpm-lock.yaml",
+				"tests/api/**",
+				"tests/api-integration/plugin-task-guard.test.ts"
+			],
+			"starts": 2,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "7595832fcb951a7ea006d35d99da71c75a1b25f7",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "50cf7f42900af2b3f0591c88aa87e4ccab0b745f",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P4",
+			"name": "Effects on every signed-in surface",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P2"],
+			"scope": [
+				"apps/web/src/routes/_layout.tsx",
+				"apps/web/src/components/effects/**",
+				"apps/web/src/components/settings/settings-shell.tsx",
+				"apps/web/src/components/settings/settings-header.tsx"
+			],
+			"starts": 2,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "004d95e170563844019c898d77a284b5718d35d2",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "d6e190f53c481b2281c25156b0f153fa6150956b",
+			"blocked_reason": null,
+			"status_before_block": null
+		},
+		{
+			"id": "P5",
+			"name": "Built-in default-off enablement",
+			"status": "REVIEW_REQUIRED",
+			"depends_on": ["P2"],
+			"scope": [
+				"packages/plugin-loader/src/official/official-plugins.ts",
+				"apps/api/src/plugin-host/**",
+				"tests/api/plugin-host/**",
+				"apps/docs/core/plugins/index.mdx"
+			],
+			"starts": 2,
+			"rounds": 2,
+			"blocks": 0,
+			"base_sha": "d6e190f53c481b2281c25156b0f153fa6150956b",
+			"baseline_dirty": [],
+			"baseline_hashes": {},
+			"commit": "7595832fcb951a7ea006d35d99da71c75a1b25f7",
+			"blocked_reason": null,
+			"status_before_block": null
+		}
+	],
+	"updated_at": "2026-12-15T21:54:04.103Z"
+}

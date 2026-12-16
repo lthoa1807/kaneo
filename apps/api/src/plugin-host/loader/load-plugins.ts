@@ -12,16 +12,18 @@ export type LoadPluginsOptions = {
   configPath: string;
   kaneoVersion: string | null;
   official?: ReadonlySet<PluginDescriptor>;
+  officialDefaults?: ReadonlyMap<string, boolean>;
 };
 
 async function loadPlugin(
   descriptor: PluginDescriptor,
-  { configPath, kaneoVersion, official }: LoadPluginsOptions,
+  { configPath, kaneoVersion, official, officialDefaults }: LoadPluginsOptions,
 ): Promise<LoadedPlugin> {
+  const isOfficial = official?.has(descriptor) ?? false;
   const stage = createStageRunner(descriptor, {
     configPath,
     kaneoVersion,
-    official: official?.has(descriptor) ?? false,
+    official: isOfficial,
   });
   const { plugin, entries, options, definition } = await preparePlugin(
     descriptor,
@@ -40,7 +42,10 @@ async function loadPlugin(
       packageName: plugin.packageName,
       version: plugin.version,
       description: plugin.description,
-      official: official?.has(descriptor) ?? false,
+      official: isOfficial,
+      defaultEnabled: isOfficial
+        ? (officialDefaults?.get(plugin.packageName) ?? true)
+        : false,
       settings: definition?.settings ?? {},
       options,
       server: null,

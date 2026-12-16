@@ -16,6 +16,7 @@ function plugin(id: string, handlers: Record<string, Handler[]>): LoadedPlugin {
     version: "1.0.0",
     description: null,
     official: false,
+    defaultEnabled: false,
     settings: {},
     options: undefined,
     web: null,

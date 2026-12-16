@@ -6,20 +6,24 @@ import {
   resolvePluginEnabled,
 } from "../../../apps/api/src/plugin-host/enablement/resolve-enabled";
 
-const official = { id: "gantt", official: true };
-const thirdParty = { id: "progress", official: false };
+const official = { id: "gantt", defaultEnabled: true };
+const officialOff = { id: "christmas", defaultEnabled: false };
+const thirdParty = { id: "progress", defaultEnabled: false };
 
 describe("resolvePluginEnabled", () => {
   it("uses the stored choice when a workspace made one", () => {
     expect(resolvePluginEnabled(official, false)).toBe(false);
     expect(resolvePluginEnabled(official, true)).toBe(true);
+    expect(resolvePluginEnabled(officialOff, true)).toBe(true);
     expect(resolvePluginEnabled(thirdParty, true)).toBe(true);
     expect(resolvePluginEnabled(thirdParty, false)).toBe(false);
   });
 
-  it("turns official plugins on and third-party plugins off by default", () => {
+  it("falls back to the plugin default without a stored choice", () => {
     expect(resolvePluginEnabled(official, undefined)).toBe(true);
     expect(resolvePluginEnabled(official, null)).toBe(true);
+    expect(resolvePluginEnabled(officialOff, undefined)).toBe(false);
+    expect(resolvePluginEnabled(officialOff, null)).toBe(false);
     expect(resolvePluginEnabled(thirdParty, undefined)).toBe(false);
     expect(resolvePluginEnabled(thirdParty, null)).toBe(false);
   });
@@ -27,10 +31,10 @@ describe("resolvePluginEnabled", () => {
 
 describe("enabledPluginIds", () => {
   it("resolves every loaded plugin against the workspace rows", () => {
-    const other = { id: "reports", official: false };
+    const other = { id: "reports", defaultEnabled: false };
     expect(
       enabledPluginIds(
-        [official, thirdParty, other],
+        [official, officialOff, thirdParty, other],
         [
           { pluginId: "progress", enabled: true },
           { pluginId: "reports", enabled: false },
@@ -50,10 +54,10 @@ describe("enabledPluginIds", () => {
 
 describe("enabledInAnyWorkspace", () => {
   it("includes each plugin once when it is on in any of the workspaces", () => {
-    const other = { id: "reports", official: false };
+    const other = { id: "reports", defaultEnabled: false };
     expect(
       enabledInAnyWorkspace(
-        [official, thirdParty, other],
+        [official, officialOff, thirdParty, other],
         [
           [{ pluginId: "progress", enabled: true }],
           [
@@ -83,11 +87,12 @@ describe("enabledWorkspaceIds", () => {
     { workspaceId: "w3", enabled: false },
   ];
 
-  it("includes workspaces without a row for official plugins", () => {
+  it("includes workspaces without a row for default-on plugins", () => {
     expect(enabledWorkspaceIds(official, workspaces)).toEqual(["w1", "w2"]);
   });
 
-  it("includes only workspaces that turned a third-party plugin on", () => {
+  it("excludes workspaces without a row for default-off plugins", () => {
+    expect(enabledWorkspaceIds(officialOff, workspaces)).toEqual(["w2"]);
     expect(enabledWorkspaceIds(thirdParty, workspaces)).toEqual(["w2"]);
   });
 });

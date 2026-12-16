@@ -1,0 +1,93 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review v1.14.4",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json apps/api/package.json packages/plugin-loader/src/official/official-plugins.ts plugins/christmas"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p03-ocr-preview.json",
+		"rules": "/tmp/opencode/p03-ocr-rules.json",
+		"rule_groups": 3
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "7595832fcb951a7ea006d35d99da71c75a1b25f7",
+	"scope": [
+		"apps/api/package.json",
+		"packages/plugin-loader/src/official/official-plugins.ts",
+		"plugins/christmas/package.json",
+		"plugins/christmas/src/css.d.ts",
+		"plugins/christmas/src/index.ts",
+		"plugins/christmas/src/web.css",
+		"plugins/christmas/src/web.tsx",
+		"plugins/christmas/src/web/translations.ts",
+		"plugins/christmas/tsconfig.json",
+		"plugins/christmas/vite.config.ts",
+		"plugins/christmas/vitest.config.ts"
+	],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"round_2_pass": {
+		"preview": "/tmp/opencode/p03-ocr-preview-r2.json",
+		"rules": "/tmp/opencode/p03-ocr-rules-r2.json",
+		"delta_reviewed": [
+			"plugins/christmas/src/web.css",
+			"plugins/christmas/src/web.test.ts"
+		],
+		"result": "No new findings. P3-1 verified: insets are one 1440px tile at both ends, `contain: strict`, and only `transform` animates; 1440 is divisible by 240/360/480, and the viewport stays covered at both keyframe ends, so the loop is seamless and composited. P3-2 verified: the test resolves title, description and all banner keys in en-US and vi-VN (4/4 tests).",
+		"open_items": ["P3-3 header Santa overlap still needs the S4 visual check"]
+	},
+	"findings": [
+		{
+			"id": "P3-1",
+			"severity": "Medium",
+			"file": "plugins/christmas/src/web.css",
+			"line": 38,
+			"problem": "Snow animates `background-position` on the full-viewport fixed `body::after`, not `transform`. The approved plan says \"3 gradient layers, transform animation\" and UI-D1 specifies `translate3d` with three speeds (18s/28s/38s) and `contain: strict`; the implementation has one 38s layer sheet and no `contain`.",
+			"why": "background-position is not compositor-accelerated, so the browser repaints the whole fixed layer every frame on top of the board — the exact cost the \"keep boards fast\" rule warns about on large screens. The single speed also moves the three dot layers as one rigid plane, so the approved parallax is lost. Both points were dropped silently, not documented as a simplification.",
+			"fix": "Minimal: keep the three background layers, make the pseudo oversized (`top: -1440px; height: calc(100% + 1440px)`) and animate `transform: translate3d(0, 1440px, 0)` (1440 is the LCM of the 240/360/480 tiles, so the loop stays seamless); this is compositor-only. If one shared speed is acceptable, record it in the execution report and design note instead of leaving the deviation implicit.",
+			"source": "own reading (plan/design deviation, paint cost)",
+			"resolution": "Fixed in round 2: the pseudo is now `inset: -1440px 0` (one full tile taller at both ends), `contain: strict`, and the keyframes animate `transform: translate3d(0, -1440px, 0)` to `0`, so the loop is seamless and composited; the built CSS keeps `translateY(-1440px)`/`translate(0,0)`. The three-speed parallax from UI-D1 is dropped deliberately in favour of one speed; noted in the execution report."
+		},
+		{
+			"id": "P3-2",
+			"severity": "Low",
+			"file": "plugins/christmas/src/web.test.ts",
+			"line": 11,
+			"problem": "The test checks that the pack declares banner metadata keys, but never that those keys (and `christmas.title` / `christmas.description`) exist in the translation bundles.",
+			"why": "A typo in a key renders the raw key string in the Preferences picker and the banner (`christmas.banner.body`), and `i18n:check` only checks core locales, not plugin bundles. Nothing in the suite would catch it.",
+			"fix": "Add one case that walks the pack's declared keys through both `translations['en-US']` and `translations['vi-VN']` and asserts each resolves to a non-empty string.",
+			"source": "own reading (test coverage gap on new i18n keys)",
+			"resolution": "Fixed in round 2: `web.test.ts` resolves the title, description and all four banner keys in every declared locale; 4/4 plugin tests pass."
+		},
+		{
+			"id": "P3-3",
+			"severity": "Low",
+			"file": "plugins/christmas/src/web.css",
+			"line": 216,
+			"problem": "The header Santa is pinned at `right: 40px`, which is where the common layout header (workspace actions) and the settings header (search, buttons) place their controls.",
+			"why": "The pseudo does not block clicks (`pointer-events: none`), but a decoration drawn over a button or search field looks like a broken control. Where the free space sits depends on the route, so this cannot be settled from the CSS alone.",
+			"fix": "Confirm both headers in S4; if it overlaps, offset the icon to a spot that is empty on both (or anchor it to the header's left before the breadcrumb). No change without the visual check.",
+			"source": "own reading (visual overlap risk)"
+		}
+	],
+	"not_found": [
+		"Spelling errors in identifiers, comments or log strings",
+		"Dead code, unused variables, commented-out blocks",
+		"var, == / !=, any, nested ternaries, inline components",
+		"Hardcoded business data: preview colours are decoration literals, documented and never applied to the app",
+		"Palette token declarations or overrides (checked by test and by reading the stylesheet)",
+		"Unscoped rules: every selector sits under `data-effects=\"plugin:christmas:christmas\"`",
+		"Missing null checks: the stylesheet has no runtime code; the translation object is a literal",
+		"Existing `body::before` / `body::after` users (none in apps/web) or dialogs below `z-50` (dialog and sheet are both `z-50`)",
+		"Unsafe Docker wiring: every gantt line is mirrored, including the runtime accessSync for `dist/index.js` and `dist/web/index.js`"
+	],
+	"checks": {
+		"tests_reported_by_author": "plugin 3/3, plugin-loader 49/49, api plugin-host 86/86, web effects 22/22",
+		"lint_format": "vp check on changed source and plugin files: clean",
+		"not_run_by_reviewer": [
+			"browser visual check (light/dark, reduced motion, header overlap) - planned S4",
+			"plugin dist/index.d.ts generation (tsc 7 execve EBUSY on this WSL box; same for gantt; left to Fork CI)"
+		]
+	}
+}

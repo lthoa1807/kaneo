@@ -10,7 +10,7 @@ export type WorkspacePluginState = {
 };
 
 export function toWorkspaceState(
-  plugin: Pick<LoadedPlugin, "official" | "settings">,
+  plugin: Pick<LoadedPlugin, "defaultEnabled" | "settings">,
   row: Pick<WorkspacePluginRow, "enabled" | "settings"> | undefined,
 ): WorkspacePluginState {
   const { values, configuredSecrets } = toPublicSettings(

@@ -4742,6 +4742,33 @@
 						"selectPalette": {
 							"type": "string"
 						},
+						"effects": {
+							"type": "string"
+						},
+						"effectsDescription": {
+							"type": "string"
+						},
+						"selectEffects": {
+							"type": "string"
+						},
+						"effectsFollow": {
+							"type": "string"
+						},
+						"effectsOn": {
+							"type": "string"
+						},
+						"effectsOff": {
+							"type": "string"
+						},
+						"effectsCurrently": {
+							"type": "string"
+						},
+						"effectsBanner": {
+							"type": "string"
+						},
+						"effectsBannerNeedsActive": {
+							"type": "string"
+						},
 						"language": {
 							"type": "string"
 						},
@@ -4849,6 +4876,15 @@
 						"paletteModern",
 						"paletteModernDescription",
 						"selectPalette",
+						"effects",
+						"effectsDescription",
+						"selectEffects",
+						"effectsFollow",
+						"effectsOn",
+						"effectsOff",
+						"effectsCurrently",
+						"effectsBanner",
+						"effectsBannerNeedsActive",
 						"language",
 						"selectLanguage",
 						"firstDayOfWeek",

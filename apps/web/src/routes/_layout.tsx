@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { useState } from "react";
 import CommandPalette from "@/components/command-palette";
+import { EffectsAttribute } from "@/components/effects/effects-attribute";
 import { PluginsProvider } from "@/components/plugins/plugins-provider";
 import SearchCommandMenu from "@/components/search-command-menu";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
@@ -16,6 +17,7 @@ function RouteComponent() {
   return (
     <PluginsProvider workspaceId={workspace?.id}>
       <Outlet />
+      <EffectsAttribute />
       <CommandPalette />
       <SearchCommandMenu open={searchOpen} setOpen={setSearchOpen} />
     </PluginsProvider>

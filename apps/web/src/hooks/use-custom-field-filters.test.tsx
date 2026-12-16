@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import {
   afterEach,
@@ -80,7 +80,12 @@ beforeEach(() => {
   window.localStorage.clear();
   vi.resetAllMocks();
 });
-afterEach(() => window.localStorage.clear());
+// RTL cleanup is not registered globally here (no `globals: true`), so a
+// mounted hook's debounce timer could fire after the jsdom environment is gone.
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+});
 
 function saveFilter(negated = false) {
   window.localStorage.setItem(

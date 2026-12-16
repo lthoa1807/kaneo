@@ -23,6 +23,7 @@ vi.mock("../../../apps/api/src/plugin-host/registry", () => ({
           version: "1.2.0",
           description: null,
           official: false,
+          defaultEnabled: false,
           settings: { token: { type: "secret", label: "Token" } },
           options: undefined,
           server: null,

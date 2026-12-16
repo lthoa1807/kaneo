@@ -54,6 +54,50 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
+describe("loadPlugins default enablement", () => {
+  async function loadOne(
+    loadOptions: Parameters<typeof loadPlugins>[1],
+    official = false,
+  ) {
+    const { url } = await writePluginPackage();
+    const entry = descriptor(url);
+    const [loaded] = await loadPlugins(
+      [entry],
+      official ? { ...loadOptions, official: new Set([entry]) } : loadOptions,
+    );
+    return loaded!;
+  }
+
+  it("defaults an official plugin on when it does not opt out", async () => {
+    const loaded = await loadOne(options, true);
+
+    expect(loaded.official).toBe(true);
+    expect(loaded.defaultEnabled).toBe(true);
+  });
+
+  it("defaults an official plugin off when its registry entry opts out", async () => {
+    const loaded = await loadOne(
+      {
+        ...options,
+        officialDefaults: new Map([["kaneo-plugin-progress", false]]),
+      },
+      true,
+    );
+
+    expect(loaded.defaultEnabled).toBe(false);
+  });
+
+  it("defaults a third-party plugin off even if the map names it", async () => {
+    const loaded = await loadOne({
+      ...options,
+      officialDefaults: new Map([["kaneo-plugin-progress", true]]),
+    });
+
+    expect(loaded.official).toBe(false);
+    expect(loaded.defaultEnabled).toBe(false);
+  });
+});
+
 describe("loadPlugins", () => {
   it("loads a plugin and routes requests through its app", async () => {
     const { root, url } = await writePluginPackage();

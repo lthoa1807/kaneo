@@ -1,0 +1,41 @@
+{
+	"name": "@kaneo/christmas",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Christmas decorations as a selectable Kaneo effect",
+	"license": "MIT",
+	"type": "module",
+	"keywords": [
+		"kaneo-plugin"
+	],
+	"engines": {
+		"kaneo": ">=2.29.0 <3"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./web": "./dist/web/index.js"
+	},
+	"kaneo": {
+		"id": "christmas",
+		"name": "Christmas"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "vp run compile",
+		"test": "vp run test:run",
+		"typecheck": "vp run check:types"
+	},
+	"devDependencies": {
+		"@kaneo/plugin-sdk": "workspace:*",
+		"@kaneo/typescript-config": "workspace:*",
+		"@types/react": "^19.3.0",
+		"typescript": "^7.0.2",
+		"vite": "catalog:",
+		"vite-plus": "catalog:"
+	}
+}

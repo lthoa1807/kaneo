@@ -1,6 +1,12 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type { PluginLayoutId } from "@/lib/plugins/plugin-layout-id";
+import type { EffectPreference } from "@/lib/plugins/runtime/select-contributions";
+import {
+  DEFAULT_BANNER_VISIBLE,
+  DEFAULT_EFFECTS,
+  normalizeEffects,
+} from "./effects-preference";
 import { migratePreferences, PREFERENCES_VERSION } from "./migrate-preferences";
 import { type ColorPalette, normalizePalette } from "./color-palette";
 
@@ -24,6 +30,11 @@ type UserPreferencesStore = {
 
   palette: ColorPalette;
   setPalette: (palette: ColorPalette) => void;
+
+  effects: EffectPreference;
+  setEffects: (effects: EffectPreference) => void;
+  bannerVisible: boolean;
+  setBannerVisible: (visible: boolean) => void;
 
   viewMode: "board" | "list";
   setViewMode: (mode: "board" | "list") => void;
@@ -109,6 +120,11 @@ export const useUserPreferencesStore = create<UserPreferencesStore>()(
       palette: "kaneo",
       setPalette: (palette) => set({ palette }),
 
+      effects: DEFAULT_EFFECTS,
+      setEffects: (effects) => set({ effects }),
+      bannerVisible: DEFAULT_BANNER_VISIBLE,
+      setBannerVisible: (visible) => set({ bannerVisible: visible }),
+
       viewMode: "board",
       setViewMode: (mode) => set({ viewMode: mode }),
 
@@ -193,6 +209,11 @@ export const useUserPreferencesStore = create<UserPreferencesStore>()(
         if (state) {
           const palette = normalizePalette(state.palette);
           if (palette !== state.palette) state.setPalette(palette);
+          const effects = normalizeEffects(state.effects);
+          if (effects !== state.effects) state.setEffects(effects);
+          if (typeof state.bannerVisible !== "boolean") {
+            state.setBannerVisible(DEFAULT_BANNER_VISIBLE);
+          }
         }
       },
     },

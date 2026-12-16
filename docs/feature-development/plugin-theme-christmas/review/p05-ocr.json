@@ -1,0 +1,88 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review v1.14.4",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json <17 changed paths>"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p05-ocr-preview.json",
+		"rules": "/tmp/opencode/p05-ocr-rules.json",
+		"rule_groups": 2
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "d6e190f53c481b2281c25156b0f153fa6150956b",
+	"scope": [
+		"packages/plugin-loader/src/official/official-plugins.ts",
+		"apps/api/src/plugin-host/types.ts",
+		"apps/api/src/plugin-host/loader/load-plugins.ts",
+		"apps/api/src/plugin-host/config/load-configured-plugins.ts",
+		"apps/api/src/plugin-host/enablement/resolve-enabled.ts",
+		"apps/api/src/plugin-host/data/workspace-plugin-write.ts",
+		"apps/api/src/plugin-host/controllers/to-plugin-summary.ts"
+	],
+	"reviewed_by": "delegated host agent (tokenRouter-Deepseek4.1flash-free)",
+	"findings": [
+		{
+			"id": "P05-1",
+			"severity": "Medium",
+			"file": "apps/api/src/plugin-host/data/workspace-plugin-write.test.ts",
+			"line": 24,
+			"problem": "The behaviour this phase actually changes - a workspace saving settings for a default-off built-in must not enable it - has no test. The only settings-only insert case uses defaultEnabled: true, so it exercises the branch that already worked before.",
+			"why": "toWorkspacePluginWrite now derives insert.enabled from defaultEnabled instead of official. A later edit that stops using resolvePluginEnabled here would go unnoticed until a workspace turns Christmas on by saving a token.",
+			"fix": "Add one case: toWorkspacePluginWrite({ defaultEnabled: false }, { settings: { label: 'x' } }).insert should equal { enabled: false, settings: { label: 'x' } }.",
+			"source": "own reading (test coverage gap on changed data write)",
+			"resolution": "Fixed in round 2: new case in workspace-plugin-write.test.ts asserts a default-off plugin is inserted as off when only settings are saved."
+		},
+		{
+			"id": "P05-2",
+			"severity": "Low",
+			"file": "apps/api/src/plugin-host/loader/load-plugins.ts",
+			"line": 25,
+			"problem": "official?.has(descriptor) ?? false is computed twice, at line 25 for the stage runner and at line 38 for the loaded record.",
+			"why": "Duplicate Code rule: the two copies must agree; if one is ever edited (for example to accept a second source of official status), the stage label and the enablement flag silently diverge.",
+			"fix": "Hoist const isOfficial = official?.has(descriptor) ?? false before createStageRunner and use it in both places.",
+			"source": "own reading (duplicate expression)",
+			"resolution": "Fixed in round 2: isOfficial is computed once in loadPlugin and reused for the stage runner and the loaded record."
+		},
+		{
+			"id": "P05-3",
+			"severity": "Low",
+			"file": "tests/api/plugin-host/to-plugin-summary.test.ts",
+			"line": 55,
+			"problem": "The two enablement cases still spread official: true into an object whose type no longer reads official.",
+			"why": "Dead fixture data: it suggests the code under test looks at official, which it does not, and hides which value decides the result.",
+			"fix": "Drop official from both objects; keep only defaultEnabled, which is what toWorkspaceState takes.",
+			"source": "own reading (misleading fixture)",
+			"resolution": "Fixed in round 2: the two to-plugin-summary cases spread only defaultEnabled."
+		},
+		{
+			"id": "P05-4",
+			"severity": "Low",
+			"file": "apps/docs/core/plugins/index.mdx",
+			"line": 14,
+			"problem": "The section still says built-ins are on in every workspace by default, then the next paragraph says a built-in can ship disabled by default.",
+			"why": "Two adjacent sentences contradict each other, so a reader cannot tell which is the rule.",
+			"fix": "Say built-ins are on by default unless their entry opts out (defaultEnabled: false), and keep the new paragraph as the exception it describes.",
+			"source": "own reading (docs contradiction)",
+			"resolution": "Fixed in round 2: docs now say built-ins are on unless their entry opts out."
+		}
+	],
+	"not_found": [
+		"Spelling errors in identifiers or log strings",
+		"Dead code, code after return, commented-out blocks",
+		"var, == / !=, any, nested ternaries, inline components",
+		"eval / Function / innerHTML / document.write / prototype writes",
+		"Exposed secrets or credentials",
+		"Null dereference: officialDefaults and the workspace row are both optional-chained before use"
+	],
+	"checks": {
+		"tests_reported_by_author": "14 files / 85 tests (tests/api/plugin-host + src/plugin-host)",
+		"lint_format": "vp check --fix on the 17 changed files: clean",
+		"not_run_by_reviewer": [
+			"tests/api-integration (needs PostgreSQL)",
+			"apps/api typecheck (tsc 7 execve EBUSY on this WSL box; left to Fork CI)"
+		]
+	}
+}

@@ -58,6 +58,39 @@ function itemsOf<K extends ContributionKind>(
   return (definition[kind] ?? []) as ContributionItem<K>[];
 }
 
+export type EffectPreference = "auto" | "on" | "off";
+
+export type EffectResolution = {
+  scope: PluginInfo;
+  effect: ContributionItem<"effects">;
+  attribute: string;
+};
+
+export function selectEffectPacks(
+  plugins: readonly RuntimePlugin[],
+): Contribution<"effects">[] {
+  return selectContributions(plugins, "effects");
+}
+
+export function effectAttribute(pluginId: string, effectId: string): string {
+  return `plugin:${pluginId}:${effectId}`;
+}
+
+// One pack at a time: the first loaded pack in plugin order wins.
+export function resolveEffect(
+  packs: readonly Contribution<"effects">[],
+  preference: EffectPreference,
+): EffectResolution | null {
+  if (preference === "off") return null;
+  const pack = packs[0];
+  if (!pack) return null;
+  return {
+    scope: pack.scope,
+    effect: pack.item,
+    attribute: effectAttribute(pack.scope.id, pack.item.id),
+  };
+}
+
 export function selectContributions<K extends ContributionKind>(
   plugins: readonly RuntimePlugin[],
   kind: K,

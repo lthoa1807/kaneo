@@ -246,6 +246,7 @@ defineWeb({
   taskPanels?: TaskPanel[];
   pages?: WorkspacePage[];
   commands?: PluginCommand[];
+  effects?: PluginEffect[];
   settingsPanel?: ComponentType<SettingsPanelProps>;
   translations?: Translations;
 })
@@ -261,10 +262,37 @@ Contributions only appear in workspaces where the plugin is on. Each one renders
 | `taskPanels` | `id`, `title`, `component` | A section in the task detail sheet and on the full task page |
 | `pages` | `id`, `title`, `icon?`, `component` | A sidebar entry and its page |
 | `commands` | `id`, `title`, `run` | An item in the command palette |
+| `effects` | `id`, `title`, `description?`, `preview`, `banner?` | A decoration pack in **Settings → Account → Preferences**. See [Effects](#effects). |
 | `settingsPanel` | A component | Custom UI below the generated form in **Settings → Workspace → Plugins** |
 | `translations` | `{ [locale]: { [key]: string } }` | Strings for `useT`, for example under `en-US` and `de-DE` |
 
 `id` must be unique within its list. `icon` is any React component that accepts `className`.
+
+### Effects
+
+An effect pack adds decorations (snow, icons, a frame, a banner) on top of the current UI. It never changes the palette: Kaneo keeps the person's palette and light/dark choice, and the pack only adds what its own CSS draws. The built-in `christmas` plugin is a working example.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | `string` | Effect id. Kaneo puts it in the `data-effects` attribute, so it appears in CSS selectors; keep it to `a-z`, `0-9` and `-` |
+| `title` | `string` | Translation key for the pack name |
+| `description` | `string` | Optional translation key shown with the picker |
+| `preview` | `{ light: EffectPreview; dark: EffectPreview }` | Five literal colours (`background`, `card`, `text`, `accent`, `primary`) drawn as swatches in Preferences. They are never applied to the app |
+| `banner` | `{ title, body, changeLabel, dismissLabel }` | Optional banner metadata. Each value is a translation key |
+
+While the pack is the active effect, Kaneo sets `data-effects="plugin:<pluginId>:<effectId>"` on `<html>`. Scope every rule under that attribute, and use the `.dark` class on the same element for the dark variant:
+
+```css
+html[data-effects="plugin:christmas:christmas"] body::after {
+  /* snow */
+}
+
+html.dark[data-effects="plugin:christmas:christmas"] body::after {
+  /* snow on a dark background */
+}
+```
+
+A person picks **Follow workspace**, **On**, or **Off** in Preferences; the choice is per browser. Only one pack is active at a time, and the first one loaded wins. Decorations must stay out of the way: `pointer-events: none`, no layout or size changes, `aria-hidden` where you can, and `@media (prefers-reduced-motion: reduce)` turns off anything that moves. Keep z-index below Kaneo's dialogs (`z-50`).
 
 ### Project views
 

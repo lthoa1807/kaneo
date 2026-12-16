@@ -782,7 +782,16 @@
 			"paletteKaneoDescription": "The original neutral palette.",
 			"paletteModern": "Modern",
 			"paletteModernDescription": "Cool neutrals with even OKLCH accents.",
-			"selectPalette": "Select a color palette"
+			"selectPalette": "Select a color palette",
+			"effects": "Effects",
+			"effectsBanner": "Banner visible",
+			"effectsBannerNeedsActive": "Needs an active effect",
+			"effectsCurrently": "Currently: {{state}}",
+			"effectsDescription": "Seasonal decorations on top of your theme. Colors stay the same.",
+			"effectsFollow": "Follow workspace",
+			"effectsOff": "Off",
+			"effectsOn": "On",
+			"selectEffects": "Select effects"
 		},
 		"managedProfile": {
 			"note": "Təşkilatınız tərəfindən idarə olunur.",

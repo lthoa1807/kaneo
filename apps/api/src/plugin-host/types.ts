@@ -31,6 +31,7 @@ export type LoadedPlugin = {
   version: string;
   description: string | null;
   official: boolean;
+  defaultEnabled: boolean;
   settings: SettingsSchema;
   options: unknown;
   server: PluginServerRuntime | null;

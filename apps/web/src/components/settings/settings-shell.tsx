@@ -37,7 +37,12 @@ export function SettingsShell({ children }: SettingsShellProps) {
         <SettingsSidebar nav={nav} onLeave={leave} />
         <SidebarInset className="m-2 flex flex-1 flex-col overflow-hidden rounded-xl border border-border/80 bg-background shadow-sm/5">
           <SettingsHeader breadcrumb={getSettingsBreadcrumb(nav, pathname)} />
-          <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+          <div
+            data-effects-slot="content"
+            className="min-h-0 flex-1 overflow-y-auto"
+          >
+            {children}
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </div>
