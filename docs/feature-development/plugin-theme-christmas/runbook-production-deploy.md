@@ -211,9 +211,10 @@ Mặc định `@kaneo/christmas` **tắt**, nên bước này là thứ duy nh�
 giao diện. Chỉ owner/admin của workspace làm được.
 
 1. Đăng nhập → Settings → Plugins → region **Christmas** → bật **Enable Christmas**.
-2. Mở một project: thấy tuyết, ông già Noel ở sidebar và header, xe trượt tuyết chạy
-   qua hàng workspace, banner "Christmas is on". Không còn garland 2 góc dưới và
-   không còn khung viền quanh vùng nội dung (đã bỏ sau lần UAT đầu).
+2. Mở một project: thấy tuyết, icon Santa cạnh tên workspace (sidebar), xe trượt tuyết
+   chạy qua hàng workspace, banner "Christmas is on". Không có garland 2 góc dưới,
+   không có khung viền quanh vùng nội dung, và **không có icon nào trong header/trên
+   nút Create Project** (đã bỏ sau UAT).
 3. Preferences → Effects: **Follow workspace** (mặc định) / On / Off + "Banner visible".
    Chọn Off → mọi trang trí biến mất, kể cả sau reload.
 4. Máy bật "giảm chuyển động" (OS-level) → tuyết và xe trượt tuyết biến mất,

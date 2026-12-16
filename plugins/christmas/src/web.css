@@ -78,9 +78,8 @@ html.dark[data-effects="plugin:christmas:christmas"] body::after {
 
 /* The workspace icon is a real 18px element emitted after the workspace name,
    because the sidebar header row has no free 18px gap left of the search and
-   avatar. The sleigh and the topbar icon stay absolute, so no row grows and no
-   tab order changes; the slots are not sticky, so making them the containing
-   block is safe. */
+   avatar. The sleigh stays absolute, so no row grows and no tab order changes;
+   the slot is not sticky, so making it the containing block is safe. */
 html[data-effects="plugin:christmas:christmas"] [data-effects-icon="workspace"] {
   display: block;
   width: 18px;
@@ -92,8 +91,7 @@ html[data-effects="plugin:christmas:christmas"] [data-effects-icon="workspace"] 
     center / 18px 18px no-repeat;
 }
 
-html[data-effects="plugin:christmas:christmas"] [data-effects-slot="workspace"],
-html[data-effects="plugin:christmas:christmas"] [data-effects-slot="header"] {
+html[data-effects="plugin:christmas:christmas"] [data-effects-slot="workspace"] {
   position: relative;
 }
 
@@ -128,20 +126,6 @@ html[data-effects="plugin:christmas:christmas"]
     transform: translateX(250px);
     opacity: 0;
   }
-}
-
-html[data-effects="plugin:christmas:christmas"]
-  [data-effects-slot="header"]::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 40px;
-  width: 18px;
-  height: 18px;
-  margin-top: -9px;
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='11.6' r='5.4' fill='%23f2c6a0'/%3E%3Cpath d='M2.4 8.6a6.6 6.6 0 0 1 13.2 0z' fill='%23b91c1c'/%3E%3Ccircle cx='13.9' cy='6.9' r='1.9' fill='%23fff7f0'/%3E%3Ccircle cx='7.2' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Ccircle cx='10.8' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Crect x='6.1' y='12.9' width='5.8' height='1.7' rx='0.85' fill='%23fff7f0'/%3E%3C/svg%3E")
-    center / 18px 18px no-repeat;
 }
 
 /* Decoration stays; only the moving parts stop. */
