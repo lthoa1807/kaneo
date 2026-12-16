@@ -25,7 +25,7 @@ function isPluginEventName(name: unknown): name is PluginEventName {
 export function createServerContext(
   plugin: Pick<
     LoadedPlugin,
-    "id" | "version" | "official" | "options" | "settings"
+    "id" | "version" | "official" | "options" | "settings" | "defaultEnabled"
   >,
   runtime: PluginServerRuntime,
 ): HostContext {

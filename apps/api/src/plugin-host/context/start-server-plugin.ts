@@ -9,7 +9,7 @@ import { createServerContext } from "./create-server-context";
 export async function startServerPlugin(
   plugin: Pick<
     LoadedPlugin,
-    "id" | "version" | "official" | "options" | "settings"
+    "id" | "version" | "official" | "options" | "settings" | "defaultEnabled"
   >,
   definition: ServerPluginDefinition,
 ): Promise<PluginServerRuntime> {
