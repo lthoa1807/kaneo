@@ -4,7 +4,8 @@
  * Every rule hangs off this pack's own data-effects value, so nothing here
  * applies while the pack is inactive. The pack never declares or overrides
  * Kaneo's palette tokens: decoration colours are literals that read on both
- * light and dark backgrounds, and no rule changes size, spacing or layout.
+ * light and dark backgrounds. Decorations do not resize the app; the only one
+ * that takes space is the 18px workspace icon, inside the row it decorates.
  */
 
 /* Full-app snow: three dot layers on body::after, above page content and
@@ -75,93 +76,6 @@ html.dark[data-effects="plugin:christmas:christmas"] body::after {
   }
 }
 
-/* Garland swags in the bottom corners: one arc band plus three lights a side,
-   mirrored through the tile's own coordinates. z-index 30 matches the snow, so
-   the swags are not hidden behind the sidebar. */
-html[data-effects="plugin:christmas:christmas"] body::before {
-  --kaneo-christmas-garland: #157347;
-  --kaneo-christmas-light-gold: #b45309;
-  --kaneo-christmas-light-white: #ffffff;
-  --kaneo-christmas-light-red: #b91c1c;
-  content: "";
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 30;
-  height: 160px;
-  pointer-events: none;
-  background-image:
-    radial-gradient(
-      circle at 0 100%,
-      transparent 0 104px,
-      var(--kaneo-christmas-garland) 104px 110px,
-      transparent 110px
-    ),
-    radial-gradient(
-      circle at 100px 123px,
-      var(--kaneo-christmas-light-gold) 0 4.5px,
-      transparent 4.5px
-    ),
-    radial-gradient(
-      circle at 76px 84px,
-      var(--kaneo-christmas-light-white) 0 4.5px,
-      transparent 4.5px
-    ),
-    radial-gradient(
-      circle at 37px 60px,
-      var(--kaneo-christmas-light-red) 0 4.5px,
-      transparent 4.5px
-    ),
-    radial-gradient(
-      circle at 100% 100%,
-      transparent 0 104px,
-      var(--kaneo-christmas-garland) 104px 110px,
-      transparent 110px
-    ),
-    radial-gradient(
-      circle at 100px 123px,
-      var(--kaneo-christmas-light-gold) 0 4.5px,
-      transparent 4.5px
-    ),
-    radial-gradient(
-      circle at 124px 84px,
-      var(--kaneo-christmas-light-white) 0 4.5px,
-      transparent 4.5px
-    ),
-    radial-gradient(
-      circle at 163px 60px,
-      var(--kaneo-christmas-light-red) 0 4.5px,
-      transparent 4.5px
-    );
-  background-repeat: no-repeat;
-  background-position:
-    left bottom,
-    left bottom,
-    left bottom,
-    left bottom,
-    right bottom,
-    right bottom,
-    right bottom,
-    right bottom;
-  background-size:
-    200px 160px,
-    200px 160px,
-    200px 160px,
-    200px 160px,
-    200px 160px,
-    200px 160px,
-    200px 160px,
-    200px 160px;
-}
-
-html.dark[data-effects="plugin:christmas:christmas"] body::before {
-  --kaneo-christmas-garland: #34d399;
-  --kaneo-christmas-light-gold: #fbbf24;
-  --kaneo-christmas-light-white: #fff7f0;
-  --kaneo-christmas-light-red: #f87171;
-}
-
 /* The workspace icon is a real 18px element emitted after the workspace name,
    because the sidebar header row has no free 18px gap left of the search and
    avatar. The sleigh and the topbar icon stay absolute, so no row grows and no
@@ -194,7 +108,7 @@ html[data-effects="plugin:christmas:christmas"]
   margin-top: -13px;
   pointer-events: none;
   opacity: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 26'%3E%3Cpath d='M18 8h2v9h-2z' fill='%23b91c1c'/%3E%3Cpath d='M20 12h13a4 4 0 0 1 4 4v3h-2.5v-2.5a1.5 1.5 0 0 0-1.5-1.5H20z' fill='%23b91c1c'/%3E%3Cpath d='M6 10c1.5-3 5-4.5 8.5-3.5L14 9.5c-2-.7-3.8-.3-4.7 1.2l4.2 1.3v4h-2.8l-.9 3H8l.9-3H6z' fill='%2378350f'/%3E%3Cpath d='M7 9l-2.5-2 .6 2.8z' fill='%2378350f'/%3E%3Ccircle cx='21' cy='19' r='1.5' fill='%23fbbf24'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 26'%3E%3Cpath d='M3 18.6h12.6c2.7 0 4.7-1.5 5.7-3.9l-1.7-.5c-.9 1.7-2.1 2.6-4 2.6H3z' fill='%23b91c1c'/%3E %3Cpath d='M3 9.5h1.8v9.1H3z' fill='%23b91c1c'/%3E %3Cpath d='M1.6 22.6h13.7c2.4 0 4.1-1.2 5.4-3.4' fill='none' stroke='%23fbbf24' stroke-width='1.3' stroke-linecap='round'/%3E %3Crect x='6' y='9' width='10.4' height='9.6' rx='3.4' fill='%23b91c1c'/%3E %3Crect x='6' y='14.6' width='10.4' height='1.6' fill='%231f2937'/%3E %3Ccircle cx='11.4' cy='8.6' r='4.1' fill='%23fff7f0'/%3E %3Ccircle cx='11.4' cy='7' r='2.9' fill='%23f2c6a0'/%3E %3Ccircle cx='10.2' cy='6.8' r='0.55' fill='%231f2937'/%3E %3Ccircle cx='12.6' cy='6.8' r='0.55' fill='%231f2937'/%3E %3Cpath d='M8.2 4.6a3.3 3.3 0 0 1 6.4 0z' fill='%23b91c1c'/%3E %3Crect x='7.9' y='4.1' width='7' height='1.5' rx='0.75' fill='%23fff7f0'/%3E %3Ccircle cx='15.6' cy='3.6' r='1.5' fill='%23fff7f0'/%3E %3Ccircle cx='17' cy='15.2' r='1.5' fill='%23fff7f0'/%3E %3Cpath d='M20.8 14.2l14.2-1.8' stroke='%23b91c1c' stroke-width='1.1' stroke-linecap='round'/%3E %3Cellipse cx='32.8' cy='16.8' rx='4.8' ry='3' fill='%2378350f'/%3E %3Cpath d='M35.6 15.6l1.4-4 3 .6-1.2 4.4z' fill='%2378350f'/%3E %3Ccircle cx='38.4' cy='11.2' r='2.2' fill='%2378350f'/%3E %3Cpath d='M37.4 9.3l-1-2.9.9.2.7 1.9zM39.8 9.5l1.5-2.3.5.8-1.2 1.9z' fill='%2378350f'/%3E %3Cpath d='M29.4 15.4v7.2M31.4 16.8v6.6M35 16.8v6.6M37.2 15.8v7' stroke='%2378350f' stroke-width='1.2'/%3E %3Crect x='28' y='22.6' width='11' height='0.9' fill='%2378350f'/%3E%3C/svg%3E")
     center / 42px 26px no-repeat;
   animation: kaneo-christmas-sleigh 14s linear infinite;
 }
@@ -228,25 +142,6 @@ html[data-effects="plugin:christmas:christmas"]
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='11.6' r='5.4' fill='%23f2c6a0'/%3E%3Cpath d='M2.4 8.6a6.6 6.6 0 0 1 13.2 0z' fill='%23b91c1c'/%3E%3Ccircle cx='13.9' cy='6.9' r='1.9' fill='%23fff7f0'/%3E%3Ccircle cx='7.2' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Ccircle cx='10.8' cy='10.4' r='0.9' fill='%231f2937'/%3E%3Crect x='6.1' y='12.9' width='5.8' height='1.7' rx='0.85' fill='%23fff7f0'/%3E%3C/svg%3E")
     center / 18px 18px no-repeat;
-}
-
-/* Thin frame around the content area: outline paints above scrolled children
-   and the inset shadows add the other two colours without any layout box. */
-html[data-effects="plugin:christmas:christmas"]
-  [data-effects-slot="content"] {
-  outline: 1px solid rgba(165, 28, 28, 0.45);
-  outline-offset: -1px;
-  box-shadow:
-    inset 0 0 0 1px rgba(21, 115, 71, 0.35),
-    inset 0 0 0 2px rgba(180, 83, 9, 0.2);
-}
-
-html.dark[data-effects="plugin:christmas:christmas"]
-  [data-effects-slot="content"] {
-  outline-color: rgba(242, 85, 90, 0.4);
-  box-shadow:
-    inset 0 0 0 1px rgba(52, 211, 153, 0.3),
-    inset 0 0 0 2px rgba(251, 191, 36, 0.16);
 }
 
 /* Decoration stays; only the moving parts stop. */

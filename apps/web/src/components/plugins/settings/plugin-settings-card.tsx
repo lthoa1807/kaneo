@@ -70,7 +70,7 @@ export function PluginSettingsCard({
       aria-labelledby={headingId}
       className="space-y-4 rounded-md border border-border bg-sidebar p-4"
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 id={headingId} className="text-md font-medium">
