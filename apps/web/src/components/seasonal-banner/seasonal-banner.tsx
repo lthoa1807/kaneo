@@ -24,8 +24,8 @@ export function SeasonalBanner() {
   const pluginId = active.scope.id;
 
   return (
-    <div className="mx-3 mt-3 shrink-0 rounded-lg bg-gradient-to-r from-red-500/70 via-emerald-500/60 to-amber-400/60 p-px">
-      <div className="flex items-center gap-3 rounded-[7px] bg-card px-3 py-2.5">
+    <div className="mx-3 mt-3 shrink-0 rounded-lg border border-border bg-card">
+      <div className="flex items-center gap-3 px-3 py-2.5">
         <TreePine
           aria-hidden="true"
           className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400"
