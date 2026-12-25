@@ -1,0 +1,10 @@
+{
+	"feature": "sync-upstream-2026-12-25",
+	"profile": "standard",
+	"branch": "sync/upstream-2026-12-25",
+	"user": "",
+	"approvers": [],
+	"required": ["G1", "G3", "G4"],
+	"phases": [],
+	"updated_at": "2026-12-25T22:20:50.088Z"
+}

@@ -1,0 +1,21 @@
+# Approvals: sync-upstream-2026-12-25
+
+> Decisions of the human (the user) are recorded here. Two ways to record one:
+> 1. The user ticks the box in an editor: change `[ ]` to `[x]`, write your name after `by:` and the date after `date:`.
+> 2. The user approves in chat (or by clicking Approve in Plannotator) and the agent records it with
+>    `wf record <ID> --by "<user name>" --via chat --quote "<the user's own words>"`.
+> The agent may record a decision ONLY after the user has explicitly said it in this conversation. The agent must never decide for the user.
+> New items are added at the bottom. Run `wf status` to see what is waiting.
+
+
+## G1 · Requirements approval
+Review: requirement-spec.md (review sheet: review/gate-G1.md)
+- [x] **APPROVE G1** | by: HOALT | date: 2026-12-25 | via: chat | quote: "approve G1" <!-- gate:G1 -->
+
+## G3 · Implementation plan approval
+Review: implementation-plan.md (review sheet: review/gate-G3.md)
+- [ ] **APPROVE G3** | by: ________ | date: ____-__-__ <!-- gate:G3 -->
+
+## G4 · Final acceptance
+Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
+- [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
