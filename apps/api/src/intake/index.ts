@@ -17,7 +17,6 @@ import {
   validateAndParseDate,
   validateDateRange,
 } from "../utils/validate-dates";
-import { createTaskBody } from "../task/schema";
 import { taskSchema } from "../task/response";
 import createIntakeRequest from "./controllers/create-intake-request";
 import assignIntakeRequest from "./controllers/assign-intake-request";
@@ -37,6 +36,7 @@ import {
 } from "./response";
 import {
   assignIntakeRequestBody,
+  attachIntakeTaskBody,
   createIntakeRequestBody,
   listIntakeRequestsQuery,
   requestIdParam,
@@ -262,7 +262,7 @@ const attachIntakeTaskRoute = createRoute({
   tags: ["Intake"],
   summary: "Attach task to intake request",
   description:
-    "Create the task that fulfils an intake request — same body as task creation — and link it to the request. Only while the request is approved, in progress, or needs revision.",
+    "Create the task that fulfils an intake request and link it to the request. Only while the request is approved, in progress, or needs revision.",
   middleware: [
     workspaceAccess.fromIntakeRequest("requestId"),
     requireWorkspacePermission({ intakeRequest: ["manage"], task: ["create"] }),
@@ -272,7 +272,7 @@ const attachIntakeTaskRoute = createRoute({
     params: requestIdParam,
     body: {
       required: true,
-      content: { "application/json": { schema: createTaskBody } },
+      content: { "application/json": { schema: attachIntakeTaskBody } },
     },
   },
   responses: {

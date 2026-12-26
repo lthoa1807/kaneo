@@ -1,0 +1,50 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review (delegate mode)",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json apps/api tests apps/docs/openapi.json"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/p3review/ocr-preview-final.json (72 files: 44 reviewable, 28 excluded)",
+		"rules": "/tmp/opencode/p3review/ocr-rule-final.json (2 rule groups)",
+		"rule_groups": 2
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "813e36a40206b42e75c561b33903045d4aff909b",
+	"scope": ["apps/api/**", "tests/**", "apps/docs/openapi.json"],
+	"reviewed_by": "delegated host agent (deepseek/deepseek-v4.1-flash-1214-free), independent read-only reviewer",
+	"round": 1,
+	"findings": [
+		{
+			"id": "P03-1",
+			"severity": "Low",
+			"rule_group": 1,
+			"file": "apps/api/src/intake/index.ts",
+			"line": 265,
+			"problem": "attachIntakeTaskRoute description still says the request body is \"same body as task creation\", but the route now uses attachIntakeTaskBody = z.object(createTaskFields) at line 275, which omits parentTaskId and creationId that createTaskBody accepts. Zod strips unknown keys, so a client following the description can send parentTaskId/creationId to intake attach and silently get an ordinary intake-linked task instead of a subtask or retry ID.",
+			"why": "AGENTS.md requires Zod validation and OpenAPI descriptions to stay accurate; this is a public-contract mismatch after the intake scope clarification (intake must not support subtasks or retry IDs).",
+			"fix": "Update the attachIntakeTaskRoute description to state that intake accepts the base task fields without parentTaskId/creationId, then regenerate apps/docs/openapi.json. Runtime behavior stays simple per the clarified scope.",
+			"resolved": true,
+			"resolution": "Round 2: apps/api/src/intake/index.ts:265 description now reads \"Create the task that fulfils an intake request and link it to the request...\" (no \"same body as task creation\"); apps/docs/openapi.json regenerated and byte-identical to tsx scripts/export-openapi.ts output."
+		},
+		{
+			"id": "P03-2",
+			"severity": "Low",
+			"rule_group": 1,
+			"file": "apps/api/src/intake/schema.ts",
+			"line": 8,
+			"problem": "The fork introduced createTaskFields in apps/api/src/task/schema.ts and attachIntakeTaskBody in apps/api/src/intake/schema.ts specifically so intake attach does not accept upstream parentTaskId/creationId, but no test pins that boundary. Existing tests in tests/api-integration/intake-tasks.test.ts only send base task fields; reusing createTaskBody later would silently re-enable subtask support on intake without a failing test.",
+			"why": "Ponytail/review test-coverage check: this deliberate schema boundary has no regression test, even though it exists to preserve the user's simplified-intake decision after upstream widened task creation.",
+			"fix": "Add one case to the existing tests/api-integration/intake-tasks.test.ts that posts parentTaskId (or creationId) to the intake attach route and asserts a normal task linked to intakeRequestId with no taskRelation row and only the task_linked intake activity.",
+			"resolved": true,
+			"resolution": "Round 2: tests/api-integration/intake-tasks.test.ts adds \"ignores task-only subtask fields when attaching\" (helper accepts extra fields; posts parentTaskId + creationId; asserts 200, body.id != creationId, taskRelationTable empty). Reviewer reran intake-tasks + task-create-subtask: 2 files / 15 tests pass; scoped vp check pass."
+		}
+	],
+	"rule_groups_applied": [
+		"group 1 system default checklist (apps/api, tests): correctness, security, performance, maintainability, test coverage reviewed across the final P3 diff; semantic merges create-task, ws, database helper and intake schema split checked; two Low findings recorded and both resolved in round 2.",
+		"group 2 JSON keys only (apps/docs/openapi.json): regenerated output compared byte-for-byte with tsx scripts/export-openapi.ts; no suspicious/misspelled keys (1053 distinct keys, none with leading/trailing/double underscores); diff vs HEAD contains only upstream task/subtask schema and description changes."
+	],
+	"conclusion": "Round 2: no Critical, High or Medium findings; both Low findings resolved and verified (P03-1 intake description + regenerated OpenAPI byte-identical; P03-2 intake attach ignores task-only subtask/retry fields test passes, 15 integration tests). Upstream coverage, fork-owned paths, transaction/activity behavior, WebSocket authorization, database reset retry, drizzle no-op and regenerated OpenAPI were verified."
+}

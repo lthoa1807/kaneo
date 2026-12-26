@@ -52,7 +52,7 @@ async function seedRequest(status: string, actor: "manage" | "guest") {
   return { owner, project, request };
 }
 
-function attach(requestId: string) {
+function attach(requestId: string, extra: Record<string, unknown> = {}) {
   return createApp().app.request(`/api/intake/requests/${requestId}/tasks`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -61,6 +61,7 @@ function attach(requestId: string) {
       description: "",
       status: "to-do",
       priority: "no-priority",
+      ...extra,
     }),
   });
 }
@@ -112,6 +113,21 @@ describe("intake task attachment", () => {
       expect((await response.json()).code).toBe("REQUEST_NOT_TASK_ATTACHABLE");
     },
   );
+
+  it("ignores task-only subtask fields when attaching", async () => {
+    const { request } = await seedRequest("approved", "manage");
+    const creationId = "a".repeat(32);
+
+    const response = await attach(request.id, {
+      parentTaskId: "parent-task",
+      creationId,
+    });
+    expect(response.status).toBe(200);
+    const body = await response.json();
+
+    expect(body.id).not.toBe(creationId);
+    expect(await db.select().from(schema.taskRelationTable)).toHaveLength(0);
+  });
 
   it("rejects guests with 403", async () => {
     const { request } = await seedRequest("approved", "guest");
