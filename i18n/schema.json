@@ -575,6 +575,18 @@
 										"lagoon",
 										"orchid"
 									]
+								},
+								"statusChangedError": {
+									"type": "string"
+								},
+								"retryChangeTitle": {
+									"type": "string"
+								},
+								"retryChangeDescription": {
+									"type": "string"
+								},
+								"retryChangeConfirm": {
+									"type": "string"
 								}
 							},
 							"required": [
@@ -583,6 +595,7 @@
 								"title",
 								"description",
 								"statusLoadError",
+								"statusChangedError",
 								"taskTitlePlaceholder",
 								"descriptionPlaceholder",
 								"chooseProjectForImages",
@@ -590,6 +603,9 @@
 								"successCreated",
 								"successUpdated",
 								"createError",
+								"retryChangeTitle",
+								"retryChangeDescription",
+								"retryChangeConfirm",
 								"priority",
 								"statusFallback",
 								"startDate",
@@ -14166,6 +14182,18 @@
 						},
 						"importedBy": {
 							"type": "string"
+						},
+						"deleteTitle": {
+							"type": "string"
+						},
+						"deleteDescription": {
+							"type": "string"
+						},
+						"deleted": {
+							"type": "string"
+						},
+						"failedToDelete": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -14175,6 +14203,10 @@
 						"mustBeLoggedInToEdit",
 						"updated",
 						"failedToUpdate",
+						"deleteTitle",
+						"deleteDescription",
+						"deleted",
+						"failedToDelete",
 						"edit",
 						"editPlaceholder",
 						"save",
@@ -14932,6 +14964,45 @@
 						},
 						"completeAria": {
 							"type": "string"
+						},
+						"create": {
+							"type": "string"
+						},
+						"addExisting": {
+							"type": "string"
+						},
+						"chooseParent": {
+							"type": "string"
+						},
+						"parentIndicator": {
+							"type": "string"
+						},
+						"searchPlaceholder": {
+							"type": "string"
+						},
+						"searchPrompt": {
+							"type": "string"
+						},
+						"searchError": {
+							"type": "string"
+						},
+						"loading": {
+							"type": "string"
+						},
+						"linkError": {
+							"type": "string"
+						},
+						"unlink": {
+							"type": "string"
+						},
+						"removeChild": {
+							"type": "string"
+						},
+						"removeParent": {
+							"type": "string"
+						},
+						"unlinkError": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -14942,6 +15013,19 @@
 						"addAction",
 						"empty",
 						"createError",
+						"create",
+						"addExisting",
+						"chooseParent",
+						"parentIndicator",
+						"searchPlaceholder",
+						"searchPrompt",
+						"searchError",
+						"loading",
+						"linkError",
+						"unlink",
+						"removeChild",
+						"removeParent",
+						"unlinkError",
 						"deleteSuccess",
 						"deleteError",
 						"deleteDialogTitle",

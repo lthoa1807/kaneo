@@ -3,24 +3,24 @@
 Feature: sync-upstream-2026-12-25
 Profile: standard
 Overall Status: IN_PROGRESS
-Stage: S3
+Stage: S5
 Branch: sync/upstream-2026-12-25
 
 ## Gates (from approvals.md)
 - [x] G1 Requirements approval (by HOALT, 2026-12-25)
-- [ ] G3 Implementation plan approval
+- [x] G3 Implementation plan approval (by HOALT, 2026-12-26)
 - [ ] G4 Final acceptance
 
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Artifacts: i18n union + repo config + CI policy | PENDING | - |
+| P1 | Artifacts: i18n union + repo config + CI policy | REVIEW_REQUIRED | - |
 | P2 | Packages, plugins, scripts, mobile, docs, site + lockfile | PENDING | - |
 | P3 | API surface + tests + OpenAPI | PENDING | - |
 | P4 | Web surface | PENDING | - |
 | P5 | CI fixes + PR body | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-12-25/approvals.md)
-- (nothing)
+- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
 
-Updated: 2026-12-25T23:37:26.828Z
+Updated: 2026-12-26T08:30:15.316Z

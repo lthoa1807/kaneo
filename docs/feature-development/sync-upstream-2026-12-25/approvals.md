@@ -22,4 +22,10 @@ Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
 
 ## P1 · Artifacts: i18n union + repo config + CI policy · authorization (attempt 1)
 Scope: i18n/**, .github/**, AGENTS.md, README.md, CHANGELOG.md, CONTRIBUTING.md, Dockerfile.kaneo, .dockerignore, .env.sample, charts/**, patches/**, renovate.json, release.config.js
-- [ ] **AUTHORIZE the agent to start P1** | by: ________ | date: ____-__-__ <!-- gate:P1.authorize.1 -->
+- [x] **AUTHORIZE the agent to start P1** | by: HOALT | date: 2026-12-26 | via: chat | quote: "start P1" <!-- gate:P1.authorize.1 -->
+
+## P1 · Artifacts: i18n union + repo config + CI policy · review round 1
+Report: execution/p01.md · diff: review/p01-diff.md · code review: review/p01-review.md
+- [x] **APPROVE P1** | by: HOALT | date: 2026-12-26 | via: chat | quote: "Approve P1" <!-- gate:P1.review.1.approve -->
+- [ ] **REQUEST CHANGES on P1** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P1.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P1** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-26 | via: chat | quote: "Commit p1" <!-- gate:P1.review.1.commit -->

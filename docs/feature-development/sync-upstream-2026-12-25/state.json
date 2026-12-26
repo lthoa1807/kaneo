@@ -9,7 +9,7 @@
 		{
 			"id": "P1",
 			"name": "Artifacts: i18n union + repo config + CI policy",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": [],
 			"scope": [
 				"i18n/**",
@@ -26,10 +26,10 @@
 				"renovate.json",
 				"release.config.js"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "b2d67fe395b26eb7937c7b93f351d0efd0994d86",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -124,5 +124,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-25T23:37:26.828Z"
+	"updated_at": "2026-12-26T08:30:15.316Z"
 }
