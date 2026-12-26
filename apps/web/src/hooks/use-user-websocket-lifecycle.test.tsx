@@ -8,6 +8,8 @@ import {
   vi,
 } from "vite-plus/test";
 import { useUserWebSocket } from "./use-user-websocket";
+import { projectFieldKeys } from "@/lib/project-field-query-keys";
+import { refreshParentIndicators } from "@/lib/refresh-parent-indicators";
 
 const { client, auth, navigate, evictProject } = vi.hoisted(() => ({
   client: {
@@ -59,6 +61,9 @@ vi.mock("@/lib/auth-client", () => ({
 vi.mock("@kaneo/libs", () => ({ windowId: "local-test" }));
 vi.mock("@/lib/evict-project-cache", () => ({
   evictProjectCache: evictProject,
+}));
+vi.mock("@/lib/refresh-parent-indicators", () => ({
+  refreshParentIndicators: vi.fn(),
 }));
 const cachedProjects = vi.fn(
   (_client: unknown, _workspaceId: string): { id: string }[] => [],
@@ -478,9 +483,46 @@ describe("user WebSocket lifecycle", () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
+  it("invalidates project field caches on project field events", () => {
+    renderHook(useUserWebSocket);
+    act(() => {
+      TestSocket.instances[0].onmessage?.({
+        data: JSON.stringify({
+          type: "PROJECT_FIELD_DEFINITIONS_CHANGED",
+          workspaceId: "workspace",
+        }),
+      });
+    });
+    expect(client.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: projectFieldKeys.definitions("workspace"),
+    });
+    expect(client.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: projectFieldKeys.tableAll("workspace"),
+    });
+    expect(client.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: projectFieldKeys.valuesAll,
+    });
+    client.invalidateQueries.mockClear();
+    act(() => {
+      TestSocket.instances[0].onmessage?.({
+        data: JSON.stringify({
+          type: "PROJECT_FIELD_VALUES_CHANGED",
+          workspaceId: "workspace",
+        }),
+      });
+    });
+    expect(client.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: projectFieldKeys.valuesAll,
+    });
+    expect(client.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: projectFieldKeys.tableAll("workspace"),
+    });
+  });
+
   it("refreshes project lists in every tab after a project access change", () => {
     renderHook(useUserWebSocket);
     act(() => projectAccessChanged(TestSocket.instances[0]));
+    expect(refreshParentIndicators).toHaveBeenCalledWith(client, "workspace");
     for (const queryKey of [
       ["projects", "workspace"],
       ["assigned-tasks", "workspace"],

@@ -1,0 +1,43 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review (delegate mode)",
+	"mode": "delegate",
+	"ocr_direct_review": {
+		"command": "ocr review --format json --output docs/feature-development/sync-upstream-2026-12-25/review/p04-ocr.json",
+		"status": "unavailable",
+		"reason": "open-code-review v1.15.2 exited with: \"resolve LLM endpoint: no valid LLM endpoint configured; one of OCR_LLM_URL/OCR_LLM_TOKEN/OCR_LLM_MODEL, ~/.opencodereview/config.json, or ANTHROPIC_BASE_URL/ANTHROPIC_AUTH_TOKEN/ANTHROPIC_MODEL must be set\". Also warned git 2.34.1 is older than the minimum supported 2.41.0. Per repo AGENTS, delegation mode was used without probing for LLM keys."
+	},
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json $(git diff --name-only af25aefa5 -- apps/web; git ls-files --others --exclude-standard -- apps/web)"
+	],
+	"delegate_spec": {
+		"preview": "215 files total: 144 reviewable, 71 excluded (documented in the delegate preview output; not persisted separately)",
+		"rules": "2 rule groups: group 1 default checklist for apps/web/nginx.main.conf (1 file); group 2 default checklist for **/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts} (209 files)",
+		"rule_groups": 2
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "af25aefa55e0d919958128068c00bd17e3715d12",
+	"scope": ["apps/web/**"],
+	"reviewed_by": "delegated host agent (deepseek/deepseek-v4.1-flash-1214-free), independent read-only reviewer",
+	"round": 1,
+	"findings": [
+		{
+			"id": "P04-1",
+			"severity": "Low",
+			"rule_group": 2,
+			"file": "apps/web/src/hooks/use-custom-field-filters.test.tsx",
+			"line": 205,
+			"problem": "The newly added upstream test \"sends rapid edits to the same task in input order\" logs `The current testing environment is not configured to support act(...)` to stderr on every run. The test passes (20/20 in this file, 82/82 across the 4 scoped files), so it is noise only, but it signals the nested/async act usage does not match the jsdom act environment setup.",
+			"why": "Maintainability/test-hygiene check: a new test in the P4 diff emits a React warning that could hide real act warnings later. It originates from the upstream test file adopted wholesale, not from a fork merge decision.",
+			"fix": "Optional/non-blocking: either configure IS_REACT_ACT_ENVIRONMENT in apps/web/src/test/setup.ts, or keep the upstream test as-is and accept the stderr warning to minimize divergence from upstream.",
+			"resolved": false,
+			"resolution": "Accepted as a non-blocking upstream-test warning for round 1; no source changes requested."
+		}
+	],
+	"rule_groups_applied": [
+		"group 1 default checklist (apps/web/nginx.main.conf): diff is upstream-only, replaces request-line logging with map-based $kaneo_log_path/$kaneo_log_referer stripping query strings from page URLs and Referer headers; no path/regex injection or syntax issue found, aligns with upstream log-scrub fix.",
+		"group 2 default checklist (all TS/TSX/JS files under apps/web, 209 files): correctness, security, performance, maintainability, duplication, architecture, test coverage and TDD reviewed across the final P4 tree. All 211 upstream apps/web paths were applied; every local changed/untracked path equals upstream/main except the 5 intentional semantic merges. Six paths were modified on both sides since merge-base 227bb5a7e (package.json + 5 merges); no fork change was dropped. No fork-owned components/directories or palette files were deleted or modified. Route tree unchanged and no conflict markers. Reviewer ran 4 scoped test files (82 tests) plus 3 additional websocket/get-tasks files (75 tests) and scoped vp check (207 files), all pass."
+	],
+	"conclusion": "No Critical, High or Medium findings. One Low, non-blocking finding (P04-1, stderr act warning from an upstream test). Semantic merges for use-user-websocket, use-custom-field-filters test, lifecycle test, text-field-editor and get-project-members are correct and covered by passing tests. Full web suite/typecheck/build remain for Fork CI per FR-13."
+}
