@@ -14,8 +14,12 @@ Review: requirement-spec.md (review sheet: review/gate-G1.md)
 
 ## G3 · Implementation plan approval
 Review: implementation-plan.md (review sheet: review/gate-G3.md)
-- [ ] **APPROVE G3** | by: ________ | date: ____-__-__ <!-- gate:G3 -->
+- [x] **APPROVE G3** | by: HOALT | date: 2026-12-26 | via: chat | quote: "approve g3" <!-- gate:G3 -->
 
 ## G4 · Final acceptance
 Review: review/final-acceptance-report.md (review sheet: review/gate-G4.md)
 - [ ] **APPROVE G4** | by: ________ | date: ____-__-__ <!-- gate:G4 -->
+
+## P1 · Artifacts: i18n union + repo config + CI policy · authorization (attempt 1)
+Scope: i18n/**, .github/**, AGENTS.md, README.md, CHANGELOG.md, CONTRIBUTING.md, Dockerfile.kaneo, .dockerignore, .env.sample, charts/**, patches/**, renovate.json, release.config.js
+- [ ] **AUTHORIZE the agent to start P1** | by: ________ | date: ____-__-__ <!-- gate:P1.authorize.1 -->
