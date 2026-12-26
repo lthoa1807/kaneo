@@ -32,14 +32,14 @@
 			"base_sha": "b2d67fe395b26eb7937c7b93f351d0efd0994d86",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
-			"commit": null,
+			"commit": "9764848be0cc67edc4f0f299f92e1262f35cce83",
 			"blocked_reason": null,
 			"status_before_block": null
 		},
 		{
 			"id": "P2",
 			"name": "Packages, plugins, scripts, mobile, docs, site + lockfile",
-			"status": "PENDING",
+			"status": "REVIEW_REQUIRED",
 			"depends_on": ["P1"],
 			"scope": [
 				"packages/**",
@@ -57,10 +57,10 @@
 				"pnpm-workspace.yaml",
 				"pnpm-lock.yaml"
 			],
-			"starts": 0,
-			"rounds": 0,
+			"starts": 1,
+			"rounds": 1,
 			"blocks": 0,
-			"base_sha": null,
+			"base_sha": "9764848be0cc67edc4f0f299f92e1262f35cce83",
 			"baseline_dirty": [],
 			"baseline_hashes": {},
 			"commit": null,
@@ -124,5 +124,5 @@
 			"status_before_block": null
 		}
 	],
-	"updated_at": "2026-12-26T08:30:15.316Z"
+	"updated_at": "2026-12-26T12:32:06.886Z"
 }

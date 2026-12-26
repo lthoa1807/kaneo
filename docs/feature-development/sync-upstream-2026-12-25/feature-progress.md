@@ -14,13 +14,13 @@ Branch: sync/upstream-2026-12-25
 ## Phase Tracking
 | Phase | Name | Status | Commit |
 |---|---|---|---|
-| P1 | Artifacts: i18n union + repo config + CI policy | REVIEW_REQUIRED | - |
-| P2 | Packages, plugins, scripts, mobile, docs, site + lockfile | PENDING | - |
+| P1 | Artifacts: i18n union + repo config + CI policy | APPROVED | 9764848be0cc67edc4f0f299f92e1262f35cce83 |
+| P2 | Packages, plugins, scripts, mobile, docs, site + lockfile | REVIEW_REQUIRED | - |
 | P3 | API surface + tests + OpenAPI | PENDING | - |
 | P4 | Web surface | PENDING | - |
 | P5 | CI fixes + PR body | PENDING | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-12-25/approvals.md)
-- P1 review: tick "P1.review.1.approve" or "P1.review.1.changes" (diff: review/p01-diff.md)
+- P2 review: tick "P2.review.1.approve" or "P2.review.1.changes" (diff: review/p02-diff.md)
 
-Updated: 2026-12-26T08:30:15.316Z
+Updated: 2026-12-26T12:32:06.886Z
