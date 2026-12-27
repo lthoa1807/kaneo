@@ -3,7 +3,7 @@
 Feature: sync-upstream-2026-12-25
 Profile: standard
 Overall Status: IN_PROGRESS
-Stage: S5
+Stage: S6
 Branch: sync/upstream-2026-12-25
 
 ## Gates (from approvals.md)
@@ -18,9 +18,9 @@ Branch: sync/upstream-2026-12-25
 | P2 | Packages, plugins, scripts, mobile, docs, site + lockfile | APPROVED | 813e36a40206b42e75c561b33903045d4aff909b |
 | P3 | API surface + tests + OpenAPI | APPROVED | af25aefa55e0d919958128068c00bd17e3715d12 |
 | P4 | Web surface | APPROVED | 465dd3ed6eaf26e49f06b82c1778ddca8c2ff244 |
-| P5 | CI fixes + PR body | REVIEW_REQUIRED | - |
+| P5 | CI fixes + PR body | APPROVED | 891297a972807e79245558b9ef39b43c4c404d79 |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-12-25/approvals.md)
-- P5 review: tick "P5.review.1.approve" or "P5.review.1.changes" (diff: review/p05-diff.md)
+- (nothing)
 
-Updated: 2026-12-27T02:51:13.810Z
+Updated: 2026-12-27T02:54:41.028Z
