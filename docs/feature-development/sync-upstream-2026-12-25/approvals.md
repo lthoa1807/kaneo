@@ -59,3 +59,16 @@ Report: execution/p04.md · diff: review/p04-diff.md · code review: review/p04-
 - [x] **APPROVE P4** | by: HOALT | date: 2026-12-26 | via: chat | quote: "approve + commit" <!-- gate:P4.review.1.approve -->
 - [ ] **REQUEST CHANGES on P4** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P4.review.1.changes -->
 - [x] **ALLOW THE AGENT TO COMMIT P4** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-26 | via: chat | quote: "approve + commit" <!-- gate:P4.review.1.commit -->
+
+## P5 · CI fixes + PR body · authorization (attempt 1)
+Scope: apps/**, packages/**, plugins/**, tests/**, i18n/**, .github/**, scripts/**
+- [x] **AUTHORIZE the agent to start P5** | by: HOALT | date: 2026-12-26 | via: chat | quote: "start P5" <!-- gate:P5.authorize.1 -->
+
+## P5 · CI fixes + PR body · blocked (GitHub Actions disabled for lthoa1807/kaneo: PR #48 has no Fork CI runs and workflow_dispatch returns HTTP 422 'Actions has been disabled for this repository'. Need user to enable Actions, then rerun Fork CI.)
+- [x] **UNBLOCK P5** (the problem is resolved; put instructions in notes) | by: HOALT | date: 2026-12-27 | via: chat | quote: "Đã bật, kiểm tra trước đó tại sao tắt, ai tắt" | notes: GitHub Actions enabled by owner <!-- gate:P5.unblock.1 -->
+
+## P5 · CI fixes + PR body · review round 1
+Report: execution/p05.md · diff: review/p05-diff.md · code review: review/p05-review.md
+- [x] **APPROVE P5** | by: HOALT | date: 2026-12-27 | via: chat | quote: "Approve p5" <!-- gate:P5.review.1.approve -->
+- [ ] **REQUEST CHANGES on P5** (write what to change in notes) | by: ________ | date: ____-__-__ | notes: ________ <!-- gate:P5.review.1.changes -->
+- [x] **ALLOW THE AGENT TO COMMIT P5** (optional: leave unticked to commit yourself) | by: HOALT | date: 2026-12-27 | via: chat | quote: "Commit" <!-- gate:P5.review.1.commit -->

@@ -17,10 +17,10 @@ Branch: sync/upstream-2026-12-25
 | P1 | Artifacts: i18n union + repo config + CI policy | APPROVED | 9764848be0cc67edc4f0f299f92e1262f35cce83 |
 | P2 | Packages, plugins, scripts, mobile, docs, site + lockfile | APPROVED | 813e36a40206b42e75c561b33903045d4aff909b |
 | P3 | API surface + tests + OpenAPI | APPROVED | af25aefa55e0d919958128068c00bd17e3715d12 |
-| P4 | Web surface | REVIEW_REQUIRED | - |
-| P5 | CI fixes + PR body | PENDING | - |
+| P4 | Web surface | APPROVED | 465dd3ed6eaf26e49f06b82c1778ddca8c2ff244 |
+| P5 | CI fixes + PR body | REVIEW_REQUIRED | - |
 
 ## Waiting for you (edit docs/feature-development/sync-upstream-2026-12-25/approvals.md)
-- P4 review: tick "P4.review.1.approve" or "P4.review.1.changes" (diff: review/p04-diff.md)
+- P5 review: tick "P5.review.1.approve" or "P5.review.1.changes" (diff: review/p05-diff.md)
 
-Updated: 2026-12-26T17:09:44.925Z
+Updated: 2026-12-27T02:51:13.810Z
