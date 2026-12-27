@@ -1,8 +1,12 @@
 import { pagingNumber, z } from "../openapi";
+import { createTaskFields } from "../task/schema";
 import { INTAKE_GROUP_VALUES } from "./intake-groups";
 import { intakeStatusSchema } from "./response";
 
 export const requestIdParam = z.object({ requestId: z.string() });
+
+// Intake only creates the linked task; subtasks and retry IDs stay on task routes.
+export const attachIntakeTaskBody = z.object(createTaskFields);
 
 export const createIntakeRequestBody = z.object({
   projectId: z.string(),

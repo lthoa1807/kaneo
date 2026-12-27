@@ -154,7 +154,11 @@
 					"sky": "Sky",
 					"lagoon": "Lagoon",
 					"orchid": "Orchid"
-				}
+				},
+				"statusChangedError": "The selected status is unavailable or has changed. Choose a status again.",
+				"retryChangeTitle": "Start a new subtask attempt?",
+				"retryChangeDescription": "The previous subtask may already have been created or may still be processing. Starting a new attempt can create a duplicate. Check the board first.",
+				"retryChangeConfirm": "Continue editing"
 			}
 		},
 		"editor": {
@@ -3465,7 +3469,11 @@
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
-			"importedBy": "Imported by {{name}}"
+			"importedBy": "Imported by {{name}}",
+			"deleteTitle": "Delete comment?",
+			"deleteDescription": "This comment will be permanently deleted.",
+			"deleted": "Comment deleted",
+			"failedToDelete": "Failed to delete comment"
 		}
 	},
 	"tasks": {
@@ -3657,7 +3665,20 @@
 			"deleteDialogTitle": "Delete Task?",
 			"deleteDialogDescription": "This will permanently remove the task and all its data. You can't undo this action.",
 			"deleteAction": "Delete Task",
-			"completeAria": "Mark subtask complete"
+			"completeAria": "Mark subtask complete",
+			"create": "Create subtask",
+			"addExisting": "Link existing subtask",
+			"chooseParent": "Link parent task",
+			"parentIndicator": "Subtask of {{title}}",
+			"searchPlaceholder": "Search tasks...",
+			"searchPrompt": "Type to search tasks",
+			"searchError": "Failed to load tasks",
+			"loading": "Loading tasks...",
+			"linkError": "Failed to link task",
+			"unlink": "Unlink",
+			"removeChild": "Unlink subtask {{title}}",
+			"removeParent": "Unlink parent {{title}}",
+			"unlinkError": "Failed to unlink task"
 		},
 		"properties": {
 			"title": "Properties",

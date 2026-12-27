@@ -13,6 +13,12 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
@@ -27,6 +33,5 @@ jobs:
     with:
       source_mode: released
       version: ${{ inputs.version }}
-      tags: |
-        type=raw,value=${{ inputs.version }}
-        type=raw,value=latest,enable=${{ inputs.latest }}
+      latest: ${{ inputs.latest }}
+      tags: type=raw,value=${{ inputs.version }}

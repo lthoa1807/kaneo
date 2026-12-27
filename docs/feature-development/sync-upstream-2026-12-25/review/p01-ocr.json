@@ -1,0 +1,100 @@
+{
+	"schema_version": "1",
+	"tool": "open-code-review (delegate mode)",
+	"mode": "delegate",
+	"delegate_commands": [
+		"ocr delegate preview --format json --exclude 'docs/feature-development,AGENTS.md,REPO_MAP.md'",
+		"ocr delegate rule --format json i18n .github AGENTS.md README.md CHANGELOG.md CONTRIBUTING.md Dockerfile.kaneo .dockerignore .env.sample charts patches renovate.json release.config.js"
+	],
+	"delegate_spec": {
+		"preview": "/tmp/opencode/ocr-preview.json",
+		"rules": "/tmp/opencode/ocr-rule.json",
+		"rule_groups": 3
+	},
+	"repository": "/home/hoalt/ghcr/kaneo",
+	"base_commit": "b2d67fe395b26eb7937c7b93f351d0efd0994d86",
+	"scope": [
+		"i18n/**",
+		".github/**",
+		"AGENTS.md",
+		"README.md",
+		"CHANGELOG.md",
+		"CONTRIBUTING.md",
+		"Dockerfile.kaneo",
+		".dockerignore",
+		".env.sample",
+		"charts/**",
+		"patches/**",
+		"renovate.json",
+		"release.config.js"
+	],
+	"reviewed_by": "delegated host agent (deepseek-v4.1-flash-1214-free)",
+	"findings": [
+		{
+			"id": "P01-1",
+			"severity": "Medium",
+			"rule_group": 1,
+			"file": "rollup: release.config.js, .github/workflows/release.yml, AGENTS.md",
+			"line": 1,
+			"problem": "P1 adopted upstream's maintenance-branch release behavior: release.config.js derived the release branch and used publish-maintenance.mjs, release.yml enforced refs/heads/maintenance/<major>.<minor> and npm maintenance tags, AGENTS.md documented releasing from maintenance branches, and docker/helm-chart/build-images allowed maintenance/* refs. BR-04 and the approved assumption say the fork keeps its own release policy and does not adopt upstream's maintenance/* release workflow.",
+			"why": "The approved requirement (BR-04, EC-11, assumption 'khong adopt release workflow maintenance/* cua upstream') has priority over the brief's generic metadata bullet; without a decision this ships behavior the user explicitly excluded.",
+			"fix": "Reverted per user 2026-12-26 (BR-04): release.config.js and release.yml restored to base fork policy (branches [main], @semantic-release/github), AGENTS.md release line restored, maintenance/* conditions removed from docker.yml/helm-chart.yml/build-images.yml while keeping non-maintenance upstream improvements (latest rebuild, concurrency/permissions).",
+			"resolved": true,
+			"source": "own reading against requirement-spec BR-04 + assumption"
+		},
+		{
+			"id": "P01-2",
+			"severity": "Medium",
+			"rule_group": 3,
+			"file": "release.config.js",
+			"line": 1,
+			"problem": "ci.yml's security job globs scripts/security/*.test.mjs scripts/ci/*.test.mjs scripts/release/*.test.mjs scripts/contribution-eligibility/*.test.mjs, but scripts/release currently has no *.test.mjs files (P2 scope adds them). release.config.js/release.yml missing-script imports are resolved by the P01-1 revert; release.config.js now imports cleanly.",
+			"why": "If ci.yml security job runs before P2, the unmatched scripts/release/*.test.mjs path can fail the job; P1 alone cannot pass all gates until P2.",
+			"fix": "Deferred to P2 per user 2026-12-26; documented in execution/p01.md Remaining issues.",
+			"resolved": false,
+			"source": "node import + file listing"
+		},
+		{
+			"id": "P01-3",
+			"severity": "Medium",
+			"rule_group": 1,
+			"file": "patches/better-auth@1.7.30.patch",
+			"line": 0,
+			"problem": "Patch was renamed from 1.7.29 to 1.7.30 (matches upstream), but pnpm-workspace.yaml:58 still references patches/better-auth@1.7.29.patch, so pnpm install --frozen-lockfile fails until P2 updates pnpm-workspace.yaml and the lockfile.",
+			"why": "Fork CI cannot go green on P1 alone; acceptable only because P2 follows before the PR gate.",
+			"fix": "Deferred to P2 per user 2026-12-26; already documented in execution/p01.md.",
+			"resolved": false,
+			"source": "grep pnpm-workspace.yaml + report"
+		},
+		{
+			"id": "P01-4",
+			"severity": "Low",
+			"rule_group": 1,
+			"file": "docs/feature-development/sync-upstream-2026-12-25/execution/p01.md",
+			"line": 0,
+			"problem": "Report labels the ci.yml policy check as AC-11, but AC-11 in requirement-spec is the empty drizzle diff / no-migration note; ci.yml policy is BR-04/EC-11. AC-04 is only verified for the i18n/.github subset in P1.",
+			"why": "Wrong acceptance-criterion citation makes the phase report misleading even though the actual check passes.",
+			"fix": "Corrected in execution/p01.md.",
+			"resolved": true,
+			"source": "comparison with requirement-spec AC table"
+		},
+		{
+			"id": "P01-5",
+			"severity": "Low",
+			"rule_group": 1,
+			"file": "i18n/**",
+			"line": 0,
+			"problem": "None: union merge verified (en-US 4562 = base 4541 U upstream 4181, no missing/extra keys; all locales keep fork keys and take upstream translations; i18n:check passes), ci.yml keeps branches [main] + paths-ignore without maintenance, no conflict markers, new files match upstream byte-for-byte, fork-owned files preserved.",
+			"why": "Confirms the main phase goals pass the default correctness/maintainability rules.",
+			"fix": "No action.",
+			"resolved": true,
+			"source": "i18n:check + key-set diff + upstream diff"
+		}
+	],
+	"rule_groups_applied": [
+		"group 1 system default: correctness, security, performance, maintainability, test coverage (i18n, .github, metadata, patches)",
+		"group 2 JSON keys only (renovate.json): keys valid, no action",
+		"group 3 JS typos/dead code/quality/security (release.config.js): missing module imports reported as P01-2"
+	],
+	"conclusion": "No Critical/High findings. P01-1 resolved by reverting maintenance release policy to fork (BR-04); P01-2/P01-3 deferred to P2 and documented; P01-4 corrected; P01-5 no action."
+}

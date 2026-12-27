@@ -111,9 +111,27 @@ export async function resetTestDatabase() {
     );
   }
 
-  const formattedTableNames = tableNames.map(quoteIdentifier).join(", ");
+  const quotedTableNames = tableNames.map(quoteIdentifier);
 
-  const statement = `TRUNCATE TABLE ${formattedTableNames} RESTART IDENTITY CASCADE`;
-
-  await retryOnDeadlock(() => db.execute(sql.raw(statement)));
+  // TRUNCATE rewrites every table's files, about 70 ms per test, while deleting
+  // the few rows a test leaves takes about 1 ms. Lock first, as TRUNCATE does, so
+  // a write still in flight from the previous test cannot survive the reset. The
+  // replica role skips foreign keys, so order does not matter (needs superuser).
+  await retryOnDeadlock(() =>
+    db.transaction(async (tx) => {
+      await tx.execute(
+        sql.raw(
+          `LOCK TABLE ${quotedTableNames.join(", ")} IN ACCESS EXCLUSIVE MODE`,
+        ),
+      );
+      await tx.execute(
+        sql.raw(
+          [
+            "SET LOCAL session_replication_role = replica",
+            ...quotedTableNames.map((name) => `DELETE FROM ${name}`),
+          ].join("; "),
+        ),
+      );
+    }),
+  );
 }

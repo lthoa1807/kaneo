@@ -154,7 +154,11 @@
 					"orchid": "Orchidee",
 					"sky": "Himmel"
 				},
-				"statusLoadError": "Die Projektstatus konnten nicht geladen werden."
+				"statusLoadError": "Die Projektstatus konnten nicht geladen werden.",
+				"statusChangedError": "Der ausgewählte Status ist nicht verfügbar oder wurde geändert. Wähle erneut einen Status.",
+				"retryChangeTitle": "Neuen Versuch für die Teilaufgabe starten?",
+				"retryChangeDescription": "Die vorherige Teilaufgabe wurde möglicherweise bereits erstellt oder wird noch verarbeitet. Ein neuer Versuch kann ein Duplikat erzeugen. Überprüfe zuerst das Board.",
+				"retryChangeConfirm": "Bearbeitung fortsetzen"
 			}
 		},
 		"editor": {
@@ -3464,7 +3468,11 @@
 			},
 			"importedFrom": "Importiert aus {{source}}",
 			"importedBy": "Importiert von {{name}}",
-			"commentedOnForge": "hat auf {{forge}} kommentiert"
+			"commentedOnForge": "hat auf {{forge}} kommentiert",
+			"deleted": "Kommentar gelöscht",
+			"deleteDescription": "Dieser Kommentar wird dauerhaft gelöscht.",
+			"deleteTitle": "Kommentar löschen?",
+			"failedToDelete": "Kommentar konnte nicht gelöscht werden"
 		},
 		"movedFromOtherProject": "hat die Aufgabe aus einem anderen Projekt nach „{{to}}“ verschoben"
 	},
@@ -3670,7 +3678,20 @@
 			"deleteAction": "Aufgabe löschen",
 			"completeAria": "Teilaufgabe als erledigt markieren",
 			"progress": "{{completed}} von {{total}} Unteraufgaben abgeschlossen",
-			"noCompletionColumn": "Dieses Projekt hat keine passende Spalte, um diese Unteraufgabe abzuschließen oder erneut zu öffnen."
+			"noCompletionColumn": "Dieses Projekt hat keine passende Spalte, um diese Unteraufgabe abzuschließen oder erneut zu öffnen.",
+			"create": "Teilaufgabe erstellen",
+			"addExisting": "Vorhandene Teilaufgabe verknüpfen",
+			"chooseParent": "Übergeordnete Aufgabe verknüpfen",
+			"parentIndicator": "Teilaufgabe von {{title}}",
+			"searchPlaceholder": "Aufgaben suchen...",
+			"searchPrompt": "Zum Suchen eingeben",
+			"searchError": "Aufgaben konnten nicht geladen werden",
+			"loading": "Aufgaben werden geladen...",
+			"linkError": "Aufgabe konnte nicht verknüpft werden",
+			"unlink": "Verknüpfung lösen",
+			"removeChild": "Verknüpfung zur Teilaufgabe {{title}} lösen",
+			"removeParent": "Verknüpfung zur übergeordneten Aufgabe {{title}} lösen",
+			"unlinkError": "Verknüpfung konnte nicht gelöst werden"
 		},
 		"properties": {
 			"title": "Eigenschaften",
